@@ -8,25 +8,22 @@
   <meta name="description"
     content="A motivated designer who loves crafting ambient digital experiences that improve people's daily lives by bridging the gap between design, business, and technology.">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-
-  <!-- Google fonts + Webflow base -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/css/mai.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body class="body">
 
-  <!-- ▸ Navbar -->
+  <!-- ---------- 5. Navbar ---------- -->
   <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
     <div class="container-full-width middle-align w-container">
-      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo" height="56"></a>
+      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo"
+          height="56"></a>
       <nav id="nav-menu" class="nav-menu w-nav-menu">
         <a href="/pages/works.html" class="nav-link w-nav-link">Works</a>
-        <!-- <a href="https://read.cv/tez" target="_blank" class="nav-link w-nav-link">Read.cv</a> -->
         <a href="/pages/skills.html" class="nav-link w-nav-link">Skills</a>
         <a href="/pages/about.html" class="nav-link w-nav-link">About Me</a>
         <a href="/pages/resources.html" class="nav-link w-nav-link">My Resources</a>
@@ -38,9 +35,7 @@
 
   <main class="smoothscroll-wrapper">
 
-
-
-    <!-- ▸ Hero -->
+    <!-- ---------- 6. Hero Section ---------- -->
     <section id="hero-section" class="new-hero project-hero-section">
       <div class="hero_container w-container">
         <div class="horizontal-flex---30px center-flex">
@@ -51,10 +46,9 @@
             </div>
             <h1 class="h1" style="margin-bottom: 6px; line-height: 1.4;">Hi there, I'm <br><span class="gradient">Teja
                 Praveen Alamanda</span> 👋🏻</h1>
-
             <h2 class="h4" style="margin-bottom: 2px;">A designer by heart ❤️ & engineer by degree 📚</h2>
             <h2 class="h4">I craft digital experiences that improve everyday life.</h2>
-            <h6 class="h5" style="font-size: 1rem; font-weight: 400; color: #1f1f1f70;">Currently Product Designer @
+            <h6 class="h5" style="font-size: 1rem; font-weight: 400; color: #1f1f1f9e;">Currently Product Designer @
               LDev Technologies 🚀</h6>
             <p class="homepage-text" style="font-size: 16px; color: #fe3e6f;">Based in Vizag.</p>
           </div>
@@ -62,138 +56,140 @@
             <img class="bg-gradient-shape" src="/assets/mine/bg_shape.png" alt="Background Shape">
             <img class="meditation-memoji" src="/assets/mine/raw.png" alt="Memoji">
           </div>
-
-
         </div>
       </div>
     </section>
 
-    <!-- ▸ Featured two-column studies -->
+    <!-- ---------- 7. Featured Case Studies ---------- -->
     <section id="featured-work" class="section">
-      <div class="hero_container _50px-padding w-container">
+      <div class="container">
         <h2 class="h2">Featured Case Studies</h2>
 
         <!-- Naan Mudhalvan -->
         <div class="collection-item">
-          <div class="_1-2-grid-block">
+          <div class="project-grid">
             <div class="case-study-details">
-              <div class="h2">Naan Mudhalvan</div>
+              <h3 class="project-title">Naan Mudhalvan</h3>
               <div class="caps-heading">Website + Admin + Mobile</div>
-              <p class="body-copy--16px-1-5-spacing">Turned a roster tool into a full influencer-smalleting platform
-                that eliminates six separate services.</p>
-              <div class="horizontal-flex">
-                <a href="/pages/works/project_1.html" class="view-project-button w-button">View Case Study</a>
-                <a href="https://www.naanmudhalvan.tn.gov.in/" class="view-project-button1 w-button">View Website</a>
+              <p class="body-copy--16px-1-5-spacing">
+                Led the end-to-end design of Tamil Nadu’s official skill platform — built from scratch to unify services
+                like registration, internships, courses, mentoring, and placements. Delivered across web, admin, and
+                mobile within a tight deadline.
+              </p>
+              <div class="horizontal-flex align-left">
+                <a href="https://www.naanmudhalvan.tn.gov.in/" target="_blank" class="view-project-button w-button">View
+                  Website</a>
+                <a href="/pages/works/project_1.html" class="view-project-button1 w-button">View Case Study</a>
               </div>
             </div>
-            <div class="_50px-padding"><img src="/assets/projects/naan-mudhalvan.png" alt="Naan Mudhalvan"></div>
+            <div class="featured-image">
+              <img src="/assets/projects/naan-mudhalvan.png" alt="Naan Mudhalvan">
+            </div>
+          </div>
+        </div>
+
+        <!-- Agrihitha -->
+        <div class="collection-item">
+          <div class="project-grid">
+            <div class="case-study-details">
+              <h3 class="project-title">Agrihitha</h3>
+              <div class="caps-heading">Website + Mobile Apps</div>
+              <p class="body-copy--16px-1-5-spacing">
+                Designed a smart agri-tech platform to help farmers access services like equipment booking, crop
+                insights, and expert support. Delivered intuitive, mobile-first experiences tailored for rural users —
+                across web and app, under tight timelines.
+              </p>
+              <div class="horizontal-flex align-left" style="align-items: center;">
+                <a href="https://agrihitha.com/" target="_blank" class="view-project-button w-button">View Prototype</a>
+                <div class="shimmer-text">
+                  ✨ <span class="shimmer-only">Case Study Coming Soon</span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-image">
+              <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha">
+            </div>
           </div>
         </div>
 
         <!-- Vitti Living -->
         <div class="collection-item">
-          <div class="_1-2-grid-block">
+          <div class="project-grid">
             <div class="case-study-details">
-              <div class="h2">Vitti Living</div>
+              <h3 class="project-title">Vitti Living</h3>
               <div class="caps-heading">Website</div>
-              <p class="body-copy--16px-1-5-spacing">Pocket coach for creators — personalised insights & rapid growth
-                tools, launched as MVP in six weeks.</p>
-             <div class="horizontal-flex">
-                <a href="/pages/works/project_1.html" class="view-project-button w-button">Case Study Coming Soon</a>
-                <a href="https://vittiliving.com/" class="view-project-button1 w-button">View Website</a>
+              <p class="body-copy--16px-1-5-spacing">
+                Designed a clean, premium website for Vitti Living — a luxury furniture brand in Hyderabad. Showcased
+                their curated collections and streamlined customer inquiries and catalog access.
+              </p>
+              <div class="horizontal-flex align-left" style="align-items: center;">
+                <a href="https://vittiliving.com/" target="_blank" class="view-project-button w-button">View Website</a>
+                <div class="shimmer-text">
+                  ✨ <span class="shimmer-only">Case Study Coming Soon</span>
+                </div>
               </div>
             </div>
-            <div class="_50px-padding"><img src="/assets/projects/vitti-living.png" alt="Vitti Living"></div>
+            <div class="featured-image">
+              <img src="/assets/projects/vitti-living.png" alt="Vitti Living">
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ---------- 8. Bento Grid / Carousel (Recent Projects) ---------- -->
     <section id="work" class="section">
-      <div class="hero_container _50px-padding w-container">
+      <div class="container section">
         <h2 class="h2">Recent Projects</h2>
-        <div class="bento-grid">
 
-          <!-- Project 1: Agrihitha (Large) -->
-          <a href="#" class="bento-item large">
-            <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha">
-            <div class="bento-overlay">
-              <div class="bento-info">
+        <div class="carousel-container">
+          <button class="carousel-btn left">←</button>
+
+          <div class="carousel-track">
+            <!-- Repeat cards -->
+            <a href="#" class="modern-project-card">
+              <div class="project-image">
+                <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha" />
+              </div>
+              <div class="project-content">
                 <h3>Agrihitha</h3>
-                <p>Mobile Apps</p>
-                <span class="bento-arrow">→</span>
+                <span class="duration">Oct 2023 – Feb 2024</span>
+                <p>Smart agri-tech app with tools, crop insights, and rural service access.</p>
               </div>
-            </div>
-          </a>
+            </a>
 
-          <!-- Project 2: Agrihitha (Duplicate) -->
-          <a href="#" class="bento-item large">
-            <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha">
-            <div class="bento-overlay">
-              <div class="bento-info">
-                <h3>Agrihitha</h3>
-                <p>Mobile Apps</p>
-                <span class="bento-arrow">→</span>
+            <a href="#" class="modern-project-card">
+              <div class="project-image">
+                <img src="/assets/projects/neengal-nalam.png" alt="Neengal Nalam" />
               </div>
-            </div>
-          </a>
-
-          <!-- Project 3: Agrihitha (Normal size) -->
-          <a href="#" class="bento-item">
-            <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha">
-            <div class="bento-overlay">
-              <div class="bento-info">
-                <h3>Agrihitha</h3>
-                <p>Mobile Apps</p>
-                <span class="bento-arrow">→</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Project 4: ITNT -->
-          <a href="#" class="bento-item">
-            <img src="/assets/projects/itnt.png" alt="ITNT">
-            <div class="bento-overlay">
-              <div class="bento-info">
-                <h3>ITNT</h3>
-                <p>Gamified bike-share app.</p>
-                <span class="bento-arrow">→</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Project 5: Neengal Nalam -->
-          <a href="#" class="bento-item">
-            <img src="/assets/projects/neengal-nalam.png" alt="Neengal Nalam">
-            <div class="bento-overlay">
-              <div class="bento-info">
+              <div class="project-content">
                 <h3>Neengal Nalam</h3>
-                <p>Smart workout companion.</p>
-                <span class="bento-arrow">→</span>
+                <span class="duration">Jan 2024 – Jun 2024</span>
+                <p>A public + admin wellness platform for Tamil Nadu government.</p>
               </div>
-            </div>
-          </a>
+            </a>
 
-          <!-- Project 6: Aqua Mobile -->
-          <a href="#" class="bento-item">
-            <img src="/assets/projects/aqua-mobile.png" alt="Aqua Mobile">
-            <div class="bento-overlay">
-              <div class="bento-info">
-                <h3>Aqua Mobile</h3>
-                <p>Next-gen prototype.</p>
-                <span class="bento-arrow">→</span>
+            <!-- 3rd (cropped) -->
+            <a href="#" class="modern-project-card">
+              <div class="project-image">
+                <img src="/assets/projects/aqua-mobile.png" alt="Aqua" />
               </div>
-            </div>
-          </a>
+              <div class="project-content">
+                <h3>Aqua</h3>
+                <span class="duration">May 2024 – Jul 2024</span>
+                <p>Water quality reporting system built as a POC.</p>
+              </div>
+            </a>
+          </div>
 
+          <button class="carousel-btn right">→</button>
         </div>
       </div>
     </section>
 
-
-    <!-- ▸ Skills & Tools -->
+    <!-- ---------- 9. Skills List ---------- -->
     <section id="skills" class="section">
-      <div class="hero_container _50px-padding w-container">
+      <div class="container section">
         <h2 class="h2">Skills &amp; Tools</h2>
         <div class="vertical-flex">
           <div class="body-copy--16px-1-5-spacing">✨ <strong>UI/UX Design:</strong> Figma, Adobe XD, Sketch, Design
@@ -208,47 +204,118 @@
       </div>
     </section>
 
-    <!-- ▸ Testimonials -->
+    <!-- ---------- 10. Testimonials Section ---------- -->
     <section id="testimonials" class="section">
-      <div class="hero_container _50px-padding w-container">
+      <div class="container section">
         <h2 class="h2">What Others Say</h2>
-        <div class="vertical-flex">
-          <div class="body-copy--16px-1-5-spacing"><em>“Teja’s clarity in design thinking and quick turnaround helped
-              our product evolve rapidly. His approach is calm, structured, and impactful.”</em> — <strong>Client, Japan
-              App Project</strong></div>
-          <div class="body-copy--16px-1-5-spacing"><em>“He’s thoughtful and thorough, and always delivers quality work
-              that elevates the experience.”</em> — <strong>Collaborator, Freelance</strong></div>
-        </div>
-      </div>
-    </section>
+        <div class="testimonial-carousel">
+          <button class="testimonial-btn left">❮</button>
+          <div class="testimonial-track">
 
-    <!-- ▸ Contact -->
-    <section id="contact" class="section">
-      <div class="hero_container _50px-padding w-container">
-        <div class="form-block w-form">
-          <div class="emoji-wrapper"><img
-              src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/63faaa8ef86571958103b293_2cb7c510486d1acfc85e0ab8cb35d203-sticker.webp"
-              width="250" height="250" alt="Hi!" class="memoji_hi"></div>
-          <form name="email-form" class="form" method="post" data-netlify="true">
-            <h2 class="h2">Let's have a conversation !!</h2>
-            <div class="horizontal-flex">
-              <div class="stretch"><label class="sub-heading" for="name">Name</label><input class="text-field w-input"
-                  id="name" name="name" maxlength="256" type="text"></div>
-              <div class="stretch"><label class="sub-heading" for="email">Email Address</label><input
-                  class="text-field w-input" id="email" name="email" maxlength="256" type="email" required></div>
+            <div class="testimonial-card">
+              <div class="testimonial-photo">
+                <img src="/assets/testimonials/japan-client.jpg" alt="Japan Client" />
+              </div>
+              <div class="testimonial-content">
+                <p class="quote">“Teja’s clarity in design thinking and quick turnaround helped our product evolve rapidly. His approach is calm, structured, and impactful.”</p>
+                <h4 class="author">Japan Client</h4>
+                <span class="role">Lead, App Modernization Project</span>
+              </div>
             </div>
-            <label class="sub-heading" for="message">Message</label>
-            <textarea class="textarea w-input" id="message" name="message" maxlength="5000"
-              placeholder="Example Text"></textarea><br>
-            <button class="submit-button w-button" type="submit">Submit</button>
-          </form>
+
+            <div class="testimonial-card">
+              <div class="testimonial-photo">
+                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Freelance Collaborator" />
+              </div>
+              <div class="testimonial-content">
+                <p class="quote">“He’s thoughtful and thorough, and always delivers quality work that elevates the experience.”</p>
+                <h4 class="author">Freelance Collaborator</h4>
+                <span class="role">Design Consultant</span>
+              </div>
+            </div>
+
+          </div>
+          <button class="testimonial-btn right">❯</button>
         </div>
       </div>
     </section>
 
-    <!-- ▸ Footer -->
+    <!-- ---------- 11. Form Section (Contact) ---------- -->
+   <section id="contact" class="section">
+  <div class="container section">
+    <div class="form-block w-form">
+      <div class="emoji-wrapper">
+        <img src="/assets/mine/contact.png" width="250" height="250" alt="Hi!" class="memoji_hi" />
+      </div>
+      
+      <form name="contact" method="POST" data-netlify="true" class="form">
+        <input type="hidden" name="form-name" value="contact" />
+
+        <h2 class="h2">Let’s have a conversation!!</h2>
+        <div class="horizontal-flex">
+          <div class="stretch">
+            <label class="sub-heading" for="name">Full Name</label>
+            <input 
+              class="text-field w-input"
+              type="text"
+              id="name"
+              name="name"
+              maxlength="100"
+              required
+              placeholder="Enter your full name"
+            />
+          </div>
+          
+          <div class="stretch">
+            <label class="sub-heading" for="email">Email Address</label>
+            <input 
+              class="text-field w-input"
+              type="email"
+              id="email"
+              name="email"
+              maxlength="100"
+              required
+              placeholder="you@example.com"
+            />
+          </div>
+        </div>
+
+        <div class="horizontal-flex">
+          <div class="stretch">
+            <label class="sub-heading" for="phone">Phone Number <small>(Optional)</small></label>
+            <input 
+              class="text-field w-input"
+              type="tel"
+              id="phone"
+              name="phone"
+              maxlength="15"
+              pattern="[0-9+\-() ]{7,15}"
+              placeholder="+91 98765 43210"
+            />
+          </div>
+        </div>
+
+        <label class="sub-heading" for="message">Message</label>
+        <textarea 
+          class="textarea w-input"
+          id="message"
+          name="message"
+          maxlength="1000"
+          required
+          placeholder="Say hello or share what you’d like to discuss…"
+        ></textarea>
+
+        <br />
+        <button class="submit-button w-button" type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ---------- 12. Footer ---------- -->
     <footer class="section">
-      <div class="hero_container _50px-padding w-container">
+      <div class="container section">
         <div class="footer-holder footer">
           <div class="footer-div">
             <div class="social-wrapper">
@@ -256,42 +323,86 @@
                 href="https://www.linkedin.com/in/tejaalamanda/"><img class="social-icon" height="32"
                   src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
                   alt="LinkedIn"></a>
-              <a class="social-link w-inline-block" target="_blank"
-                href="https://www.instagram.com/travelbeyondlife/"><img class="social-icon" height="32"
+
+              <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
+                  class="social-icon" height="32"
                   src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
                   alt="Instagram"></a>
-              <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/tez"><img
+
+              <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
                   class="social-icon" height="32"
                   src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
                   alt="Behance"></a>
-              <a class="social-link w-inline-block" target="_blank" href="https://twitter.com/tez"><img
-                  class="social-icon" height="32"
-                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46ed30749377d34becd_twitter.webp"
-                  alt="Twitter"></a>
+
             </div>
             <div class="reserved-rights">© Teja Praveen Alamanda. All rights reserved.</div>
           </div>
         </div>
       </div>
     </footer>
+    
   </main>
 
   <!-- ▸ Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
 
   <script>
-    // Lottie (if any elements have data-animation-type="lottie")
-    document.querySelectorAll('[data-animation-type="lottie"]').forEach(el => {
-      lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: true, path: el.dataset.src });
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('section');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.3,
+        rootMargin: '0px 0px -30% 0px'
+      });
+
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.querySelector('.carousel-track');
+    const leftBtn = document.querySelector('.carousel-btn.left');
+    const rightBtn = document.querySelector('.carousel-btn.right');
+
+    const scrollAmount = track.clientWidth * 0.5; // Scroll by ~1 card
+
+    leftBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
     });
 
-    // mobile menu
-    document.getElementById('menu-button').addEventListener('click', () => { document.getElementById('nav-menu').classList.toggle('open'); });
+    rightBtn.addEventListener('click', () => {
+      track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+  });
+</script>
 
-    // navbar transparency
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => { window.scrollY > 50 ? navbar.classList.remove('transparent') : navbar.classList.add('transparent'); });
-  </script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.querySelector('.testimonial-track');
+    const leftBtn = document.querySelector('.testimonial-btn.left');
+    const rightBtn = document.querySelector('.testimonial-btn.right');
+
+    const scrollAmount = () => track.clientWidth;
+
+    leftBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+    });
+
+    rightBtn.addEventListener('click', () => {
+      track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+    });
+  });
+</script>
+
+
+
+
 </body>
 
 </html>

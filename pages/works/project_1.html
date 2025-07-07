@@ -1,164 +1,615 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naan Mudhalvan – Full 18‑Section Case Study | Teja Alamanda</title>
-
-  <!-- Inter font -->
+  <title>Naan Mudhalvan – 18‑Section Case Study | Teja Alamanda</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- =========== CORE THEME =========== -->
   <style>
-    :root{
-      /* brand gradient */
-      --g-from:#EC4899; --g-via:#6366F1; --g-to:#0EA5E9;
-      /* chips */
-      --c-essential:#22C55E; --c-rec:#FACC15; --c-nice:#3B82F6;
-      /* surfaces */
-      --bg:#F4F6F8; --card:#ffffffcc; --shadow:0 12px 30px rgba(0,0,0,.08);
-      --text:#111827; --text-sec:#64748B;
+    :root {
+      --g-from: #EC4899;
+      --g-via: #6366F1;
+      --g-to: #0EA5E9;
+      --g-bg: #ec4899;
+      --g-bg2: #0ea5e9;
+      --g-via2: #6366f1;
+      --c-essential: #22C55E;
+      --c-rec: #FACC15;
+      --c-nice: #3B82F6;
+      --bg: #F4F6F8;
+      --card: #ffffffcc;
+      --shadow: 0 12px 30px rgba(0, 0, 0, .08);
+      --text: #111827;
+      --text-sec: #64748B;
     }
 
-    /* ---- RESET ---- */
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 
-    /* ---- HERO ---- */
-    header.hero{height:38vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.5rem;position:relative;overflow:hidden}
-    header.hero::before{content:'';position:absolute;inset:-20%;background:linear-gradient(120deg,var(--g-from),var(--g-via),var(--g-to));filter:blur(120px);opacity:.45;z-index:0}
-    header.hero h1{font-size:clamp(2.4rem,6vw,3.75rem);font-weight:800;z-index:1}
-    header.hero span.subtitle{font-size:1rem;font-weight:500;color:var(--text-sec);letter-spacing:.15em;z-index:1}
 
-    /* ---- INDEX GRID ---- */
-    .index{display:grid;gap:1.5rem;padding:2rem 1rem;max-width:1040px;margin:-80px auto 3rem}
-    @media(min-width:480px){.index{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:780px){.index{grid-template-columns:repeat(3,1fr)}}
-    .card-link{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-radius:1.25rem;text-decoration:none;color:var(--text);background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:transform .25s ease}
-    .card-link:hover{transform:translateY(-4px)}
-    .card-link img.icon{width:40px;height:40px;border-radius:8px;object-fit:cover}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
 
-    /* ---- SECTION ---- */
-    main{max-width:1040px;margin:0 auto;padding:0 1rem 4rem}
-    section{margin-top:4rem;opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .6s ease}
-    section.visible{opacity:1;transform:none}
-    .section-title{font-size:1.6rem;font-weight:700;margin-bottom:1rem;background:linear-gradient(90deg,var(--g-from),var(--g-to));-webkit-background-clip:text;color:transparent}
-    .chip{display:inline-block;width:1rem;height:1rem;border-radius:50%}
-    .essential{background:var(--c-essential)}
-    .rec{background:var(--c-rec)}
-    .nice{background:var(--c-nice)}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
 
-    .bullets{list-style:disc;padding-left:1.25rem}
-    .bullets li::marker{color:var(--g-via)}
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
 
-    /* ---- FIGMA EMBED ---- */
-    .figma-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:1rem;overflow:hidden;background:#1E293B}
-    .figma-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-    /* ---- GALLERY ---- */
-    .gallery{display:grid;gap:1rem;margin-top:1.5rem}
-    @media(min-width:550px){.gallery{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
-    .gallery img{width:100%;border-radius:1rem;box-shadow:var(--shadow)}
+    .back-button {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: background 0.3s ease;
+    }
 
-    /* ---- FOOTER ---- */
-    footer{text-align:center;font-size:.9rem;color:var(--text-sec);padding:2.5rem 0}
+    .back-button:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+
+    header.hero {
+      height: 38vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: .5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::before {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(120deg, var(--g-from), var(--g-via), var(--g-to));
+      filter: blur(120px);
+      opacity: .45;
+      z-index: 0;
+    }
+
+    header.hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    header.hero span.subtitle {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-sec);
+      letter-spacing: .15em;
+      z-index: 1;
+    }
+
+    .layout {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+      gap: 2rem;
+    }
+
+    nav.sidebar {
+      position: sticky;
+      top: 2rem;
+      align-self: flex-start;
+      width: 280px;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 12px;
+      padding-bottom: 20px;
+
+    }
+
+    .card-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      transition: transform .25s ease;
+    }
+
+    .card-link:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-link.active {
+      background: linear-gradient(120deg, var(--g-bg), var(--g-via2), var(--g-bg2));
+
+      font-weight: 600;
+    }
+
+
+
+
+    .card-link img.icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      scroll-margin-top: 100px;
+      opacity: 0;
+      transform: translateY(40px);
+      margin-top: 4rem;
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card-link.active {
+      background: linear-gradient(120deg, var(--g-bg), var(--g-via2), var(--g-bg2));
+      color: white;
+      font-weight: 600;
+    }
+
+    .mobile-nav-modal a.active {
+      background: linear-gradient(90deg, var(--g-from), var(--g-to));
+      color: white;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+    }
+
+
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--g-from), var(--g-to));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .chip {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+    }
+
+    .essential {
+      background: var(--c-essential);
+    }
+
+    .rec {
+      background: var(--c-rec);
+    }
+
+    .nice {
+      background: var(--c-nice);
+    }
+
+    .bullets {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+
+    .bullets li::marker {
+      color: var(--g-via);
+    }
+
+    .figma-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #1E293B;
+    }
+
+    .figma-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media(min-width:550px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(min-width:900px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      font-size: .9rem;
+      color: var(--text-sec);
+      padding: 2.5rem 0;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      nav.sidebar {
+        display: none;
+      }
+
+      .mobile-nav-toggle {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        z-index: 50;
+        background: var(--g-from);
+        color: white;
+        padding: 0.75rem 1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        border: none;
+      }
+
+      .mobile-nav-modal {
+        position: fixed;
+        inset: 0;
+        background: white;
+        z-index: 40;
+        padding: 2rem 1rem;
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      .mobile-nav-modal.show {
+        display: flex;
+      }
+
+      .mobile-nav-modal a {
+        font-size: 1.1rem;
+        text-decoration: none;
+        color: var(--text);
+        padding: 0.75rem 1rem;
+        background: var(--card);
+        border-radius: 0.75rem;
+        box-shadow: var(--shadow);
+      }
+    }
+
+    @media (min-width: 900px) {
+
+      .mobile-nav-toggle,
+      .mobile-nav-modal {
+        display: none !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <!-- ===== HERO ===== -->
   <header class="hero">
+    <a href="/index.html" class="back-button">
+      ← Back
+    </a>
     <h1>Naan Mudhalvan</h1>
-    <span class="subtitle">FULL&nbsp;18‑SECTION&nbsp;CASE&nbsp;STUDY</span>
+    <span class="subtitle">FULL 18‑SECTION CASE STUDY</span>
   </header>
 
-  <!-- ===== INDEX GRID ===== -->
-  <nav aria-label="Section shortcuts" class="index">
-    <!-- 18 card quick‑nav -->
-    <a href="#overview"      class="card-link"><span>Overview</span>            <img class="icon" src="/assets/18_sections/1.png" alt=""/></a>
-    <a href="#context"       class="card-link"><span>Business&nbsp;Context</span><img class="icon" src="https://placehold.co/80/0EA5E9/FFFFFF?text=2" alt=""/></a>
-    <a href="#problem"       class="card-link"><span>Problem</span>             <img class="icon" src="/assets/18_sections/3.png" alt=""/></a>
-    <a href="#role"          class="card-link"><span>Role</span>                <img class="icon" src="/assets/18_sections/4.png" alt=""/></a>
-    <a href="#process"       class="card-link"><span>Process</span>             <img class="icon" src="https://placehold.co/80/10B981/FFFFFF?text=5" alt=""/></a>
-    <a href="#research"      class="card-link"><span>Research&nbsp;Insights</span><img class="icon" src="/assets/18_sections/6.png" alt=""/></a>
-    <a href="#persona"       class="card-link"><span>Persona</span>             <img class="icon" src="/assets/18_sections/7.png" alt=""/></a>
-    <a href="#flows"         class="card-link"><span>User&nbsp;Flows</span>      <img class="icon" src="/assets/18_sections/8.png" alt=""/></a>
-    <a href="#wireframes"    class="card-link"><span>Wireframes</span>          <img class="icon" src="/assets/18_sections/9.png" alt=""/></a>
-    <a href="#decisions"     class="card-link"><span>Key&nbsp;Decisions</span>   <img class="icon" src="/assets/18_sections/10.png" alt=""/></a>
-    <a href="#challenges"    class="card-link"><span>Challenges</span>          <img class="icon" src="https://placehold.co/80/EC4899/FFFFFF?text=11" alt=""/></a>
-    <a href="#impact"        class="card-link"><span>Impact&nbsp;&nbsp;Results</span><img class="icon" src="/assets/18_sections/12.png" alt=""/></a>
-    <a href="#prototype"     class="card-link"><span>Prototype</span>           <img class="icon" src="/assets/18_sections/13.png" alt=""/></a>
-    <a href="#gallery"       class="card-link"><span>Visual&nbsp;Gallery</span>  <img class="icon" src="/assets/18_sections/14.png" alt=""/></a>
-    <a href="#learn"         class="card-link"><span>Learnings</span>           <img class="icon" src="/assets/18_sections/15.png" alt=""/></a>
-    <a href="#journey"       class="card-link"><span>Journey&nbsp;Map</span>     <img class="icon" src="/assets/18_sections/16.png" alt=""/></a>
-    <a href="#testing"       class="card-link"><span>Usability&nbsp;Testing</span><img class="icon" src="https://placehold.co/80/0EA5E9/FFFFFF?text=17" alt=""/></a>
-    <a href="#designsys"     class="card-link"><span>Design&nbsp;System</span>    <img class="icon" src="/assets/18_sections/18.png" alt=""/></a>
-  </nav>
+  <button class="mobile-nav-toggle" onclick="document.querySelector('.mobile-nav-modal').classList.toggle('show')">☰
+    Sections</button>
+  <div class="mobile-nav-modal">
+    <a href="#overview">1. Overview</a>
+    <a href="#context">2. Business Context</a>
+    <a href="#problem">3. Problem</a>
+    <a href="#role">4. Role</a>
+    <a href="#process">5. Process</a>
+    <a href="#research">6. Research Insights</a>
+    <a href="#persona">7. Persona</a>
+    <a href="#flows">8. User Flows</a>
+    <a href="#wireframes">9. Wireframes</a>
+    <a href="#decisions">10. Key Decisions</a>
+    <a href="#challenges">11. Challenges</a>
+    <a href="#impact">12. Impact</a>
+    <a href="#prototype">13. Prototype</a>
+    <a href="#gallery">14. Visual Gallery</a>
+    <a href="#learn">15. Learnings</a>
+    <a href="#journey">16. Journey Map</a>
+    <a href="#testing">17. Usability Testing</a>
+    <a href="#designsys">18. Design System</a>
+  </div>
 
-  <main>
-    <!-- 1 OVERVIEW -->
-    <section id="overview"><h2 class="section-title"><span class="chip essential"></span>1· Project Overview</h2><p><strong>Naan Mudhalvan</strong> is Tamil Nadu’s flagship massive‑upskilling platform. Since <time datetime="2022-03-01">Mar 2022</time> it has trained <strong>13.14 lakh</strong> students across 700+ colleges (20 417 faculty certified, 200+ industry‑curated courses).</p></section>
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#overview" class="card-link"><span>Overview</span><img class="icon" src="/assets/18_sections/1.png"
+          alt="" /></a>
+      <a href="#context" class="card-link"><span>Business Context</span><img class="icon"
+          src="https://placehold.co/80/0EA5E9/FFFFFF?text=2" alt="" /></a>
+      <a href="#problem" class="card-link"><span>Problem</span><img class="icon" src="/assets/18_sections/3.png"
+          alt="" /></a>
+      <a href="#role" class="card-link"><span>Role</span><img class="icon" src="/assets/18_sections/4.png" alt="" /></a>
+      <a href="#process" class="card-link"><span>Process</span><img class="icon"
+          src="https://placehold.co/80/10B981/FFFFFF?text=5" alt="" /></a>
+      <a href="#research" class="card-link"><span>Research Insights</span><img class="icon"
+          src="/assets/18_sections/6.png" alt="" /></a>
+      <a href="#persona" class="card-link"><span>Persona</span><img class="icon" src="/assets/18_sections/7.png"
+          alt="" /></a>
+      <a href="#flows" class="card-link"><span>User Flows</span><img class="icon" src="/assets/18_sections/8.png"
+          alt="" /></a>
+      <a href="#wireframes" class="card-link"><span>Wireframes</span><img class="icon" src="/assets/18_sections/9.png"
+          alt="" /></a>
+      <a href="#decisions" class="card-link"><span>Key Decisions</span><img class="icon"
+          src="/assets/18_sections/10.png" alt="" /></a>
+      <a href="#challenges" class="card-link"><span>Challenges</span><img class="icon"
+          src="https://placehold.co/80/EC4899/FFFFFF?text=11" alt="" /></a>
+      <a href="#impact" class="card-link"><span>Impact & Results</span><img class="icon"
+          src="/assets/18_sections/12.png" alt="" /></a>
+      <a href="#prototype" class="card-link"><span>Prototype</span><img class="icon" src="/assets/18_sections/13.png"
+          alt="" /></a>
+      <a href="#gallery" class="card-link"><span>Visual Gallery</span><img class="icon" src="/assets/18_sections/14.png"
+          alt="" /></a>
+      <a href="#learn" class="card-link"><span>Learnings</span><img class="icon" src="/assets/18_sections/15.png"
+          alt="" /></a>
+      <a href="#journey" class="card-link"><span>Journey Map</span><img class="icon" src="/assets/18_sections/16.png"
+          alt="" /></a>
+      <a href="#testing" class="card-link"><span>Usability Testing</span><img class="icon"
+          src="https://placehold.co/80/0EA5E9/FFFFFF?text=17" alt="" /></a>
+      <a href="#designsys" class="card-link"><span>Design System</span><img class="icon"
+          src="/assets/18_sections/18.png" alt="" /></a>
+    </nav>
+    <main>
+      <section id="overview">
+        <h2 class="section-title">1· Project Overview</h2>
+        <p><strong>Naan Mudhalvan</strong> is Tamil Nadu’s flagship massive‑upskilling platform. Since <time
+            datetime="2022-03-01">Mar 2022</time> it has trained <strong>13.14 lakh</strong> students across 700+
+          colleges (20 417 faculty certified, 200+ industry‑curated courses).</p>
+      </section>
 
-    <!-- 2 BUSINESS CONTEXT -->
-    <section id="context"><h2 class="section-title"><span class="chip essential"></span>2· Business Context & KPIs</h2><ul class="bullets"><li>≥ 10 lakh students skilled / year (funding prerequisite)</li><li>≥ 60 % course completion (baseline 37 %)</li><li>+30 % uplift in government‑school graduates entering college</li></ul></section>
+      <section id="context">
+        <h2 class="section-title">2· Business Context & KPIs</h2>
+        <ul class="bullets">
+          <li>≥ 10 lakh students skilled / year (funding prerequisite)</li>
+          <li>≥ 60 % course completion (baseline 37 %)</li>
+          <li>+30 % uplift in government‑school graduates entering college</li>
+        </ul>
+      </section>
 
-    <!-- 3 PROBLEM -->
-    <section id="problem"><h2 class="section-title"><span class="chip essential"></span>3· Problem Statement</h2><p>Analytics showed a <strong>73 % drop‑off</strong> after first login and only <strong>10 % profile completion</strong>. Students felt overwhelmed by 200+ courses; employers lacked a trust signal; rural bandwidth throttled video lessons.</p></section>
+      <section id="problem">
+        <h2 class="section-title">3· Problem Statement</h2>
+        <p>Analytics showed a <strong>73 % drop‑off</strong> after first login and only <strong>10 % profile
+            completion</strong>. Students felt overwhelmed by 200+ courses; employers lacked a trust signal; rural
+          bandwidth throttled video lessons.</p>
+      </section>
 
-    <!-- 4 ROLE -->
-    <section id="role"><h2 class="section-title"><span class="chip essential"></span>4· My Role & Responsibilities</h2><ul class="bullets"><li>Product & UX lead – vision, roadmap, success metrics</li><li>Research facilitator – 18 interviews, 210‑response survey</li><li>Design owner – IA, wireframes, tokenised UI kit, prototypes</li><li>Handoff champion – Zeplin / Storybook, QA walkthroughs</li></ul></section>
+      <section id="role">
+        <h2 class="section-title">4· My Role & Responsibilities</h2>
+        <ul class="bullets">
+          <li>Product & UX lead – vision, roadmap, success metrics</li>
+          <li>Research facilitator – 18 interviews, 210‑response survey</li>
+          <li>Design owner – IA, wireframes, tokenised UI kit, prototypes</li>
+          <li>Handoff champion – Zeplin / Storybook, QA walkthroughs</li>
+        </ul>
+      </section>
 
-    <!-- 5 PROCESS -->
-    <section id="process"><h2 class="section-title"><span class="chip essential"></span>5· Design Process</h2><img src="https://placehold.co/800x350/png?text=Double+Diamond" alt="Process diagram" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)"/></section>
+      <section id="process">
+        <h2 class="section-title">5· Design Process</h2><img src="https://placehold.co/800x350/png?text=Double+Diamond"
+          alt="Process diagram" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
+      </section>
 
-    <!-- 6 RESEARCH INSIGHTS -->
-    <section id="research"><h2 class="section-title"><span class="chip rec"></span>6· Research Insights</h2><blockquote>“I enrolled but couldn't tell which course mattered – the portal felt like a maze.”</blockquote><blockquote>“Videos buffer forever in my village hotspot … I just quit.”</blockquote></section>
+      <section id="research">
+        <h2 class="section-title">6· Research Insights</h2>
+        <blockquote>“I enrolled but couldn't tell which course mattered – the portal felt like a maze.”</blockquote>
+        <blockquote>“Videos buffer forever in my village hotspot … I just quit.”</blockquote>
+      </section>
 
-    <!-- 7 PERSONA -->
-    <section id="persona"><h2 class="section-title"><span class="chip rec"></span>7· Proto‑Persona</h2><img src="https://placehold.co/600x400/png?text=Persona" alt="Persona" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)"/></section>
+      <section id="persona">
+        <h2 class="section-title">7· Proto‑Persona</h2><img src="https://placehold.co/600x400/png?text=Persona"
+          alt="Persona" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
+      </section>
 
-    <!-- 8 USER FLOWS -->
-    <section id="flows"><h2 class="section-title"><span class="chip rec"></span>8· User Flows</h2><img src="https://placehold.co/700x350/png?text=User+Flow" alt="User flow" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)"/></section>
+      <section id="flows">
+        <h2 class="section-title">8· User Flows</h2><img src="https://placehold.co/700x350/png?text=User+Flow"
+          alt="User flow" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
+      </section>
 
-    <!-- 9 WIREFRAMES -->
-    <section id="wireframes"><h2 class="section-title"><span class="chip rec"></span>9· Wireframes</h2><div class="gallery"><img src="https://placehold.co/400x300/png?text=Dashboard+Wire" alt="Wire 1"/><img src="https://placehold.co/400x300/png?text=Course+Wire" alt="Wire 2"/></div></section>
+      <section id="wireframes">
+        <h2 class="section-title">9· Wireframes</h2>
+        <div class="gallery"><img src="https://placehold.co/400x300/png?text=Dashboard+Wire" alt="Wire 1" /><img
+            src="https://placehold.co/400x300/png?text=Course+Wire" alt="Wire 2" /></div>
+      </section>
 
-    <!-- 10 KEY DECISIONS -->
-    <section id="decisions"><h2 class="section-title"><span class="chip rec"></span>10· Key Design Decisions</h2><ul class="bullets"><li>Progressive onboarding split KYC into micro‑steps</li><li>Adaptive dashboard recommends next‑step courses via skill‑gap algo</li><li>Employer verification badge surfaces trusted companies</li><li>Bandwidth‑aware player auto‑switches to 360p & PDF fallback</li></ul></section>
+      <section id="decisions">
+        <h2 class="section-title">10· Key Design Decisions</h2>
+        <ul class="bullets">
+          <li>Progressive onboarding split KYC into micro‑steps</li>
+          <li>Adaptive dashboard recommends next‑step courses via skill‑gap algo</li>
+          <li>Employer verification badge surfaces trusted companies</li>
+          <li>Bandwidth‑aware player auto‑switches to 360p & PDF fallback</li>
+        </ul>
+      </section>
 
-    <!-- 11 CHALLENGES -->
-    <section id="challenges"><h2 class="section-title"><span class="chip rec"></span>11· Challenges & Solutions</h2><ul class="bullets"><li>Legacy CMS → headless‑friendly component library</li><li>Rural bandwidth → lazy‑loaded assets & offline reader mode</li><li>Bureaucratic gatekeepers → weekly design reviews with Joint Director & Secretary</li></ul></section>
+      <section id="challenges">
+        <h2 class="section-title">11· Challenges & Solutions</h2>
+        <ul class="bullets">
+          <li>Legacy CMS → headless‑friendly component library</li>
+          <li>Rural bandwidth → lazy‑loaded assets & offline reader mode</li>
+          <li>Bureaucratic gatekeepers → weekly design reviews with Joint Director & Secretary</li>
+        </ul>
+      </section>
 
-    <!-- 12 IMPACT -->
-    <section id="impact"><h2 class="section-title"><span class="chip essential"></span>12· Impact & Results</h2><p><strong>+42 % ↑</strong> course enrolments (90 days); completion <strong>65 %</strong> (vs 37 %). 315 UPSC prelim clears; CSAT 3.1 → 4.4 / 5 unlocking ₹8 cr follow‑on grant.</p></section>
+      <section id="impact">
+        <h2 class="section-title">12· Impact & Results</h2>
+        <p><strong>+42 % ↑</strong> course enrolments (90 days); completion <strong>65 %</strong> (vs 37 %). 315 UPSC
+          prelim clears; CSAT 3.1 → 4.4 / 5 unlocking ₹8 cr follow‑on grant.</p>
+      </section>
 
-    <!-- 13 PROTOTYPE -->
-    <section id="prototype"><h2 class="section-title"><span class="chip essential"></span>13· Interactive Prototype</h2><div class="figma-wrap"><iframe title="Naan Mudhalvan prototype" loading="lazy" allowfullscreen src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561&viewport=1421%2C473%2C0.13&t=ymO7BakWHgzUZAtc-1&scaling=min-zoom&chrome=0"></iframe></div></section>
+      <section id="prototype">
+        <h2 class="section-title">13· Interactive Prototype</h2>
+        <div class="figma-wrap"><iframe title="Naan Mudhalvan prototype" loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561&viewport=1421%2C473%2C0.13&t=ymO7BakWHgzUZAtc-1&scaling=min-zoom&chrome=0"></iframe>
+        </div>
+      </section>
 
-    <!-- 14 VISUAL GALLERY -->
-    <section id="gallery"><h2 class="section-title"><span class="chip essential"></span>14· Visual Gallery</h2><div class="gallery"><img src="https://placehold.co/400x300/png?text=Dashboard+HiFi" alt="Hi‑fi 1"/><img src="https://placehold.co/400x300/png?text=Course+HiFi" alt="Hi‑fi 2"/><img src="https://placehold.co/400x300/png?text=Mobile+Onboarding" alt="Hi‑fi 3"/></div></section>
+      <section id="gallery">
+        <h2 class="section-title">14· Visual Gallery</h2>
+        <div class="gallery"><img src="https://placehold.co/400x300/png?text=Dashboard+HiFi" alt="Hi‑fi 1" /><img
+            src="https://placehold.co/400x300/png?text=Course+HiFi" alt="Hi‑fi 2" /><img
+            src="https://placehold.co/400x300/png?text=Mobile+Onboarding" alt="Hi‑fi 3" /></div>
+      </section>
 
-    <!-- 15 LEARNINGS -->
-    <section id="learn"><h2 class="section-title"><span class="chip nice"></span>15· What I Learned & Next Steps</h2><p>Micro‑copy localisation beats UI polish in multi‑lingual rollouts; align stakeholder incentives with student outcomes to preserve momentum. <em>Next</em>: automate skill‑gap analytics for placement cells & real‑time KPI dashboard.</p></section>
+      <section id="learn">
+        <h2 class="section-title">15· What I Learned & Next Steps</h2>
+        <p>Micro‑copy localisation beats UI polish in multi‑lingual rollouts; align stakeholder incentives with student
+          outcomes to preserve momentum. <em>Next</em>: automate skill‑gap analytics for placement cells & real‑time KPI
+          dashboard.</p>
+      </section>
 
-    <!-- 16 JOURNEY MAP -->
-    <section id="journey"><h2 class="section-title"><span class="chip nice"></span>16· Empathy / Journey Map</h2><img src="https://placehold.co/800x400/png?text=Journey+Map" alt="Journey map" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)"/></section>
+      <section id="journey">
+        <h2 class="section-title">16· Empathy / Journey Map</h2><img
+          src="https://placehold.co/800x400/png?text=Journey+Map" alt="Journey map"
+          style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
+      </section>
 
-    <!-- 17 USABILITY TESTING -->
-    <section id="testing"><h2 class="section-title"><span class="chip nice"></span>17· Usability‑Test Findings</h2><ul class="bullets"><li>Progress bar redesign → task success ↑ 31 %</li><li>Filter moved to top tab → discoverability ↑ 48 %</li><li>Certificate download CTA → time on task ↓ 18 s</li></ul></section>
+      <section id="testing">
+        <h2 class="section-title">17· Usability‑Test Findings</h2>
+        <ul class="bullets">
+          <li>Progress bar redesign → task success ↑ 31 %</li>
+          <li>Filter moved to top tab → discoverability ↑ 48 %</li>
+          <li>Certificate download CTA → time on task ↓ 18 s</li>
+        </ul>
+      </section>
 
-    <!-- 18 DESIGN SYSTEM -->
-    <section id="designsys"><h2 class="section-title"><span class="chip nice"></span>18· Design‑System Tokens / Storybook</h2><img src="https://placehold.co/800x400/png?text=Storybook" alt="Storybook" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)"/></section>
-  </main>
-
+      <section id="designsys">
+        <h2 class="section-title">18· Design‑System Tokens / Storybook</h2><img
+          src="https://placehold.co/800x400/png?text=Storybook" alt="Storybook"
+          style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
+      </section>
+    </main>
+  </div>
   <footer>© <span id="year"></span> Teja Alamanda · Built with HTML/CSS</footer>
-
   <script>
-    document.addEventListener('DOMContentLoaded',()=>{
-      const obs=new IntersectionObserver(entries=>entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target);}}),{threshold:.1});
-      document.querySelectorAll('main section').forEach(sec=>obs.observe(sec));
-      document.getElementById('year').textContent=new Date().getFullYear();
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('main section');
+      const sidebarLinks = document.querySelectorAll('.sidebar .card-link');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-modal a');
+      const mobileNav = document.querySelector('.mobile-nav-modal');
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const id = entry.target.getAttribute('id');
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+
+            sidebarLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+
+            mobileLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, {
+        threshold: 0.3,
+        rootMargin: '0px 0px -30% 0px'
+      });
+
+      sections.forEach(section => observer.observe(section));
+
+      // Force scroll to hash on load
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) {
+          requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+
+      // Handle link clicks with better timing
+      [...sidebarLinks, ...mobileLinks].forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Initial visible section
+      if (sections.length > 0) {
+        sections[0].classList.add('visible');
+      }
+
+      // Auto-close mobile nav
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('show');
+        });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
     });
   </script>
+
+
 </body>
+
 </html>
