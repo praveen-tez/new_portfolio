@@ -20,7 +20,7 @@
   <!-- ---------- 5. Navbar ---------- -->
   <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
     <div class="container-full-width middle-align w-container">
-      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo"
+      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo" loading="lazy"
           height="56"></a>
       <nav id="nav-menu" class="nav-menu w-nav-menu">
         <a href="/pages/works.html" class="nav-link w-nav-link">Works</a>
@@ -53,8 +53,8 @@
             <p class="homepage-text" style="font-size: 16px; color: #fe3e6f;">Based in Vizag.</p>
           </div>
           <div class="relative-container">
-            <img class="bg-gradient-shape" src="/assets/mine/bg_shape.png" alt="Background Shape">
-            <img class="meditation-memoji" src="/assets/mine/raw.png" alt="Memoji">
+            <img class="bg-gradient-shape" src="/assets/mine/bg_shape.png" alt="Background Shape" loading="lazy">
+            <img class="meditation-memoji" src="/assets/mine/raw.png" alt="Memoji" loading="lazy">
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@
               </div>
             </div>
             <div class="featured-image">
-              <img src="/assets/projects/naan-mudhalvan.png" alt="Naan Mudhalvan">
+              <img src="/assets/projects/naan-mudhalvan.png" alt="Naan Mudhalvan" loading="lazy">
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@
               </div>
             </div>
             <div class="featured-image">
-              <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha">
+              <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha" loading="lazy">
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@
               </div>
             </div>
             <div class="featured-image">
-              <img src="/assets/projects/vitti-living.png" alt="Vitti Living">
+              <img src="/assets/projects/vitti-living.png" alt="Vitti Living" loading="lazy">
             </div>
           </div>
         </div>
@@ -149,7 +149,7 @@
             <!-- Repeat cards -->
             <a href="#" class="modern-project-card">
               <div class="project-image">
-                <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha" />
+                <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha" loading="lazy">
               </div>
               <div class="project-content">
                 <h3>Agrihitha</h3>
@@ -160,7 +160,7 @@
 
             <a href="#" class="modern-project-card">
               <div class="project-image">
-                <img src="/assets/projects/neengal-nalam.png" alt="Neengal Nalam" />
+                <img src="/assets/projects/neengal-nalam.png" alt="Neengal Nalam" loading="lazy"/>
               </div>
               <div class="project-content">
                 <h3>Neengal Nalam</h3>
@@ -172,7 +172,7 @@
             <!-- 3rd (cropped) -->
             <a href="#" class="modern-project-card">
               <div class="project-image">
-                <img src="/assets/projects/aqua-mobile.png" alt="Aqua" />
+                <img src="/assets/projects/aqua-mobile.png" alt="Aqua" loading="lazy"/>
               </div>
               <div class="project-content">
                 <h3>Aqua</h3>
@@ -214,7 +214,7 @@
 
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/japan-client.jpg" alt="Japan Client" />
+                <img src="/assets/testimonials/japan-client.jpg" alt="Japan Client" loading="lazy"/>
               </div>
               <div class="testimonial-content">
                 <p class="quote">“Teja’s clarity in design thinking and quick turnaround helped our product evolve rapidly. His approach is calm, structured, and impactful.”</p>
@@ -225,7 +225,7 @@
 
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Freelance Collaborator" />
+                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Freelance Collaborator" loading="lazy"/>
               </div>
               <div class="testimonial-content">
                 <p class="quote">“He’s thoughtful and thorough, and always delivers quality work that elevates the experience.”</p>
@@ -245,11 +245,12 @@
   <div class="container section">
     <div class="form-block w-form">
       <div class="emoji-wrapper">
-        <img src="/assets/mine/contact.png" width="250" height="250" alt="Hi!" class="memoji_hi" />
+        <img src="/assets/mine/contact.png" width="250" height="250" alt="Hi!" class="memoji_hi" loading="lazy"/>
       </div>
       
       <form name="contact" method="POST" data-netlify="true" class="form">
         <input type="hidden" name="form-name" value="contact" />
+        
 
         <h2 class="h2">Let’s have a conversation!!</h2>
         <div class="horizontal-flex">
@@ -275,7 +276,7 @@
               name="email"
               maxlength="100"
               required
-              placeholder="you@example.com"
+              placeholder="your@example.com"
             />
           </div>
         </div>
@@ -340,7 +341,7 @@
         </div>
       </div>
     </footer>
-    
+
   </main>
 
   <!-- ▸ Scripts -->
@@ -400,9 +401,30 @@
   });
 </script>
 
+<script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
+
+    if (!name || !email) {
+      e.preventDefault(); // Stop form from submitting
+      alert("Please fill in both name and email.");
+    }
+  });
+</script>
+
+
 
 
 
 </body>
 
 </html>
+
+
+
+
+
+
+
+

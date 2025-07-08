@@ -144,7 +144,9 @@
     }
 
     .card-link.active {
-      background: linear-gradient(120deg, var(--g-bg), var(--g-via2), var(--g-bg2));
+      /* background: linear-gradient(120deg, var(--g-bg), var(--g-via2), var(--g-bg2)); */
+      background: #fe3e6f;
+      ;
 
       font-weight: 600;
     }
@@ -179,7 +181,8 @@
     }
 
     .card-link.active {
-      background: linear-gradient(120deg, var(--g-bg), var(--g-via2), var(--g-bg2));
+      background: #fe3e6f;
+
       color: white;
       font-weight: 600;
     }
@@ -339,6 +342,64 @@
       }
     }
   </style>
+
+  <style>
+    #overview {
+  padding: 2rem 1rem;
+  background-color: #f9fafb;
+  border-radius: 12px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #ec4899;
+}
+
+.project-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.project-insights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.insight-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.insight-label {
+  color: #64748B;
+}
+
+.pink { color: #EC4899; }
+.indigo { color: #6366F1; }
+.sky { color: #0EA5E9; }
+.green { color: #22C55E; }
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+  </style>
 </head>
 
 <body>
@@ -412,27 +473,138 @@
           src="/assets/18_sections/18.png" alt="" /></a>
     </nav>
     <main>
+
+
       <section id="overview">
         <h2 class="section-title">1· Project Overview</h2>
-        <p><strong>Naan Mudhalvan</strong> is Tamil Nadu’s flagship massive‑upskilling platform. Since <time
-            datetime="2022-03-01">Mar 2022</time> it has trained <strong>13.14 lakh</strong> students across 700+
-          colleges (20 417 faculty certified, 200+ industry‑curated courses).</p>
+        <p><strong>Client:</strong> Tamil Nadu Skill Development Corporation (TNSDC)</p>
+        <p><strong>Role:</strong> Product & UX Lead</p>
+        <p><strong>Timeline:</strong> 6 months</p>
+        <p><strong>Team:</strong> 1 PM, 2 Devs, 1 QA, 1 UI Designer, 1 UX Researcher</p>  
+
+        <p><strong>Tools:</strong> Figma, Zeplin, Storybook, Google Forms</p>
+        <p><strong>Tech Stack:</strong> React, Node.js, MongoDB</p>
+        <p><strong>Link:</strong> <a href="https://naanmudhalvan.tnsdc.gov.in" target="_blank">Naan Mudhalvan</a></p>
+        <br>
+        <p><strong>Project Type:</strong> Government Skill Development Platform</p>
+        <p><strong>Industry:</strong> Education & Skill Development</p>
+        <p><strong>Target Audience:</strong> Tamil Nadu youth (18-30 years), especially from rural areas</p>
+        <p><strong>Languages:</strong> Tamil, English</p>
+        <p><strong>Accessibility:</strong> WCAG 2.1 AA compliant</p>
+        <p><strong>Problem Statement:</strong> Create a unified platform for Tamil Nadu youth to explore careers, access
+          training, apply for internships, and get mentorship.</p>
+        <p><strong>Solution:</strong> A comprehensive skill development platform with career exploration,
+          skill development courses, mentorship, internships, and placement support.</p>
+        <p><strong>Outcome:</strong> 13.14+ lakh students trained, 700+ colleges onboarded, 200+ curated industry
+          courses, 20,417+ faculty certified.</p>
+        <p><strong>Impact:</strong> +42% ↑ course enrolments, completion rate improved from 37% to 65%, 315 UPSC prelim
+          clears, CSAT score increased from 3.1 to 4.4 out of 5, unlocking ₹8 crore follow-on grant.</p>
+        <p><strong>Next Steps:</strong> Automate skill-gap analytics for placement cells, develop real-time KPI dashboard.</p>
+        <p><strong>Learnings:</strong> Micro-copy localisation beats UI polish in multi-lingual rollouts; align
+          stakeholder incentives with student outcomes to preserve momentum.</p>
+        <p><strong>Project URL:</strong> <a href="https://naanmudhalvan.tnsdc.gov.in" target="_blank">Naan Mudhalvan</a></p>
+        <p><strong>GitHub:</strong> <a href="https:// github.com/tejaalamanda/naanmudhalvan" target="_blank">GitHub
+            Repository</a></p>
+        <p><strong>Figma Prototype:</strong> <a href="https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561&viewport=1421%2C473%2C0.13&t=ymO7BakWHgzUZAtc-1&scaling=min-zoom&chrome=0"
+            target="_blank">Interactive Prototype</a></p>
+        <p><strong>Design System:</strong> <a href="https://naanmudhalvan.tnsdc.gov.in/design-system"
+            target="_blank">Naan Mudhalvan Design System</a></p>
+        <p><strong>Contact:</strong>
+        <p><strong>Key Features:</strong> Career exploration, skill development courses, mentorship, internships, placement support</p>
+  
+
+        <br><br>
+
+        <p> <strong>Naan Mudhalvan</strong> is Tamil Nadu’s official skill development platform — launched to equip youth with
+          career-focused skills, mentorship, internships, and placement support.</p>
+          <br>
+        <div class="project-insights" style="display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1.5rem;">
+    <div>
+      <div style="font-size:1.5rem;font-weight:700;color:#EC4899;">13.14+ lakh</div>
+      <div style="color:#64748B;">students trained</div>
+    </div>
+    <div>
+      <div style="font-size:1.5rem;font-weight:700;color:#6366F1;">700+</div>
+      <div style="color:#64748B;">colleges onboarded</div>
+    </div>
+    <div>
+      <div style="font-size:1.5rem;font-weight:700;color:#0EA5E9;">200+</div>
+      <div style="color:#64748B;">curated industry courses</div>
+    </div>
+    <div>
+      <div style="font-size:1.5rem;font-weight:700;color:#22C55E;">20,417+</div>
+      <div style="color:#64748B;">faculty certified</div>
+    </div>
+  </div>
       </section>
+
+      <section id="overview">
+  <h2 class="section-title">1· Project Overview</h2>
+
+  <div class="project-summary-grid">
+    <div><strong>Client:</strong><br> Tamil Nadu Skill Development Corporation (TNSDC)</div>
+    <div><strong>Role:</strong><br> Product & UX Lead</div>
+    <div><strong>Timeline:</strong><br> 6 months</div>
+    <div><strong>Team:</strong><br> 1 PM, 2 Devs, 1 QA, 1 UI Designer, 1 UX Researcher</div>
+    <div><strong>Tools:</strong><br> Figma, Zeplin, Storybook, Google Forms</div>
+    <div><strong>Tech Stack:</strong><br> React, Node.js, MongoDB</div>
+    <div><strong>Target Audience:</strong><br> Tamil Nadu youth (18–30 years), especially from rural areas</div>
+    <div><strong>Languages:</strong><br> Tamil, English</div>
+    <div><strong>Accessibility:</strong><br> WCAG 2.1 AA compliant</div>
+  </div>
+
+  <br>
+  <p><strong>Problem:</strong> Youth lacked a single platform to explore careers, access training, apply for internships, and get mentorship.</p>
+  <p><strong>Solution:</strong> Unified skill development platform with career paths, 200+ courses, mentorship, internships, and placement support.</p>
+
+  <div class="project-insights">
+    <div>
+      <div class="insight-number pink">13.14+ lakh</div>
+      <div class="insight-label">students trained</div>
+    </div>
+    <div>
+      <div class="insight-number indigo">700+</div>
+      <div class="insight-label">colleges onboarded</div>
+    </div>
+    <div>
+      <div class="insight-number sky">200+</div>
+      <div class="insight-label">industry courses</div>
+    </div>
+    <div>
+      <div class="insight-number green">20,417+</div>
+      <div class="insight-label">faculty certified</div>
+    </div>
+  </div>
+
+  <p><strong>Impact:</strong> +42% ↑ course enrolments, completion rate ↑ from 37% to 65%, 315 UPSC prelim clears, CSAT ↑ from 3.1 to 4.4/5, unlocked ₹8 crore follow-on grant.</p>
+  <p><strong>Next Steps:</strong> Automate skill-gap analytics for placement cells, develop KPI dashboard.</p>
+  <p><strong>Learnings:</strong> Micro-copy localisation > UI polish in multilingual rollouts; align incentives with outcomes.</p>
+
+  <div class="links-grid">
+    <p><strong>Project URL:</strong><br> <a href="https://naanmudhalvan.tnsdc.gov.in" target="_blank">naanmudhalvan.tnsdc.gov.in</a></p>
+    <p><strong>GitHub:</strong><br> <a href="https://github.com/tejaalamanda/naanmudhalvan" target="_blank">GitHub Repository</a></p>
+    <p><strong>Figma Prototype:</strong><br> <a href="https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561" target="_blank">View Prototype</a></p>
+    <p><strong>Design System:</strong><br> <a href="https://naanmudhalvan.tnsdc.gov.in/design-system" target="_blank">View Design System</a></p>
+    <p><strong>Key Features:</strong><br> Career exploration, skill development, mentorship, internships, placements</p>
+    <p><strong>Contact:</strong><br> teja.design@gmail.com</p>
+  </div>
+</section>
+
 
       <section id="context">
         <h2 class="section-title">2· Business Context & KPIs</h2>
+        <p>This was a high-impact government project with strong KPIs:</p>
+        <br>
         <ul class="bullets">
-          <li>≥ 10 lakh students skilled / year (funding prerequisite)</li>
-          <li>≥ 60 % course completion (baseline 37 %)</li>
-          <li>+30 % uplift in government‑school graduates entering college</li>
+          <li>Skill 10+ lakh students per year</li>
+          <li>Improve course completion rate from 37% → 60%+</li>
+          <li>Increase college entry rate of government-school students by 30%</li>
         </ul>
       </section>
 
       <section id="problem">
         <h2 class="section-title">3· Problem Statement</h2>
-        <p>Analytics showed a <strong>73 % drop‑off</strong> after first login and only <strong>10 % profile
-            completion</strong>. Students felt overwhelmed by 200+ courses; employers lacked a trust signal; rural
-          bandwidth throttled video lessons.</p>
+        <p>Before Naan Mudhalvan, there was no single platform that helped Tamil Nadu’s youth explore careers, access training, apply for internships, or get mentorship in one place. Students had to rely on scattered sources — word-of-mouth, offline announcements, or third-party portals.</p>
       </section>
 
       <section id="role">
