@@ -119,9 +119,11 @@ section.visible {
 }
 
 .horizontal-flex---30px {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
 }
 
 .vertical-flex {
@@ -170,7 +172,7 @@ section.visible {
     white-space: nowrap;
 }
 
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
     .chip {
         font-size: 0.8125rem;
         padding: 0.4rem 0.75rem;
@@ -179,7 +181,62 @@ section.visible {
     .chip-text {
         font-size: 0.875rem;
     }
+} */
+
+@media (max-width: 768px) {
+  .horizontal-flex---30px {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .vertical-flex {
+    align-items: center;
+  }
+
+  .relative-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 240px;  /* ✅ Limit container width */
+    margin: 0 auto;
+  }
+
+  .bg-gradient-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+  }
+
+  .meditation-memoji {
+    position: relative;
+    max-width:160px !important;
+    width: 100%;
+    height: auto !important;
+    z-index: 1;
+  }
+
+  .h1 {
+    font-size: 1.75rem;
+  }
+
+  .h4,
+  .h5 {
+    font-size: 1rem;
+  }
+
+  .homepage-text {
+    font-size: 0.95rem;
+  }
 }
+
 
 /* ---------- 5. Navbar ---------- */
 .navbar {
@@ -480,9 +537,7 @@ section.visible {
 /* ---------- 8. Bento Grid / Carousel ---------- */
 .carousel-container {
     position: relative;
-    overflow: hidden;
-    margin: 0 auto;
-    padding-inline: 2.5rem;
+   
 }
 
 
@@ -523,6 +578,11 @@ section.visible {
 
 .carousel-btn.right {
     right: -1.5rem;
+}
+
+.carousel-btn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-50%) scale(1.1);
 }
 
 .modern-project-card {
@@ -598,6 +658,18 @@ section.visible {
     opacity: 1;
 }
 
+/* ✅ Image zoom on card hover */
+.modern-project-card:hover .project-image img {
+  transform: scale(1.08);
+  transition: transform 0.4s ease;
+}
+
+/* ✅ Card background color change */
+.modern-project-card:hover .project-content {
+  background-color: #c0c2c5; /* Light blue tint – customize as needed */
+}
+
+
 @media (max-width: 768px) {
     .modern-project-card {
         flex: 0 0 80%;
@@ -612,10 +684,10 @@ section.visible {
 /* ---------- 10. Testimonials Section ---------- */
 .testimonial-carousel {
     position: relative;
-    display: flex;
+    /* display: flex;
     align-items: center;
     justify-content: flex-start;
-    overflow: hidden;
+    overflow: hidden; */
 }
 
 .testimonial-track {
@@ -642,6 +714,7 @@ section.visible {
     display: flex;
     flex-direction: column;
     align-items: center;
+    transition: transform 0.3s ease;
 }
 
 .testimonial-photo img {
@@ -670,26 +743,38 @@ section.visible {
 }
 
 .testimonial-btn {
-    background: #fff;
-    border: 1px solid #ccc;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    padding: 0.5rem 0.7rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10; /* Ensures it's in front of cards */
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
 }
 
 .testimonial-btn.left {
-    left: -1rem;
+  left: -1rem; /* or 0.5rem if you want them tighter */
 }
 
 .testimonial-btn.right {
-    right: -1rem;
+  right: -1rem;
 }
+
+.testimonial-btn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-50%) scale(1.1);
+}
+
 
 /* ---------- 11. Form Section ---------- */
 .form-block {

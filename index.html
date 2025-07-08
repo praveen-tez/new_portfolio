@@ -53,8 +53,8 @@
             <p class="homepage-text" style="font-size: 16px; color: #fe3e6f;">Based in Vizag.</p>
           </div>
           <div class="relative-container">
-            <img class="bg-gradient-shape" src="/assets/mine/bg_shape.png" alt="Background Shape" loading="lazy">
-            <img class="meditation-memoji" src="/assets/mine/raw.png" alt="Memoji" loading="lazy">
+            <img class="bg-gradient-shape" src="/assets/mine/bg_shape.png" alt="Background Shape">
+            <img class="meditation-memoji" src="/assets/mine/raw.png" alt="Memoji"loading="lazy">
           </div>
         </div>
       </div>
@@ -234,6 +234,17 @@
               </div>
             </div>
 
+            <div class="testimonial-card">
+              <div class="testimonial-photo">
+                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Freelance Collaborator" />
+              </div>
+              <div class="testimonial-content">
+                <p class="quote">“He’s thoughtful and thorough, and always delivers quality work that elevates the experience.”</p>
+                <h4 class="author">Freelance</h4>
+                <span class="role">Design Consultant</span>
+              </div>
+            </div>
+
           </div>
           <button class="testimonial-btn right">❯</button>
         </div>
@@ -365,23 +376,60 @@
     });
   </script>
 
+ <!-- recent project curosel -->
   <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.querySelector('.carousel-track');
-    const leftBtn = document.querySelector('.carousel-btn.left');
-    const rightBtn = document.querySelector('.carousel-btn.right');
+  const track = document.querySelector('.carousel-track');
+  const cards = document.querySelectorAll('.modern-project-card');
+  const leftBtn = document.querySelector('.carousel-btn.left');
+  const rightBtn = document.querySelector('.carousel-btn.right');
 
-    const scrollAmount = track.clientWidth * 0.5; // Scroll by ~1 card
+  let cardWidth = cards[0].offsetWidth + 24; // Adjusted for gap (1.5rem = 24px)
+  let currentIndex = 0;
 
-    leftBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  function moveTo(index) {
+    track.scrollTo({
+      left: index * cardWidth,
+      behavior: 'auto' // smooth chnaged
     });
+  }
 
-    rightBtn.addEventListener('click', () => {
-      track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    });
+  // Auto-slide every 4 seconds
+  let autoSlide = setInterval(() => {
+    currentIndex = (currentIndex + 1) % cards.length;
+    moveTo(currentIndex);
+  }, 3000);
+
+  // Manual control (optional)
+  leftBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+    moveTo(currentIndex);
+    resetInterval();
   });
+
+  rightBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % cards.length;
+    moveTo(currentIndex);
+    resetInterval();
+  });
+
+  // Pause auto-slide on hover
+  track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  track.addEventListener('mouseleave', () => {
+    autoSlide = setInterval(() => {
+      currentIndex = (currentIndex + 1) % cards.length;
+      moveTo(currentIndex);
+    }, 3000); // speed coursel
+  });
+
+  function resetInterval() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => {
+      currentIndex = (currentIndex + 1) % cards.length;
+      moveTo(currentIndex);
+    }, 3000);
+  }
 </script>
+
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
@@ -390,26 +438,65 @@
     const rightBtn = document.querySelector('.testimonial-btn.right');
 
     const scrollAmount = () => track.clientWidth;
+    const maxScrollLeft = () => track.scrollWidth - track.clientWidth;
 
+    let autoSlide;
+
+    function animateScroll(to) {
+      const start = track.scrollLeft;
+      const change = to - start;
+      const duration = 300; // Animation duration in ms (lower = faster)
+      let startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = timestamp - startTime;
+        const percent = Math.min(progress / duration, 1);
+        track.scrollLeft = start + change * percent;
+        if (progress < duration) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function scrollNext() {
+      const next = track.scrollLeft + scrollAmount();
+      animateScroll(next >= maxScrollLeft() ? 0 : next);
+    }
+
+    function scrollPrev() {
+      const prev = track.scrollLeft - scrollAmount();
+      animateScroll(prev <= 0 ? maxScrollLeft() : prev);
+    }
+
+    function startAutoSlide() {
+      autoSlide = setInterval(scrollNext, 2000); // Auto-slide every 2s
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlide);
+      startAutoSlide();
+    }
+
+    // Button events
     leftBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+      scrollPrev();
+      resetAutoSlide();
     });
 
     rightBtn.addEventListener('click', () => {
-      track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+      scrollNext();
+      resetAutoSlide();
     });
-  });
-</script>
 
-<script>
-  document.querySelector("form").addEventListener("submit", function (e) {
-    const name = document.querySelector("#name").value.trim();
-    const email = document.querySelector("#email").value.trim();
+    // Pause on hover
+    track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+    track.addEventListener('mouseleave', startAutoSlide);
 
-    if (!name || !email) {
-      e.preventDefault(); // Stop form from submitting
-      alert("Please fill in both name and email.");
-    }
+    // Start autoplay
+    startAutoSlide();
   });
 </script>
 
