@@ -551,6 +551,7 @@ section.visible {
     scroll-padding: 1rem;
     mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    
 }
 
 .carousel-track::-webkit-scrollbar {
@@ -595,6 +596,9 @@ section.visible {
     text-decoration: none;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     position: relative;
+
+    
+    
 }
 
 .modern-project-card:hover {
@@ -617,8 +621,11 @@ section.visible {
 }
 
 .project-content {
-    padding: 1.3rem 1.4rem;
     background-color: white;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 30px;
+    padding-bottom: 30px;
 }
 
 .project-content h3 {
@@ -697,6 +704,16 @@ section.visible {
     gap: 2rem;
     padding: 1rem;
     scroll-snap-type: x mandatory;
+
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-inline: 2rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 1rem;
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
 .testimonial-track::-webkit-scrollbar {
@@ -704,17 +721,19 @@ section.visible {
 }
 
 .testimonial-card {
-    flex: 0 0 100%;
-    max-width: 100%;
-    background: #fafafa;
+    flex: 0 0 80%;
+    max-width: 80%;
+    background: #f1f1f1;
     border-radius: 1rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    padding: 2rem 1.5rem;
+    padding: 3rem 1rem;
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
     transition: transform 0.3s ease;
+
+    
 }
 
 .testimonial-photo img {
@@ -760,6 +779,7 @@ section.visible {
   justify-content: center;
   width: 40px;
   height: 40px;
+  
 }
 
 .testimonial-btn.left {

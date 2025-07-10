@@ -343,63 +343,75 @@
     }
   </style>
 
+
   <style>
     #overview {
-  padding: 2rem 1rem;
-  background-color: #f9fafb;
-  border-radius: 12px;
-}
+      padding: 2rem 1rem;
+      background-color: #f9fafb;
+      border-radius: 12px;
+    }
 
-.section-title {
-  font-size: 1.8rem;
-  margin-bottom: 1.5rem;
-  color: #ec4899;
-}
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #ec4899;
+    }
 
-.project-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-}
+    .project-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
 
-.project-insights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin: 2rem 0;
-}
+    .project-insights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
 
-.insight-number {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
+    .insight-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
 
-.insight-label {
-  color: #64748B;
-}
+    .insight-label {
+      color: #64748B;
+    }
 
-.pink { color: #EC4899; }
-.indigo { color: #6366F1; }
-.sky { color: #0EA5E9; }
-.green { color: #22C55E; }
+    .pink {
+      color: #EC4899;
+    }
 
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
+    .indigo {
+      color: #6366F1;
+    }
 
-a {
-  color: #2563eb;
-  text-decoration: none;
-}
+    .sky {
+      color: #0EA5E9;
+    }
 
-a:hover {
-  text-decoration: underline;
-}
+    .green {
+      color: #22C55E;
+    }
 
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
   </style>
+
 </head>
 
 <body>
@@ -475,120 +487,49 @@ a:hover {
     <main>
 
 
+
       <section id="overview">
         <h2 class="section-title">1· Project Overview</h2>
-        <p><strong>Client:</strong> Tamil Nadu Skill Development Corporation (TNSDC)</p>
-        <p><strong>Role:</strong> Product & UX Lead</p>
-        <p><strong>Timeline:</strong> 6 months</p>
-        <p><strong>Team:</strong> 1 PM, 2 Devs, 1 QA, 1 UI Designer, 1 UX Researcher</p>  
 
-        <p><strong>Tools:</strong> Figma, Zeplin, Storybook, Google Forms</p>
-        <p><strong>Tech Stack:</strong> React, Node.js, MongoDB</p>
-        <p><strong>Link:</strong> <a href="https://naanmudhalvan.tnsdc.gov.in" target="_blank">Naan Mudhalvan</a></p>
+        <div class="project-summary-grid">
+          <div><strong>Client:</strong><br> Tamil Nadu Skill Development Corporation (TNSDC)</div>
+          <div><strong>Role:</strong><br> Product & UX Lead</div>
+          <div><strong>Timeline:</strong><br> 3 months</div>
+          <div><strong>Team:</strong><br> 1 PM, 2 Devs, 1 QA, 1 UI Designer, 1 UX Researcher</div>
+          <div><strong>Tools:</strong><br> Figma, ClickUp, Google Forms, Google Sheets, Wireframing Tools</div>
+          <div><strong>Target Audience:</strong><br> Tamil Nadu youth (18–30 years), especially from rural areas</div>
+          <div><strong>Languages:</strong><br> Tamil, English</div>
+          <div>
+            <p><strong>Project URL:</strong><br> <a href="https://naanmudhalvan.tnsdc.gov.in"
+              target="_blank">naanmudhalvan.tnsdc.gov.in</a></p>
+
+          </div>
+        </div>
+
         <br>
-        <p><strong>Project Type:</strong> Government Skill Development Platform</p>
-        <p><strong>Industry:</strong> Education & Skill Development</p>
-        <p><strong>Target Audience:</strong> Tamil Nadu youth (18-30 years), especially from rural areas</p>
-        <p><strong>Languages:</strong> Tamil, English</p>
-        <p><strong>Accessibility:</strong> WCAG 2.1 AA compliant</p>
-        <p><strong>Problem Statement:</strong> Create a unified platform for Tamil Nadu youth to explore careers, access
-          training, apply for internships, and get mentorship.</p>
-        <p><strong>Solution:</strong> A comprehensive skill development platform with career exploration,
-          skill development courses, mentorship, internships, and placement support.</p>
-        <p><strong>Outcome:</strong> 13.14+ lakh students trained, 700+ colleges onboarded, 200+ curated industry
-          courses, 20,417+ faculty certified.</p>
-        <p><strong>Impact:</strong> +42% ↑ course enrolments, completion rate improved from 37% to 65%, 315 UPSC prelim
-          clears, CSAT score increased from 3.1 to 4.4 out of 5, unlocking ₹8 crore follow-on grant.</p>
-        <p><strong>Next Steps:</strong> Automate skill-gap analytics for placement cells, develop real-time KPI dashboard.</p>
-        <p><strong>Learnings:</strong> Micro-copy localisation beats UI polish in multi-lingual rollouts; align
-          stakeholder incentives with student outcomes to preserve momentum.</p>
-        <p><strong>Project URL:</strong> <a href="https://naanmudhalvan.tnsdc.gov.in" target="_blank">Naan Mudhalvan</a></p>
-        <p><strong>GitHub:</strong> <a href="https:// github.com/tejaalamanda/naanmudhalvan" target="_blank">GitHub
-            Repository</a></p>
-        <p><strong>Figma Prototype:</strong> <a href="https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561&viewport=1421%2C473%2C0.13&t=ymO7BakWHgzUZAtc-1&scaling=min-zoom&chrome=0"
-            target="_blank">Interactive Prototype</a></p>
-        <p><strong>Design System:</strong> <a href="https://naanmudhalvan.tnsdc.gov.in/design-system"
-            target="_blank">Naan Mudhalvan Design System</a></p>
-        <p><strong>Contact:</strong>
-        <p><strong>Key Features:</strong> Career exploration, skill development courses, mentorship, internships, placement support</p>
-  
+       
+       
+        <div class="project-insights">
+          <div>
+            <div class="insight-number pink">13.14+ lakh</div>
+            <div class="insight-label">students trained</div>
+          </div>
+          <div>
+            <div class="insight-number indigo">700+</div>
+            <div class="insight-label">colleges onboarded</div>
+          </div>
+          <div>
+            <div class="insight-number sky">200+</div>
+            <div class="insight-label">industry courses</div>
+          </div>
+          <div>
+            <div class="insight-number green">20,417+</div>
+            <div class="insight-label">faculty certified</div>
+          </div>
+        </div>
 
-        <br><br>
-
-        <p> <strong>Naan Mudhalvan</strong> is Tamil Nadu’s official skill development platform — launched to equip youth with
-          career-focused skills, mentorship, internships, and placement support.</p>
-          <br>
-        <div class="project-insights" style="display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1.5rem;">
-    <div>
-      <div style="font-size:1.5rem;font-weight:700;color:#EC4899;">13.14+ lakh</div>
-      <div style="color:#64748B;">students trained</div>
-    </div>
-    <div>
-      <div style="font-size:1.5rem;font-weight:700;color:#6366F1;">700+</div>
-      <div style="color:#64748B;">colleges onboarded</div>
-    </div>
-    <div>
-      <div style="font-size:1.5rem;font-weight:700;color:#0EA5E9;">200+</div>
-      <div style="color:#64748B;">curated industry courses</div>
-    </div>
-    <div>
-      <div style="font-size:1.5rem;font-weight:700;color:#22C55E;">20,417+</div>
-      <div style="color:#64748B;">faculty certified</div>
-    </div>
-  </div>
+        
       </section>
-
-      <section id="overview">
-  <h2 class="section-title">1· Project Overview</h2>
-
-  <div class="project-summary-grid">
-    <div><strong>Client:</strong><br> Tamil Nadu Skill Development Corporation (TNSDC)</div>
-    <div><strong>Role:</strong><br> Product & UX Lead</div>
-    <div><strong>Timeline:</strong><br> 6 months</div>
-    <div><strong>Team:</strong><br> 1 PM, 2 Devs, 1 QA, 1 UI Designer, 1 UX Researcher</div>
-    <div><strong>Tools:</strong><br> Figma, Zeplin, Storybook, Google Forms</div>
-    <div><strong>Tech Stack:</strong><br> React, Node.js, MongoDB</div>
-    <div><strong>Target Audience:</strong><br> Tamil Nadu youth (18–30 years), especially from rural areas</div>
-    <div><strong>Languages:</strong><br> Tamil, English</div>
-    <div><strong>Accessibility:</strong><br> WCAG 2.1 AA compliant</div>
-  </div>
-
-  <br>
-  <p><strong>Problem:</strong> Youth lacked a single platform to explore careers, access training, apply for internships, and get mentorship.</p>
-  <p><strong>Solution:</strong> Unified skill development platform with career paths, 200+ courses, mentorship, internships, and placement support.</p>
-
-  <div class="project-insights">
-    <div>
-      <div class="insight-number pink">13.14+ lakh</div>
-      <div class="insight-label">students trained</div>
-    </div>
-    <div>
-      <div class="insight-number indigo">700+</div>
-      <div class="insight-label">colleges onboarded</div>
-    </div>
-    <div>
-      <div class="insight-number sky">200+</div>
-      <div class="insight-label">industry courses</div>
-    </div>
-    <div>
-      <div class="insight-number green">20,417+</div>
-      <div class="insight-label">faculty certified</div>
-    </div>
-  </div>
-
-  <p><strong>Impact:</strong> +42% ↑ course enrolments, completion rate ↑ from 37% to 65%, 315 UPSC prelim clears, CSAT ↑ from 3.1 to 4.4/5, unlocked ₹8 crore follow-on grant.</p>
-  <p><strong>Next Steps:</strong> Automate skill-gap analytics for placement cells, develop KPI dashboard.</p>
-  <p><strong>Learnings:</strong> Micro-copy localisation > UI polish in multilingual rollouts; align incentives with outcomes.</p>
-
-  <div class="links-grid">
-    <p><strong>Project URL:</strong><br> <a href="https://naanmudhalvan.tnsdc.gov.in" target="_blank">naanmudhalvan.tnsdc.gov.in</a></p>
-    <p><strong>GitHub:</strong><br> <a href="https://github.com/tejaalamanda/naanmudhalvan" target="_blank">GitHub Repository</a></p>
-    <p><strong>Figma Prototype:</strong><br> <a href="https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561" target="_blank">View Prototype</a></p>
-    <p><strong>Design System:</strong><br> <a href="https://naanmudhalvan.tnsdc.gov.in/design-system" target="_blank">View Design System</a></p>
-    <p><strong>Key Features:</strong><br> Career exploration, skill development, mentorship, internships, placements</p>
-    <p><strong>Contact:</strong><br> teja.design@gmail.com</p>
-  </div>
-</section>
 
 
       <section id="context">
@@ -604,28 +545,50 @@ a:hover {
 
       <section id="problem">
         <h2 class="section-title">3· Problem Statement</h2>
-        <p>Before Naan Mudhalvan, there was no single platform that helped Tamil Nadu’s youth explore careers, access training, apply for internships, or get mentorship in one place. Students had to rely on scattered sources — word-of-mouth, offline announcements, or third-party portals.</p>
+        <p>Before Naan Mudhalvan, there was no single platform that helped Tamil Nadu’s youth explore careers, access
+          training, apply for internships, or get mentorship in one place. Students had to rely on scattered sources —
+          word-of-mouth, offline announcements, or third-party portals.</p>
+          <br>
+           <p><strong>Solution:</strong> <br>
+            Unified skill development platform with career paths, 200+ courses, mentorship,
+          internships, and placement support.</p>
       </section>
 
       <section id="role">
         <h2 class="section-title">4· My Role & Responsibilities</h2>
+        <p>I was the only product designer on this large-scale public platform. I handled:</p>
+        <br>
         <ul class="bullets">
-          <li>Product & UX lead – vision, roadmap, success metrics</li>
-          <li>Research facilitator – 18 interviews, 210‑response survey</li>
-          <li>Design owner – IA, wireframes, tokenised UI kit, prototypes</li>
-          <li>Handoff champion – Zeplin / Storybook, QA walkthroughs</li>
+          <li><strong>User Research:</strong> interviews, surveys, usability testing</li>
+          <li><strong>Research facilitator:</strong> 18 interviews, 210‑response survey</li>
+          <li><strong>Design owner:</strong> IA, wireframes, tokenised UI kit, prototypes</li>
+          <li><strong>Modules Designed:</strong> student portal, app, admin dashboards, internal tools</li>
+          <li><strong>Design System:</strong> reusable tokens, UI components, Figma files</li>
+          <li><strong>Testing:</strong> full flow testing before launch</li>
         </ul>
+        <br>
+        <p>Worked closely with developers, PM, API/backend teams, and government officials. We collaborated like a family to deliver the platform under a tight deadline.</p>
       </section>
 
       <section id="process">
         <h2 class="section-title">5· Design Process</h2><img src="https://placehold.co/800x350/png?text=Double+Diamond"
           alt="Process diagram" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
+          <br>
+          <p>We followed an adaptive sprint model, aligned with backend and stakeholder cycles.</p>
       </section>
 
       <section id="research">
         <h2 class="section-title">6· Research Insights</h2>
         <blockquote>“I enrolled but couldn't tell which course mattered – the portal felt like a maze.”</blockquote>
         <blockquote>“Videos buffer forever in my village hotspot … I just quit.”</blockquote>
+        <br>
+        <p><strong>Key Insights:</strong></p>
+        <ul class="bullets">
+          <br>
+          <li>Need for clear course pathways and recommendations</li>
+          <li>Importance of offline access and low-bandwidth solutions</li>
+          <li>Value of community support and peer learning</li>
+        </ul>
       </section>
 
       <section id="persona">
@@ -657,24 +620,39 @@ a:hover {
       <section id="challenges">
         <h2 class="section-title">11· Challenges & Solutions</h2>
         <ul class="bullets">
-          <li>Legacy CMS → headless‑friendly component library</li>
-          <li>Rural bandwidth → lazy‑loaded assets & offline reader mode</li>
-          <li>Bureaucratic gatekeepers → weekly design reviews with Joint Director & Secretary</li>
+          <li>Huge scope, tight deadlines – <strong>120+ screens</strong> in under 6 weeks</li>
+          <li>Changing requirements from 4+ departments</li>
+          <li>Low bandwidth – used lazy loading and fallback assets</li>
+          <li>No dark mode – focused entirely on an accessible, light UI</li>
+          <li>Govt coordination – weekly reviews with Joint Director & IAS officers</li>
+          <li>Burnout risk – balanced quality with fast turnaround using team support</li>
         </ul>
       </section>
 
       <section id="impact">
         <h2 class="section-title">12· Impact & Results</h2>
-        <p><strong>+42 % ↑</strong> course enrolments (90 days); completion <strong>65 %</strong> (vs 37 %). 315 UPSC
-          prelim clears; CSAT 3.1 → 4.4 / 5 unlocking ₹8 cr follow‑on grant.</p>
+        <ul class="bullets">
+          <li>+42% increase in enrollments in first 90 days</li>
+          <li>Completion rate improved from 37% → 65%</li>
+          <li>315+ UPSC prelims cleared via the CSAT module</li>
+          <li>23 lakh+ users onboarded by 2024</li>
+          <li>₹8 Cr grant unlocked post-launch for scaling</li>
+        </ul>
       </section>
 
-      <section id="prototype">
-        <h2 class="section-title">13· Interactive Prototype</h2>
-        <div class="figma-wrap"><iframe title="Naan Mudhalvan prototype" loading="lazy" allowfullscreen
-            src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/v2B7D8KEE5ETFM27Unj0mg/My-Portfolio?page-id=181%3A10&node-id=743-5561&viewport=1421%2C473%2C0.13&t=ymO7BakWHgzUZAtc-1&scaling=min-zoom&chrome=0"></iframe>
-        </div>
-      </section>
+     <section id="prototype">
+  <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #ec4899;">13· Interactive Prototype</h2>
+  <div style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px;">
+    <iframe
+      title="Interactive Prototype"
+      loading="lazy"
+      allowfullscreen
+      style="width: 100%; height: 600px; border: none; border-radius: 12px;"
+      src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/cAMaoWzH1PoiFPcpEbScJb/Naan-Mudhalvan?page-id=98%3A9977&node-id=98-9984&p=f&viewport=399%2C239%2C0.03&t=BHX5mC1mFAU47e37-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=98%3A9984">
+    </iframe>
+  </div>
+</section>
+
 
       <section id="gallery">
         <h2 class="section-title">14· Visual Gallery</h2>
@@ -685,9 +663,16 @@ a:hover {
 
       <section id="learn">
         <h2 class="section-title">15· What I Learned & Next Steps</h2>
-        <p>Micro‑copy localisation beats UI polish in multi‑lingual rollouts; align stakeholder incentives with student
-          outcomes to preserve momentum. <em>Next</em>: automate skill‑gap analytics for placement cells & real‑time KPI
-          dashboard.</p>
+        <p>The project pushed me hard — and taught me even more. Here are my biggest takeaways from this journey.</p>
+        <br>
+
+        <ul class="bullets">
+        <li>Worked late nights and weekends to meet high-stakes deadlines</li>
+        <li>Improved time management, communication, and documentation</li>
+        <li>First time collaborating with IAS and top-level government officers</li>
+        <li>Learned to balance design quality with political, tech, and operational constraints</li>
+
+        </ul>
       </section>
 
       <section id="journey">
@@ -698,6 +683,8 @@ a:hover {
 
       <section id="testing">
         <h2 class="section-title">17· Usability‑Test Findings</h2>
+        <p>Real feedback helped us improve clarity, reduce task time, and guide users more confidently across the platform.</p>
+        <br>
         <ul class="bullets">
           <li>Progress bar redesign → task success ↑ 31 %</li>
           <li>Filter moved to top tab → discoverability ↑ 48 %</li>
