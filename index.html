@@ -32,20 +32,27 @@
       <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
     </div>
   </header>
-  
-      <script>
-        const menuButton = document.getElementById("menu-button");
-      const navMenu = document.getElementById("nav-menu");
 
-      menuButton.addEventListener("click", () => {
-        menuButton.classList.toggle("open"); // for hamburger animation
-        navMenu.classList.toggle("open");    // for showing nav links
-      });
+  <script>
+    const menuButton = document.getElementById("menu-button");
+    const navMenu = document.getElementById("nav-menu");
 
-      </script>
+    menuButton.addEventListener("click", () => {
+      menuButton.classList.toggle("open"); // for hamburger animation
+      navMenu.classList.toggle("open");    // for showing nav links
+    });
+
+  </script>
 
 
   <main class="smoothscroll-wrapper">
+
+    <!-- 🔔 Beta Announcement Banner -->
+    <div class="beta-banner">
+     🚧 This portfolio is still being updated. Apologies for any inconsistencies — final version coming soon!
+    </div>
+
+    
 
     <!-- ---------- 6. Hero Section ---------- -->
     <section id="hero-section" class="new-hero project-hero-section">
@@ -150,7 +157,7 @@
     </section>
 
     <!-- ---------- 8. Bento Grid / Carousel (Recent Projects) ---------- -->
-    <section id="work" class="section">
+    <section id="work" class="section" style="background-color: #f4f4f4;">
       <div class="container section">
         <h2 class="h2">Recent Projects</h2>
 
@@ -160,7 +167,7 @@
           <div class="carousel-track">
             <!-- Repeat cards -->
 
-            
+
             <!-- Neengal Nalam -->
             <div class="modern-project-card">
               <a href="https://neengalnalamaa.tn.gov.in/" target="_blank">
@@ -194,9 +201,9 @@
 
 
 
-          <!-- 3rd Crop -->
+            <!-- 3rd Crop -->
 
-           <!-- iTamilnadu Technology (iTNT) Hub -->
+            <!-- iTamilnadu Technology (iTNT) Hub -->
             <div class="modern-project-card">
               <a href="https://itnthub.tn.gov.in/" target="_blank">
                 <div class="project-image">
@@ -226,7 +233,7 @@
               </div>
             </div>
 
-           
+
 
             <!-- SpeedExam -->
             <div class="modern-project-card">
@@ -238,7 +245,7 @@
               <div class="project-content">
                 <h3>SpeedExam</h3>
                 <span class="duration">Timeline</span>
-                <p>Designed for SpeedExam—an AI-driven exam platform with secure proctoring, instant results, 
+                <p>Designed for SpeedExam—an AI-driven exam platform with secure proctoring, instant results,
                   and smart tools for seamless online assessments.</p>
               </div>
             </div>
@@ -250,28 +257,37 @@
       </div>
     </section>
 
-  
+
 
     <!-- ---------- 9. Skills List ---------- -->
     <section id="skills" class="section">
-  <div class="container section">
-    <h2 class="h2">Skills &amp; Tools</h2>
-    <br>
-    <div class="vertical-flex" style="padding: 10px;">
+      <div class="container section">
+        <h2 class="h2">Skills &amp; Tools</h2>
+        <br>
+        <div class="vertical-flex" style="padding: 10px;">
 
-      <div class="body-copy--16px-spacing">✨ <strong>UI/UX Design:</strong> <br> <br> Figma, Adobe XD, Sketch, Design Systems, Accessibility (WCAG), Responsive Design, Mobile-First Approach, Micro-interactions, Auto-layout, High & Low-Fidelity Prototyping, Interaction Design</div>
+          <div class="body-copy--16px-spacing">✨ <strong>UI/UX Design:</strong> <br> <br> Figma, Adobe XD, Sketch,
+            Design Systems, Accessibility (WCAG), Responsive Design, Mobile-First Approach, Micro-interactions,
+            Auto-layout, High & Low-Fidelity Prototyping, Interaction Design</div>
 
-      <div class="body-copy--16px-spacing">🔍 <strong>Research:</strong> <br> <br> Qualitative & Quantitative Research, User Interviews, Usability Testing, Card Sorting, Empathy Mapping, Journey Mapping, Heuristic Evaluation, Information Architecture, Competitive Analysis, A/B Testing</div>
+          <div class="body-copy--16px-spacing">🔍 <strong>Research:</strong> <br> <br> Qualitative & Quantitative
+            Research, User Interviews, Usability Testing, Card Sorting, Empathy Mapping, Journey Mapping, Heuristic
+            Evaluation, Information Architecture, Competitive Analysis, A/B Testing</div>
 
-      <div class="body-copy--16px-spacing">🧩 <strong>Development:</strong> <br> <br> HTML, CSS, JavaScript, Tailwind CSS, Webflow, Developer Handoff, Design-to-Code Mapping, Component Documentation, Lottie Animation Export</div>
+          <div class="body-copy--16px-spacing">🧩 <strong>Development:</strong> <br> <br> HTML, CSS, JavaScript,
+            Tailwind CSS, Webflow, Developer Handoff, Design-to-Code Mapping, Component Documentation, Lottie Animation
+            Export</div>
 
-      <div class="body-copy--16px-spacing">🛠️ <strong>Tools:</strong> <br> <br> FigJam, Notion, ClickUp, Zeplin, Framer, Lottie, Maze, Webflow, Google Analytics (basic), GitHub, Slack, MS Teams</div>
+          <div class="body-copy--16px-spacing">🛠️ <strong>Tools:</strong> <br> <br> FigJam, Notion, ClickUp, Zeplin,
+            Framer, Lottie, Maze, Webflow, Google Analytics (basic), GitHub, Slack, MS Teams</div>
 
-      <div class="body-copy--16px-spacing">🤝 <strong>Collaboration:</strong> <br> <br> Agile/Scrum, Cross-functional Teams (PMs, Devs, QA), Design Reviews & Stakeholder Communication, Client Workshops, Design Documentation, Team Mentorship, Knowledge Sharing</div>
+          <div class="body-copy--16px-spacing">🤝 <strong>Collaboration:</strong> <br> <br> Agile/Scrum,
+            Cross-functional Teams (PMs, Devs, QA), Design Reviews & Stakeholder Communication, Client Workshops, Design
+            Documentation, Team Mentorship, Knowledge Sharing</div>
 
-    </div>
-  </div>
-</section>
+        </div>
+      </div>
+    </section>
 
 
 
@@ -280,52 +296,100 @@
     <section id="testimonials" class="section">
       <div class="container section">
         <h2 class="h2">What Others Say</h2>
+
         <div class="testimonial-carousel">
-          <button class="testimonial-btn left">←</button>
           <div class="testimonial-track">
 
+
+
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/japan-client.jpg" alt="Japan Client" loading="lazy" />
+                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Kotone Sakashita" loading="lazy" />
               </div>
               <div class="testimonial-content">
-                <p class="quote">“Teja’s clarity in design thinking and quick turnaround helped our product evolve
-                  rapidly. <br>His approach is calm, structured, and impactful.”</p>
-                <h4 class="author">Japan Client</h4>
-                <span class="role">Lead, App Modernization Project</span>
+                <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally
+                  appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love
+                  to work with him again.”</p>
+                <br> <br>
+                <h4 class="author">Kotone Sakashita</h4>
+                <span class="role">Product Owner – Toritora App</span>
               </div>
             </div>
 
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Freelance Collaborator"
-                  loading="lazy" />
+                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Kotone Sakashita" loading="lazy" />
               </div>
               <div class="testimonial-content">
-                <p class="quote">“He’s thoughtful and thorough, and always delivers quality work that elevates the
-                  experience.”</p>
-                <h4 class="author">Freelance Collaborator</h4>
-                <span class="role">Design Consultant</span>
+                <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally
+                  appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love
+                  to work with him again.”</p>
+                <br> <br>
+                <h4 class="author">Kotone Sakashita</h4>
+                <span class="role">Product Owner – Toritora App</span>
               </div>
             </div>
 
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Freelance Collaborator" />
+                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Kotone Sakashita" loading="lazy" />
               </div>
               <div class="testimonial-content">
-                <p class="quote">“He’s thoughtful and thorough, and always delivers quality work that elevates the
-                  experience.”</p>
-                <h4 class="author">Freelance</h4>
-                <span class="role">Design Consultant</span>
+                <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally
+                  appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love
+                  to work with him again.”</p>
+                <br> <br>
+                <h4 class="author">Kotone Sakashita</h4>
+                <span class="role">Product Owner – Toritora App</span>
               </div>
             </div>
+
+
 
           </div>
-          <button class="testimonial-btn right">→</button>
+          <div class="testimonial-dots">
+            <div class="testimonial-dot active"></div>
+            <div class="testimonial-dot"></div>
+            <div class="testimonial-dot"></div>
+          </div>
         </div>
       </div>
     </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const track = document.querySelector('.testimonial-track');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        const cards = document.querySelectorAll('.testimonial-card');
+
+        function updateDots(index) {
+          dots.forEach(dot => dot.classList.remove('active'));
+          if (dots[index]) dots[index].classList.add('active');
+        }
+
+        dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            const scrollTo = cards[index].offsetLeft;
+            track.scrollTo({ left: scrollTo, behavior: 'smooth' });
+            updateDots(index);
+          });
+        });
+
+        // Optional: Update dot based on scroll position
+        track.addEventListener('scroll', () => {
+          const scrollLeft = track.scrollLeft;
+          let activeIndex = 0;
+          cards.forEach((card, index) => {
+            const offset = card.offsetLeft;
+            if (scrollLeft >= offset - card.offsetWidth / 2) {
+              activeIndex = index;
+            }
+          });
+          updateDots(activeIndex);
+        });
+      });
+    </script>
+
 
 
 
@@ -428,153 +492,94 @@
     });
   </script>
 
-  <!-- recent project curosel -->
-<script>
-  window.addEventListener('load', () => {
-    const track = document.querySelector('.carousel-track');
-    const cards = document.querySelectorAll('.modern-project-card');
-    const leftBtn = document.querySelector('.carousel-btn.left');
-    const rightBtn = document.querySelector('.carousel-btn.right');
+  <!-- recent project carousel -->
+  <script>
+    window.addEventListener('load', () => {
+      const track = document.querySelector('.carousel-track');
+      const cards = document.querySelectorAll('.modern-project-card');
+      const leftBtn = document.querySelector('.carousel-btn.left');
+      const rightBtn = document.querySelector('.carousel-btn.right');
 
-    let cardWidth = cards[0].offsetWidth + 24; // 24px = 1.5rem gap
-    let direction = 1; // 1 for right, -1 for left
+      let cardWidth = cards[0].offsetWidth + 24; // 24px = 1.5rem gap
+      let direction = 1; // 1 for right, -1 for left
 
-    function moveBy(offset) {
-      track.scrollBy({
-        left: offset,
-        behavior: 'smooth'
-      });
-    }
+      function moveBy(offset) {
+        track.scrollBy({
+          left: offset,
+          behavior: 'smooth'
+        });
+      }
 
-    function isAtEnd() {
-      return track.scrollLeft + track.offsetWidth >= track.scrollWidth - 1;
-    }
+      function isAtEnd() {
+        return track.scrollLeft + track.offsetWidth >= track.scrollWidth - 1;
+      }
 
-    function isAtStart() {
-      return track.scrollLeft <= 0;
-    }
+      function isAtStart() {
+        return track.scrollLeft <= 0;
+      }
 
-    let autoSlide = setInterval(() => {
-      if (isAtEnd()) direction = -1;
-      else if (isAtStart()) direction = 1;
-
-      moveBy(direction * cardWidth);
-    }, 1000);
-
-    // Manual navigation
-    leftBtn.addEventListener('click', () => {
-      moveBy(-cardWidth);
-      resetInterval();
-    });
-
-    rightBtn.addEventListener('click', () => {
-      moveBy(cardWidth);
-      resetInterval();
-    });
-
-    // Pause on hover
-    track.addEventListener('mouseenter', () => clearInterval(autoSlide));
-    track.addEventListener('mouseleave', resetInterval);
-
-    function resetInterval() {
-      clearInterval(autoSlide);
-      autoSlide = setInterval(() => {
+      let autoSlide = setInterval(() => {
         if (isAtEnd()) direction = -1;
         else if (isAtStart()) direction = 1;
 
         moveBy(direction * cardWidth);
-      }, 1000);
-    }
-  });
-</script>
+      }, 2000);
+
+      // Manual navigation
+      leftBtn.addEventListener('click', () => {
+        moveBy(-cardWidth);
+        resetInterval();
+      });
+
+      rightBtn.addEventListener('click', () => {
+        moveBy(cardWidth);
+        resetInterval();
+      });
+
+      // Pause on hover
+      track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+      track.addEventListener('mouseleave', resetInterval);
+
+      function resetInterval() {
+        clearInterval(autoSlide);
+        autoSlide = setInterval(() => {
+          if (isAtEnd()) direction = -1;
+          else if (isAtStart()) direction = 1;
+
+          moveBy(direction * cardWidth);
+        }, 2000);
+      }
+    });
+  </script>
 
 
+  <!-- testinomals -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const track = document.querySelector('.testimonial-track');
+      const cards = document.querySelectorAll('.testimonial-card');
+      const maxScrollLeft = () => track.scrollWidth - track.clientWidth;
+      const buffer = 10;
+      let direction = 1;
 
- <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.querySelector('.testimonial-track');
-    const leftBtn = document.querySelector('.testimonial-btn.left');
-    const rightBtn = document.querySelector('.testimonial-btn.right');
+      function scrollAuto() {
+        const current = track.scrollLeft;
+        if (current >= maxScrollLeft() - buffer) direction = -1;
+        else if (current <= buffer) direction = 1;
 
-    const fullScrollAmount = () => track.clientWidth;
-    const previewScrollAmount = () => track.querySelector('.testimonial-card')?.offsetWidth + 16;
-    const maxScrollLeft = () => track.scrollWidth - track.clientWidth;
-    const buffer = 10; // tolerance to avoid early reversal
-
-    let autoSlide;
-    let direction = 1; // 1 = right, -1 = left
-    const duration = 300;
-
-    function animateScroll(to) {
-      const start = track.scrollLeft;
-      const change = to - start;
-      let startTime = null;
-
-      function step(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const progress = timestamp - startTime;
-        const percent = Math.min(progress / duration, 1);
-        track.scrollLeft = start + change * percent;
-        if (progress < duration) {
-          requestAnimationFrame(step);
-        }
+        const next = current + direction * (cards[0].offsetWidth + 16);
+        track.scrollTo({ left: next, behavior: 'smooth' });
       }
 
-      requestAnimationFrame(step);
-    }
+      let autoSlide = setInterval(scrollAuto, 3000);
 
-    // Auto scroll with ping-pong logic
-    function scrollAuto() {
-      const current = track.scrollLeft;
-
-      if (current >= maxScrollLeft() - buffer) {
-        direction = -1;
-      } else if (current <= buffer) {
-        direction = 1;
-      }
-
-      const next = current + direction * fullScrollAmount();
-      const clamped = Math.max(0, Math.min(maxScrollLeft(), next));
-      animateScroll(clamped);
-    }
-
-    // Manual scroll with preview-style card shift
-    function scrollManual(dir) {
-      const current = track.scrollLeft;
-      const next = current + dir * previewScrollAmount();
-      const clamped = Math.max(0, Math.min(maxScrollLeft(), next));
-      animateScroll(clamped);
-      direction = dir; // sync auto direction
-    }
-
-    function startAutoSlide() {
-      autoSlide = setInterval(scrollAuto, 3000);
-    }
-
-    function resetAutoSlide() {
-      clearInterval(autoSlide);
-      startAutoSlide();
-    }
-
-    // Manual buttons
-    leftBtn.addEventListener('click', () => {
-      scrollManual(-1);
-      resetAutoSlide();
+      track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+      track.addEventListener('mouseleave', () => {
+        autoSlide = setInterval(scrollAuto, 3000);
+      });
     });
+  </script>
 
-    rightBtn.addEventListener('click', () => {
-      scrollManual(1);
-      resetAutoSlide();
-    });
-
-    // Pause auto-scroll on hover
-    track.addEventListener('mouseenter', () => clearInterval(autoSlide));
-    track.addEventListener('mouseleave', resetAutoSlide);
-
-    // Start auto-slide on page load
-    startAutoSlide();
-  });
-</script>
 
 
 

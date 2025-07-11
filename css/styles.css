@@ -83,6 +83,31 @@ a {
     background: linear-gradient(90deg, #9845ff, #ff31d9) text;
 }
 
+
+
+
+
+/* ---------- 2.5. Beta Banner ---------- */
+
+.beta-banner {
+  background-color: #fff7e6;
+  color: #333;
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #f0e0b8;
+  font-weight: 500;
+  z-index: 999;
+  position: relative;
+}
+
+
+
+
+
+
+
+
 /* ---------- 3. Layout Helpers ---------- */
 .container {
     width: 78%;
@@ -433,6 +458,8 @@ section.visible {
     overflow: hidden;
     transition: transform 0.3s ease;
     background-color: #fff;
+
+    
 }
 
 .collection-item:hover {
@@ -567,10 +594,59 @@ section.visible {
   .case-study-details {
     padding: 1rem;
   }
+
+  .collection-item {
+    margin-bottom: 1.5rem;
+    display: block;
+    width: 100%;
+  }
+
+  .featured-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+
+@media screen and (max-width: 480px) {
+  .collection-item,
+  .project-grid,
+  .case-study-details,
+  .featured-image {
+    width: 100% !important;
+    /* display: block !important; */
+    overflow: visible !important;
+  }
+
+  .featured-image img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+  }
+
+  .container {
+    padding: 0 10px;
+  }
+
+  .project-title {
+    font-size: 1.5rem;
+  }
+
+  .caps-heading {
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  .case-study-details {
+    gap: 0.75rem;
+  }
 }
 
 
 /* ---------- 8. Bento Grid / Carousel ---------- */
+
+
 .carousel-container {
     position: relative;
    
@@ -714,10 +790,43 @@ section.visible {
 
 
 @media (max-width: 768px) {
-    .modern-project-card {
-        flex: 0 0 80%;
-    }
+  .modern-project-card {
+    flex: 0 0 80%;
+  }
 }
+
+@media (max-width: 768px) {
+  .project-image img {
+    max-height: 380px;
+    height: auto;
+    object-fit: contain;
+    width: auto;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .modern-project-card {
+    flex: 0 0 90%;
+  }
+
+  .project-content h3 {
+    font-size: 1rem;
+  }
+
+  .project-content p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .project-content {
+    padding: 20px;
+  }
+}
+
+
+
+
+
 
 /* ---------- 9. Skills List ---------- */
 .vertical-flex .body-copy--16px-1-5-spacing:not(:last-child) {
@@ -726,109 +835,101 @@ section.visible {
 
 /* ---------- 10. Testimonials Section ---------- */
 .testimonial-carousel {
-    position: relative;
-    /* display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: hidden; */
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 2rem;
 }
 
 .testimonial-track {
-    display: flex;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    gap: 2rem;
-    padding: 1rem;
-    scroll-snap-type: x mandatory;
-
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    padding-inline: 2rem;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 1rem;
-    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 1rem;
+  padding: 1.5rem 1rem;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
+
 .testimonial-track::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .testimonial-card {
-    flex: 0 0 80%;
-    max-width: 80%;
-    background: #f1f1f1;
-    border-radius: 1rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    padding: 3rem 1rem;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 0.3s ease;
-
-    
+  flex: 0 0 80%;
+  max-width: 80%;
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
 }
 
 .testimonial-photo img {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    margin-bottom: 1rem;
-    object-fit: cover;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
 }
 
 .quote {
-    font-style: italic;
-    color: #333;
-    margin-bottom: 1rem;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 1.25rem;
 }
 
 .author {
-    font-weight: 600;
-    margin: 0;
-    font-size: 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
 }
 
 .role {
-    font-size: 0.875rem;
-    color: #888;
+  font-size: 0.85rem;
+  color: #777;
 }
 
-.testimonial-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10; /* Ensures it's in front of cards */
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 50%;
-  font-size: 1.2rem;
-  padding: 0.5rem 0.7rem;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: background 0.3s ease, transform 0.2s ease;
+.testimonial-dots {
   display: flex;
-  align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
-.testimonial-btn.left {
-  left: -1rem; /* or 0.5rem if you want them tighter */
+.testimonial-dot {
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 
-.testimonial-btn.right {
-  right: -1rem;
+.testimonial-dot.active {
+  background: #fe3e6f;
 }
 
-.testimonial-btn:hover {
-  background-color: #f0f0f0;
-  transform: translateY(-50%) scale(1.1);
+@media (max-width: 768px) {
+  .testimonial-card {
+    flex: 0 0 90%;
+    max-width: 90%;
+    padding: 1.5rem;
+  }
+
+  .quote {
+    font-size: 0.95rem;
+  }
 }
 
 
