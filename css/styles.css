@@ -187,12 +187,13 @@ section.visible {
   .horizontal-flex---30px {
     flex-direction: column;
     gap: 2rem;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start; /* text start header*/
+    text-align: left;
+     padding: 0 1.2rem;
   }
 
   .vertical-flex {
-    align-items: center;
+    align-items: flex-start;
   }
 
   .relative-container {
@@ -201,7 +202,7 @@ section.visible {
     display: flex;
     justify-content: center;
     align-items: center;
-    max-width: 240px;  /* ✅ Limit container width */
+    max-width: 240px;  /*  Limit container width */
     margin: 0 auto;
   }
 
@@ -282,9 +283,20 @@ section.visible {
     border: 0;
     background: none;
     cursor: pointer;
+    
 }
 
-#menu-button span,
+#menu-button span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #333;
+    transition: 0.3s;
+    transform: translateY(-50%);
+}
+
 #menu-button span::before,
 #menu-button span::after {
     content: "";
@@ -293,12 +305,7 @@ section.visible {
     width: 100%;
     height: 3px;
     background: #333;
-    transition: .3s;
-}
-
-#menu-button span {
-    top: 50%;
-    transform: translateY(-50%);
+    transition: 0.3s;
 }
 
 #menu-button span::before {
@@ -309,16 +316,17 @@ section.visible {
     top: 10px;
 }
 
-#nav-menu.open+#menu-button span {
+/* Open state transformation */
+#menu-button.open span {
     background: transparent;
 }
 
-#nav-menu.open+#menu-button span::before {
+#menu-button.open span::before {
     top: 0;
     transform: rotate(45deg);
 }
 
-#nav-menu.open+#menu-button span::after {
+#menu-button.open span::after {
     top: 0;
     transform: rotate(-45deg);
 }
@@ -527,12 +535,40 @@ section.visible {
     display: block;
 }
 
-@media (max-width: 768px) {
-    .project-grid {
-        grid-template-columns: 1fr;
-        padding: 1.5rem;
-    }
+.featured-image {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
+
+
+.featured-image img {
+  transition: transform 0.4s ease, filter 0.4s ease;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  transform-origin: center center;
+}
+
+.featured-image:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}    
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .case-study-details {
+    padding: 1rem;
+  }
+}
+
 
 /* ---------- 8. Bento Grid / Carousel ---------- */
 .carousel-container {
