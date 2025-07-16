@@ -10,8 +10,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
     rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 
@@ -21,8 +23,8 @@
   <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
     <div class="container-full-width middle-align w-container">
       <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo"
-          height="56"></a>
-      <nav id="nav-menu" class="nav-menu w-nav-menu">
+          loading="lazy" height="56"></a>
+      <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
         <a href="/pages/works.html" class="nav-link w-nav-link">Works</a>
         <a href="/pages/skills.html" class="nav-link w-nav-link">Skills</a>
         <a href="/pages/about.html" class="nav-link w-nav-link">About Me</a>
@@ -33,10 +35,21 @@
     </div>
   </header>
 
+  <script>
+    const menuButton = document.getElementById("menu-button");
+    const navMenu = document.getElementById("nav-menu");
+
+    menuButton.addEventListener("click", () => {
+      menuButton.classList.toggle("open"); // for hamburger animation
+      navMenu.classList.toggle("open");    // for showing nav links
+    });
+
+  </script>
+
+
   <main class="smoothscroll-wrapper">
 
-
-    <section class="coming-soon-section">
+  <section class="coming-soon-section">
   <div class="coming-soon-container">
     <h2 class="coming-soon-title">🚧 Coming Soon</h2>
     <p class="coming-soon-subtitle">This page is under construction. Please check back later.</p>
@@ -74,65 +87,13 @@
         </div>
       </div>
     </footer>
+
   </main>
 
   <!-- ▸ Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const sections = document.querySelectorAll('section');
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, {
-        threshold: 0.3,
-        rootMargin: '0px 0px -30% 0px'
-      });
-
-      sections.forEach(section => observer.observe(section));
-    });
-  </script>
-
-  <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.querySelector('.carousel-track');
-    const leftBtn = document.querySelector('.carousel-btn.left');
-    const rightBtn = document.querySelector('.carousel-btn.right');
-
-    const scrollAmount = track.clientWidth * 0.5; // Scroll by ~1 card
-
-    leftBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-    });
-
-    rightBtn.addEventListener('click', () => {
-      track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    });
-  });
-</script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.querySelector('.testimonial-track');
-    const leftBtn = document.querySelector('.testimonial-btn.left');
-    const rightBtn = document.querySelector('.testimonial-btn.right');
-
-    const scrollAmount = () => track.clientWidth;
-
-    leftBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
-    });
-
-    rightBtn.addEventListener('click', () => {
-      track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
-    });
-  });
-</script>
-
+  <script src="/js/script.js"></script>
+  <script src="/js/blocker.js"></script>
 
 
 

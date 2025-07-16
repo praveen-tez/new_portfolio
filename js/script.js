@@ -312,3 +312,11 @@ const openBtn = document.getElementById("openContact");
       modal.style.display = "none";
     }
   });
+
+
+
+
+
+
+ 
+  
