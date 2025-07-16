@@ -10,9 +10,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 
 <body class="body">
@@ -22,7 +24,7 @@
     <div class="container-full-width middle-align w-container">
       <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo"
           loading="lazy" height="56"></a>
-      <nav id="nav-menu" class="nav-menu w-nav-menu">
+      <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
         <a href="/pages/works.html" class="nav-link w-nav-link">Works</a>
         <a href="/pages/skills.html" class="nav-link w-nav-link">Skills</a>
         <a href="/pages/about.html" class="nav-link w-nav-link">About Me</a>
@@ -49,13 +51,15 @@
 
     <!-- 🔔 Beta Announcement Banner -->
     <div class="beta-banner">
-     🚧 This portfolio is still being updated. Apologies for any inconsistencies — final version coming soon!
+      🚧 This portfolio is still being updated. Apologies for any inconsistencies — final version coming soon!
     </div>
 
-    
+
 
     <!-- ---------- 6. Hero Section ---------- -->
-    <section id="hero-section" class="new-hero project-hero-section">
+
+    <!-- OLD HERO SECTION - MY DETAILS -->
+    <!-- <section id="hero-section" class="new-hero project-hero-section" style="background-image: repeating-linear-gradient(45deg, rgb(255,255,255) 0px, rgb(255,255,255) 10px,transparent 10px, transparent 11px),repeating-linear-gradient(135deg, rgb(255,255,255) 0px, rgb(255,255,255) 10px,transparent 10px, transparent 11px),linear-gradient(90deg, hsl(256,7%,84%),hsl(256,7%,84%));" >
       <div class="hero_container w-container">
         <div class="horizontal-flex---30px center-flex">
           <div class="vertical-flex">
@@ -77,12 +81,93 @@
           </div>
         </div>
       </div>
+    </section> -->
+
+
+    <section id="hero-section" class="new-hero project-hero-section"
+      style="background-image: repeating-linear-gradient(45deg, rgb(255,255,255) 0px, rgb(255,255,255) 10px,transparent 10px, transparent 11px),repeating-linear-gradient(135deg, rgb(255,255,255) 0px, rgb(255,255,255) 10px,transparent 10px, transparent 11px),linear-gradient(90deg, hsl(256,7%,84%),hsl(256,7%,84%));">
+      <div class="hero_container w-container">
+        <div class="hero-flex-container">
+          <!-- Text Content -->
+          <div class="vertical-flex hero-text-block">
+            <div class="chip">
+              <div class="yellow-dot"></div>
+              <div class="chip-text">Available Immediately</div>
+            </div>
+            <h1 class="h1 horizontal-flex" style="margin-bottom: 4px; line-height: 1.3;">I design
+              <span class="gradient">fast, scalable, and detail-driven product experiences.</span> 🚀
+            </h1>
+            <h2 class="h4" style="margin-bottom: 1px;">Senior Product Designer with an engineering mindset — simplifying
+              complexity across digital platforms. ❤️‍🔥</h2>
+            <span class="homepage-text" style="font-size: 18px; font-weight: 600; color: #FF31D9;">Open to remote &
+              relocation.</span>
+            <h6 class="h5" style="font-size: 18px; font-weight: 400; color: #1f1f1f9e;">Ex–LDev — mobile + web, admin
+              platforms.</h6>
+            <div class="horizontal-flex align-left" style="margin-top: 30px;">
+              <a href="/" target="_blank" class="view-project-button1 w-button"
+                style="background-color: #ff704e; color: #f4f4f4; border: none;">See My Work</a>
+            </div>
+          </div>
+
+          <!-- Memoji Image -->
+          <div class="relative-container">
+            <img class="bg-gradient-shape" src="/assets/mine/bg_shape.png" alt="Background Shape">
+            <img class="meditation-memoji" src="/assets/mine/raw.png" alt="Memoji" loading="lazy">
+          </div>
+        </div>
+      </div>
     </section>
 
+
+    <!-- ---------- 6. Impact Stats Section ---------- -->
+
+    <section class="counter-section" style="background-color: #f4f4f4;">
+      <div class="impact-stats">
+
+        <div class="stat">
+          <span class="stat-number" data-final="15+">0+</span>
+          <span class="stat-label">Products Delivered</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-number" data-final="100K+">0+</span>
+          <span class="stat-label">Real Users Engaged</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-number" data-final="3000+">0+</span>
+          <span class="stat-label">Screens Designed</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-number" data-final="21+">0+</span>
+          <span class="stat-label">Design QA Sessions</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-number" data-final="9+">0+</span>
+          <span class="stat-label">Designers Mentored</span>
+        </div>
+
+
+      </div>
+    </section>
+
+
+
+
+
+
+
     <!-- ---------- 7. Featured Case Studies ---------- -->
-    <section id="featured-work" class="section">
+
+    <section id="featured-work" class="section featured-work-bg">
       <div class="container">
-        <h2 class="h2">Featured Case Studies</h2>
+        <div class="horizontal-flex align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">Featured Case Studies</h2>
+        </div>
 
         <!-- Naan Mudhalvan -->
         <div class="collection-item">
@@ -95,6 +180,7 @@
                 like registration, internships, courses, mentoring, and placements. Delivered across web, admin, and
                 mobile within a tight deadline.
               </p>
+              <br>
               <div class="horizontal-flex align-left">
                 <a href="https://www.naanmudhalvan.tn.gov.in/" target="_blank" class="view-project-button w-button">View
                   Website</a>
@@ -118,8 +204,10 @@
                 insights, and expert support. Delivered intuitive, mobile-first experiences tailored for rural users —
                 across web and app, under tight timelines.
               </p>
-              <div class="horizontal-flex align-left" style="align-items: center;">
-                <a href="https://agrihitha.com/" target="_blank" class="view-project-button w-button">View Prototype</a>
+              <br>
+              <div class="horizontal-flex align-left"
+                style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; flex-wrap: wrap; ">
+                <!-- <a href="https://agrihitha.com/" target="_blank" class="view-project-button w-button">View Prototype</a> -->
                 <div class="shimmer-text">
                   ✨ <span class="shimmer-only">Case Study Coming Soon</span>
                 </div>
@@ -131,7 +219,20 @@
           </div>
         </div>
 
-        <!-- Vitti Living -->
+
+      </div>
+    </section>
+
+    <!-- More Case Studies Section -->
+
+    <section class="section" style="background-color: #e8e8e8; padding: 40px 0;">
+      <div class="container">
+        <div class="horizontal-flex align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">More Case Studies</h2>
+        </div>
+
         <div class="collection-item">
           <div class="project-grid">
             <div class="case-study-details">
@@ -141,7 +242,9 @@
                 Designed a clean, premium website for Vitti Living — a luxury furniture brand in Hyderabad. Showcased
                 their curated collections and streamlined customer inquiries and catalog access.
               </p>
-              <div class="horizontal-flex align-left" style="align-items: center;">
+              <br>
+              <div class="horizontal-flex align-left"
+                style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; flex-wrap: wrap; ">
                 <a href="https://vittiliving.com/" target="_blank" class="view-project-button w-button">View Website</a>
                 <div class="shimmer-text">
                   ✨ <span class="shimmer-only">Case Study Coming Soon</span>
@@ -153,13 +256,50 @@
             </div>
           </div>
         </div>
-      </div>
+
+
+        <div class="collection-item">
+          <div class="project-grid">
+            <div class="case-study-details">
+              <h3 class="project-title">Farm Robo - Drone App</h3>
+              <div class="caps-heading">Application</div>
+              <p class="body-copy--16px-1-5-spacing">
+                Designed a smart, intuitive mobile application for FarmRobo’s drone-based farming solutions — enabling
+                farmers and operators to schedule flights, monitor crop health, and manage field operations with ease.
+              </p>
+              <br>
+              <div class="horizontal-flex align-left"
+                style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; flex-wrap: wrap; ">
+                <!-- <a href="https://vittiliving.com/" target="_blank" class="view-project-button w-button">View Website</a> -->
+                <div class="shimmer-text">
+                  ✨ <span class="shimmer-only">Case Study Coming Soon</span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-image">
+              <img src="/assets/projects/farmrobo_drone.png" alt="Farm Robo - Drone Application" loading="lazy">
+            </div>
+          </div>
+        </div>
+
     </section>
 
+
     <!-- ---------- 8. Bento Grid / Carousel (Recent Projects) ---------- -->
+
     <section id="work" class="section" style="background-color: #f4f4f4;">
       <div class="container section">
-        <h2 class="h2">Recent Projects</h2>
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="horizontal-flex align-left">
+            <div class="bar"></div>
+            <h2 class="section-title">Recent Projects</h2>
+          </div>
+
+          <a href="/pages/recent_projects.html" class="view-all">
+            <h2 class="section-title">View All</h2>
+            <i class='bx  bx-arrow-up-right-stroke' style="color: #ff704e;"></i>
+          </a>
+        </div>
 
         <div class="carousel-container">
           <button class="carousel-btn left">←</button>
@@ -177,9 +317,10 @@
               </a>
               <div class="project-content">
                 <h3>Neengal Nalam</h3>
-                <span class="duration">Timeline</span>
-                <p>Designed the Neengal Nalama portal to enable citizens to directly share feedback on government
-                  schemes and connect with officials for support.</p>
+                <span class="duration">ONSITE - CHENNAI</span>
+                <p>A citizen-focused platform bridging the gap between people and government. Users can share feedback
+                  on schemes, raise concerns, and connect with officials easily, improving transparency and
+                  accessibility through a simple, user-friendly interface.</p>
               </div>
             </div>
 
@@ -193,15 +334,12 @@
               </a>
               <div class="project-content">
                 <h3>Telangana Academy for Skill and Knowledge</h3>
-                <span class="duration">Timeline</span>
-                <p>Designed the Telangana Academy for Skill and Knowledge portal to provide skill development resources,
-                  courses, and mentorship for students and job seekers.</p>
+                <span class="duration">ONSITE - HYDERABAD</span>
+                <p>A learning portal for students and job seekers offering courses, certifications, and mentorship.
+                  Built to simplify access to skill programs and resources while supporting Telangana’s mission to
+                  develop a highly skilled and future-ready workforce.</p>
               </div>
             </div>
-
-
-
-            <!-- 3rd Crop -->
 
             <!-- iTamilnadu Technology (iTNT) Hub -->
             <div class="modern-project-card">
@@ -212,9 +350,10 @@
               </a>
               <div class="project-content">
                 <h3>iTamilnadu Technology (iTNT) Hub</h3>
-                <span class="duration">Timeline</span>
-                <p>Designed the iTNT Hub portal to connect startups, researchers, and industry through deep-tech
-                  innovation, accelerator programs, and state-led collaboration.</p>
+                <span class="duration">ONSITE - CHENNAI</span>
+                <p>A central hub enabling startups, researchers, and enterprises to collaborate on deep-tech innovation.
+                  It supports accelerators, networking, and state-led programs, driving Tamil Nadu’s technology
+                  ecosystem through strategic partnerships and resources.</p>
               </div>
             </div>
 
@@ -227,13 +366,28 @@
               </a>
               <div class="project-content">
                 <h3>Agrihitha</h3>
-                <span class="duration">Timeline</span>
-                <p>Designed a clean, responsive website for Agrihitha to promote sustainable farming solutions and
-                  enable easy access to agri-based products and services.</p>
+                <span class="duration">ONSITE - HYDERABAD</span>
+                <p>A clean and responsive platform promoting sustainable agriculture practices. Showcases eco-friendly
+                  products, services, and resources to help farmers and agri-businesses adopt innovative techniques for
+                  better productivity and long-term growth.</p>
               </div>
             </div>
 
-
+            <!-- Aqua -->
+            <div class="modern-project-card">
+              <a href="#" target="_blank">
+                <div class="project-image">
+                  <img src="/assets/projects/aqua-mobile.png" alt="Aqua" loading="lazy" />
+                </div>
+              </a>
+              <div class="project-content">
+                <h3>Aqua</h3>
+                <span class="duration">REMOTE</span>
+                <p>A B2B mobile app and user dashboard designed for Aqua’s smart water solutions. Businesses can track
+                  usage, manage services, and optimize resources in real time, ensuring efficiency and operational
+                  transparency through an intuitive interface.</p>
+              </div>
+            </div>
 
             <!-- SpeedExam -->
             <div class="modern-project-card">
@@ -244,11 +398,49 @@
               </a>
               <div class="project-content">
                 <h3>SpeedExam</h3>
-                <span class="duration">Timeline</span>
-                <p>Designed for SpeedExam—an AI-driven exam platform with secure proctoring, instant results,
-                  and smart tools for seamless online assessments.</p>
+                <span class="duration">REMOTE</span>
+                <p>A next-gen online examination platform with AI-powered proctoring, automated grading, and instant
+                  result generation. Designed for institutions to deliver secure, scalable, and user-friendly
+                  assessments for students and educators worldwide.</p>
               </div>
             </div>
+
+            <!-- Nutrifact -->
+            <div class="modern-project-card">
+              <a href="https://www.nutrifact.com/" target="_blank">
+                <div class="project-image">
+                  <img src="/assets/projects/nutrifact.png" alt="Nutrifact" loading="lazy" />
+                </div>
+              </a>
+              <div class="project-content">
+                <h3>Nutrifact</h3>
+                <span class="duration">REMOTE</span>
+                <p>An AI-driven platform offering personalized meal plans, diet tracking, and real-time health insights.
+                  Built to empower users in achieving their wellness goals through an intuitive interface, actionable
+                  recommendations, and seamless user experience.</p>
+              </div>
+            </div>
+
+            <!-- Church Website -->
+            <div class="modern-project-card">
+              <a href="#" target="_blank">
+                <div class="project-image">
+                  <img src="/assets/projects/church.png" alt="Church Website" loading="lazy" />
+                </div>
+              </a>
+              <div class="project-content">
+                <h3>Church Website</h3>
+                <span class="duration">ONSITE - HYDERABAD</span>
+                <p>A comprehensive platform designed to enhance online presence for churches. Features include event
+                  management, sermon archives, and community engagement tools, all aimed at fostering a vibrant
+                  digital congregation.</p>
+              </div>
+            </div>
+
+
+
+
+
 
           </div>
 
@@ -259,32 +451,229 @@
 
 
 
-    <!-- ---------- 9. Skills List ---------- -->
-    <section id="skills" class="section">
-      <div class="container section">
-        <h2 class="h2">Skills &amp; Tools</h2>
-        <br>
-        <div class="vertical-flex" style="padding: 10px;">
+    <!-- ---------- 9. Skills & Tools ---------- -->
 
-          <div class="body-copy--16px-spacing">✨ <strong>UI/UX Design:</strong> <br> <br> Figma, Adobe XD, Sketch,
-            Design Systems, Accessibility (WCAG), Responsive Design, Mobile-First Approach, Micro-interactions,
-            Auto-layout, High & Low-Fidelity Prototyping, Interaction Design</div>
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="horizontal-flex align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">Skills & Tools</h2>
+        </div>
 
-          <div class="body-copy--16px-spacing">🔍 <strong>Research:</strong> <br> <br> Qualitative & Quantitative
-            Research, User Interviews, Usability Testing, Card Sorting, Empathy Mapping, Journey Mapping, Heuristic
-            Evaluation, Information Architecture, Competitive Analysis, A/B Testing</div>
+        <div class="skills-container">
+          <!-- Category Tabs -->
+          <div class="skills-tabs">
+            <button class="skill-tab active" data-target="design">
+              <span class="tab-icon">✨</span>
+              <span class="tab-label">UI/UX Design</span>
+            </button>
+            <button class="skill-tab" data-target="research">
+              <span class="tab-icon">🔍</span>
+              <span class="tab-label">Research</span>
+            </button>
+            <button class="skill-tab" data-target="dev">
+              <span class="tab-icon">🧩</span>
+              <span class="tab-label">Development</span>
+            </button>
+            <button class="skill-tab" data-target="tools">
+              <span class="tab-icon">🛠️</span>
+              <span class="tab-label">Tools</span>
+            </button>
+            <button class="skill-tab" data-target="collab">
+              <span class="tab-icon">🤝</span>
+              <span class="tab-label">Collaboration</span>
+            </button>
+          </div>
 
-          <div class="body-copy--16px-spacing">🧩 <strong>Development:</strong> <br> <br> HTML, CSS, JavaScript,
-            Tailwind CSS, Webflow, Developer Handoff, Design-to-Code Mapping, Component Documentation, Lottie Animation
-            Export</div>
+          <!-- Content Panels -->
+          <div class="skills-panels">
+            <!-- Design Panel -->
+            <div class="skill-panel active" id="design">
+              <div class="panel-content">
+                <h3 class="panel-title">UI/UX Design Expertise</h3>
+                <div class="skills-grid">
+                  <div class="skill-group">
+                    <h4 class="skill-category">Primary Tools</h4>
+                    <ul class="skill-list">
+                      <li>Figma</li>
+                      <li>Adobe XD</li>
+                      <li>Sketch</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Core Skills</h4>
+                    <ul class="skill-list">
+                      <li>Design Systems</li>
+                      <li>Accessibility (WCAG)</li>
+                      <li>Responsive Design</li>
+                      <li>Mobile-First Approach</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Specializations</h4>
+                    <ul class="skill-list">
+                      <li>Micro-interactions</li>
+                      <li>Auto-layout</li>
+                      <li>High & Low-Fidelity Prototyping</li>
+                      <li>Interaction Design</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          <div class="body-copy--16px-spacing">🛠️ <strong>Tools:</strong> <br> <br> FigJam, Notion, ClickUp, Zeplin,
-            Framer, Lottie, Maze, Webflow, Google Analytics (basic), GitHub, Slack, MS Teams</div>
+            <!-- Research Panel -->
+            <div class="skill-panel" id="research">
+              <div class="panel-content">
+                <h3 class="panel-title">User Research Methods</h3>
+                <div class="skills-grid">
+                  <div class="skill-group">
+                    <h4 class="skill-category">Research Types</h4>
+                    <ul class="skill-list">
+                      <li>Qualitative Research</li>
+                      <li>Quantitative Research</li>
+                      <li>Mixed Methods</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Techniques</h4>
+                    <ul class="skill-list">
+                      <li>User Interviews</li>
+                      <li>Usability Testing</li>
+                      <li>Card Sorting</li>
+                      <li>Empathy Mapping</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Analysis</h4>
+                    <ul class="skill-list">
+                      <li>Journey Mapping</li>
+                      <li>Heuristic Evaluation</li>
+                      <li>Information Architecture</li>
+                      <li>Competitive Analysis</li>
+                      <li>A/B Testing</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          <div class="body-copy--16px-spacing">🤝 <strong>Collaboration:</strong> <br> <br> Agile/Scrum,
-            Cross-functional Teams (PMs, Devs, QA), Design Reviews & Stakeholder Communication, Client Workshops, Design
-            Documentation, Team Mentorship, Knowledge Sharing</div>
+            <!-- Development Panel -->
+            <div class="skill-panel" id="dev">
+              <div class="panel-content">
+                <h3 class="panel-title">Development Skills</h3>
+                <div class="skills-grid">
+                  <div class="skill-group">
+                    <h4 class="skill-category">Frontend</h4>
+                    <ul class="skill-list">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li>JavaScript</li>
+                      <li>Tailwind CSS</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Tools</h4>
+                    <ul class="skill-list">
+                      <li>Webflow</li>
+                      <li>GitHub</li>
+                      <li>VS Code</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Design Integration</h4>
+                    <ul class="skill-list">
+                      <li>Developer Handoff</li>
+                      <li>Design-to-Code Mapping</li>
+                      <li>Component Documentation</li>
+                      <li>Lottie Animation Export</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
 
+            <!-- Tools Panel -->
+            <div class="skill-panel" id="tools">
+              <div class="panel-content">
+                <h3 class="panel-title">Productivity Tools</h3>
+                <div class="skills-grid">
+                  <div class="skill-group">
+                    <h4 class="skill-category">Design Tools</h4>
+                    <ul class="skill-list">
+                      <li>FigJam</li>
+                      <li>Zeplin</li>
+                      <li>Framer</li>
+                      <li>Lottie</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Productivity</h4>
+                    <ul class="skill-list">
+                      <li>Notion</li>
+                      <li>ClickUp</li>
+                      <li>Maze</li>
+                      <li>Asana</li>
+                    </ul>
+                  </div>
+                  <!-- <div class="skill-group">
+                    <h4 class="skill-category">Analytics</h4>
+                    <ul class="skill-list">
+                      <li>Google Analytics</li>
+                      <li>Hotjar</li>
+                      <li>Amplitude</li>
+                    </ul>
+                  </div> -->
+                  <div class="skill-group">
+                    <h4 class="skill-category">Communication</h4>
+                    <ul class="skill-list">
+                      <li>Slack</li>
+                      <li>MS Teams</li>
+                      <li>Zoom</li>
+                      <li>Google Meet</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collaboration Panel -->
+            <div class="skill-panel" id="collab">
+              <div class="panel-content">
+                <h3 class="panel-title">Team Collaboration</h3>
+                <div class="skills-grid">
+                  <div class="skill-group">
+                    <h4 class="skill-category">Methodologies</h4>
+                    <ul class="skill-list">
+                      <li>Agile/Scrum</li>
+                      <li>Design Sprints</li>
+                      <li>Lean UX</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Cross-functional Work</h4>
+                    <ul class="skill-list">
+                      <li>Product Managers</li>
+                      <li>Developers</li>
+                      <li>QA Engineers</li>
+                      <li>Stakeholders</li>
+                    </ul>
+                  </div>
+                  <div class="skill-group">
+                    <h4 class="skill-category">Processes</h4>
+                    <ul class="skill-list">
+                      <li>Design Reviews</li>
+                      <li>Client Workshops</li>
+                      <li>Design Documentation</li>
+                      <li>Team Mentorship</li>
+                      <li>Knowledge Sharing</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -293,9 +682,15 @@
 
 
     <!-- ---------- 10. Testimonials Section ---------- -->
+
     <section id="testimonials" class="section">
       <div class="container section">
-        <h2 class="h2">What Others Say</h2>
+        <div class="horizontal-flex align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">What Others Say</h2>
+        </div>
+
 
         <div class="testimonial-carousel">
           <div class="testimonial-track">
@@ -304,7 +699,7 @@
 
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Kotone Sakashita" loading="lazy" />
+                <img src="/assets/testimonials/1.jpg" alt="Kotone Sakashita" loading="lazy" />
               </div>
               <div class="testimonial-content">
                 <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally
@@ -316,31 +711,52 @@
               </div>
             </div>
 
-            <div class="testimonial-card">
+            <!-- <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Kotone Sakashita" loading="lazy" />
+                <img src="/assets/testimonials/5.jpg" alt="Naan Mudhalvan" loading="lazy" />
               </div>
               <div class="testimonial-content">
-                <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally
-                  appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love
-                  to work with him again.”</p>
+                <p class="quote">“Teja played a key role in shaping the user journey for our public-facing government
+                  platform. His ability to balance stakeholder input with actual user needs made a huge difference in
+                  how intuitive the final product felt. His work on accessibility and responsiveness was especially
+                  commendable.”</p>
                 <br> <br>
-                <h4 class="author">Kotone Sakashita</h4>
-                <span class="role">Product Owner – Toritora App</span>
+                <h4 class="author">-</h4>
+                <span class="role">Naan Mudhalvan</span>
               </div>
-            </div>
+            </div> -->
+
+
 
             <div class="testimonial-card">
               <div class="testimonial-photo">
-                <img src="/assets/testimonials/freelance-collaborator.jpg" alt="Kotone Sakashita" loading="lazy" />
+                <img src="/assets/testimonials/3.jpg" alt="Ramesh Prabha" loading="lazy" />
               </div>
               <div class="testimonial-content">
-                <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally
-                  appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love
-                  to work with him again.”</p>
+                <p class="quote">What stood out about Teja was his design-to-dev handoff. The components were neatly
+                  structured, and documentation was clear — it saved our dev team hours. He was always available for
+                  edge cases and QA too. A very collaborative designer.”</p>
                 <br> <br>
-                <h4 class="author">Kotone Sakashita</h4>
-                <span class="role">Product Owner – Toritora App</span>
+                <h4 class="author">Ramesh Prabha</h4>
+                <span class="role">R & D Department – Agrihitha Tech</span>
+              </div>
+            </div>
+
+
+
+            <div class="testimonial-card">
+              <div class="testimonial-photo">
+                <img src="/assets/testimonials/4.jpg" alt="Rithika M" loading="lazy" />
+              </div>
+              <div class="testimonial-content">
+                <p class="quote">
+                  “JIGSAW – iTNT’s Innovation Platform – is close to my heart, and Teja played a pivotal role in
+                  building it. We worked round the clock to get it ready for launch by Hon’ble Minister Udhayanidhi
+                  Stalin at UmagineTN 2024. Super proud of the entire team!”
+                </p>
+                <br><br>
+                <h4 class="author">Rithika M</h4>
+                <span class="role">Ex–Associate, Marketing Communications – iTNT Hub</span>
               </div>
             </div>
 
@@ -355,6 +771,8 @@
         </div>
       </div>
     </section>
+
+
 
     <script>
       document.addEventListener('DOMContentLoaded', () => {
@@ -395,7 +813,8 @@
 
 
     <!-- ---------- 11. Form Section (Contact) ---------- -->
-    <section id="contact" class="section">
+
+    <!-- <section id="contact" class="section">
       <div class="container section">
         <div class="form-block w-form">
           <div class="emoji-wrapper">
@@ -438,7 +857,58 @@
           </form>
         </div>
       </div>
+    </section> -->
+
+
+    <section class="cta-section">
+      <div class="cta-banner">
+        <div class="cta-content">
+          <div class="cta-text">
+            <h2 class="cta-heading">Design with Impact. Build with Empathy.</h2>
+            <p class="cta-description">
+              From B2B platforms to public sector apps, I bring user insight and executional clarity — making products
+              simpler, faster, better.
+            </p>
+          </div>
+          <div class="cta-button-wrapper">
+            <button class="cta-btn" id="openContact">Start Your Vision</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Form -->
+      <div id="contactModal" class="modal">
+        <div class="modal-content">
+          <span class="close" id="closeModal">&times;</span>
+          <h3 class="form-heading">Let’s have a conversation!</h3>
+          <form name="contact" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="contact" />
+            <div class="input-row">
+              <div class="input-group">
+                <label for="name">Full Name</label>
+                <input type="text" name="name" id="name" placeholder="Mister Tej" required />
+              </div>
+              <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="your@example.com" required />
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group full">
+                <label for="phone">Phone (optional)</label>
+                <input type="tel" name="phone" id="phone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="input-group full">
+              <label for="message">Message</label>
+              <textarea name="message" id="message" placeholder="Let me know how I can help…" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+          </form>
+        </div>
+      </div>
     </section>
+
 
 
     <!-- ---------- 12. Footer ---------- -->
@@ -473,116 +943,49 @@
 
   <!-- ▸ Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
+  <script src="/js/script.js"></script>
+
+
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const sections = document.querySelectorAll('section');
-      const observer = new IntersectionObserver(entries => {
+    // Intersection Observer for Stat Numbers Animation
+    document.addEventListener('DOMContentLoaded', function () {
+      const statElements = document.querySelectorAll('.stat-number');
+
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            const target = entry.target;
+            const fullText = target.dataset.final; // We'll store the desired final value like "100K+"
+            const numberPart = parseInt(fullText.replace(/[^\d]/g, '')); // Extract just the number
+            const suffix = fullText.replace(/\d+/g, ''); // Get the suffix like 'K+', '+', etc.
+
+            const duration = 2000;
+            const startTime = Date.now();
+
+            const animate = () => {
+              const elapsed = Date.now() - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const value = Math.floor(progress * numberPart);
+
+              target.textContent = value + suffix;
+
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              }
+            };
+
+            animate();
+            observer.unobserve(target);
           }
         });
-      }, {
-        threshold: 0.3,
-        rootMargin: '0px 0px -30% 0px'
-      });
+      }, { threshold: 0.5 });
 
-      sections.forEach(section => observer.observe(section));
-    });
-  </script>
-
-  <!-- recent project carousel -->
-  <script>
-    window.addEventListener('load', () => {
-      const track = document.querySelector('.carousel-track');
-      const cards = document.querySelectorAll('.modern-project-card');
-      const leftBtn = document.querySelector('.carousel-btn.left');
-      const rightBtn = document.querySelector('.carousel-btn.right');
-
-      let cardWidth = cards[0].offsetWidth + 24; // 24px = 1.5rem gap
-      let direction = 1; // 1 for right, -1 for left
-
-      function moveBy(offset) {
-        track.scrollBy({
-          left: offset,
-          behavior: 'smooth'
-        });
-      }
-
-      function isAtEnd() {
-        return track.scrollLeft + track.offsetWidth >= track.scrollWidth - 1;
-      }
-
-      function isAtStart() {
-        return track.scrollLeft <= 0;
-      }
-
-      let autoSlide = setInterval(() => {
-        if (isAtEnd()) direction = -1;
-        else if (isAtStart()) direction = 1;
-
-        moveBy(direction * cardWidth);
-      }, 2000);
-
-      // Manual navigation
-      leftBtn.addEventListener('click', () => {
-        moveBy(-cardWidth);
-        resetInterval();
-      });
-
-      rightBtn.addEventListener('click', () => {
-        moveBy(cardWidth);
-        resetInterval();
-      });
-
-      // Pause on hover
-      track.addEventListener('mouseenter', () => clearInterval(autoSlide));
-      track.addEventListener('mouseleave', resetInterval);
-
-      function resetInterval() {
-        clearInterval(autoSlide);
-        autoSlide = setInterval(() => {
-          if (isAtEnd()) direction = -1;
-          else if (isAtStart()) direction = 1;
-
-          moveBy(direction * cardWidth);
-        }, 2000);
-      }
-    });
-  </script>
-
-
-  <!-- testinomals -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const track = document.querySelector('.testimonial-track');
-      const cards = document.querySelectorAll('.testimonial-card');
-      const maxScrollLeft = () => track.scrollWidth - track.clientWidth;
-      const buffer = 10;
-      let direction = 1;
-
-      function scrollAuto() {
-        const current = track.scrollLeft;
-        if (current >= maxScrollLeft() - buffer) direction = -1;
-        else if (current <= buffer) direction = 1;
-
-        const next = current + direction * (cards[0].offsetWidth + 16);
-        track.scrollTo({ left: next, behavior: 'smooth' });
-      }
-
-      let autoSlide = setInterval(scrollAuto, 3000);
-
-      track.addEventListener('mouseenter', () => clearInterval(autoSlide));
-      track.addEventListener('mouseleave', () => {
-        autoSlide = setInterval(scrollAuto, 3000);
+      statElements.forEach(el => {
+        observer.observe(el);
       });
     });
   </script>
-
-
-
-
 
 
 
