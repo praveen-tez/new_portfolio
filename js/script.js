@@ -320,3 +320,20 @@ const openBtn = document.getElementById("openContact");
 
  
   
+
+
+
+
+
+
+//  Show More Projects Button Toggle
+
+  document.querySelectorAll('[data-toggle]').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const tgt = document.querySelector(btn.dataset.toggle);
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    tgt.hidden = expanded;
+    btn.setAttribute('aria-expanded', !expanded);
+    btn.textContent = expanded ? 'Show Projects' : 'Hide Projects';
+  });
+});
