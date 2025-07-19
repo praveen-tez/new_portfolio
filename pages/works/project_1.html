@@ -2,415 +2,46 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naan Mudhalvan – 18‑Section Case Study | Teja Alamanda</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --g-from: #EC4899;
-      --g-via: #6366F1;
-      --g-to: #0EA5E9;
-      --g-bg: #ec4899;
-      --g-bg2: #0ea5e9;
-      --g-via2: #6366f1;
-      --c-essential: #22C55E;
-      --c-rec: #FACC15;
-      --c-nice: #3B82F6;
-      --bg: #F4F6F8;
-      --card: #ffffffcc;
-      --shadow: 0 12px 30px rgba(0, 0, 0, .08);
-      --text: #111827;
-      --text-sec: #64748B;
-    }
+  <meta charset="utf-8" />
+  <title>Case Study - Naan Mudhalvan</title>
 
+  <!-- Basic SEO -->
+  <!-- <title>Teja Praveen Alamanda – Senior Product Designer | UX/UI Case Studies</title> -->
+  <meta name="description"
+    content="Teja Praveen Alamanda's portfolio showcasing UX/UI case studies including Naan Mudhalvan, iTNT Hub, and Vitti Living. 4+ years experience designing B2B, B2C, and government platforms.">
+  <meta name="keywords"
+    content="Teja Praveen Alamanda, UX Designer, UI Designer, Product Designer, UX/UI Portfolio, Design Systems, Prototyping, Naan Mudhalvan, iTNT Hub, Vitti Living">
 
+  <!-- Open Graph (LinkedIn, Facebook, etc.) -->
+  <meta property="og:title" content="Teja Praveen Alamanda – Senior Product Designer | UX/UI Portfolio">
+  <meta property="og:description"
+    content="Explore Teja Praveen Alamanda's UX/UI case studies: Naan Mudhalvan (Govt. of Tamil Nadu), iTNT Hub, and Vitti Living. 4+ years of design expertise across B2B, B2C, and government platforms.">
+  <meta property="og:image" content="https://tejaalamanda.netlify.app/assets/projects/naan-mudhalvan.png">
+  <meta property="og:url" content="https://tejaalamanda.netlify.app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teja Praveen Alamanda – Senior Product Designer">
+  
+  <!-- Favicon -->
+  <!-- <link rel="icon" href="/favicon.ico" type="image/x-icon"> -->
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0
-    }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
 
 
-    .back-button {
-      position: absolute;
-      top: 1.5rem;
-      left: 1.5rem;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.25);
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
-      text-decoration: none;
-      box-shadow: var(--shadow);
-      transition: background 0.3s ease;
-    }
 
-    .back-button:hover {
-      background: rgba(255, 255, 255, 0.4);
-    }
 
+  <meta name="description"
+    content="A motivated designer who loves crafting ambient digital experiences that improve people's daily lives by bridging the gap between design, business, and technology.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/case-study.css">
 
-    header.hero {
-      height: 38vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: .5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header.hero::before {
-      content: '';
-      position: absolute;
-      inset: -20%;
-      background: linear-gradient(120deg, var(--g-from), var(--g-via), var(--g-to));
-      filter: blur(120px);
-      opacity: .45;
-      z-index: 0;
-    }
-
-    header.hero h1 {
-      font-size: clamp(2.4rem, 6vw, 3.75rem);
-      font-weight: 800;
-      z-index: 1;
-    }
-
-    header.hero span.subtitle {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-sec);
-      letter-spacing: .15em;
-      z-index: 1;
-    }
-
-    .layout {
-      display: flex;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 2rem 1rem 4rem;
-      gap: 2rem;
-    }
-
-    nav.sidebar {
-      position: sticky;
-      top: 2rem;
-      align-self: flex-start;
-      width: 280px;
-      max-height: calc(100vh - 2rem);
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 12px;
-      padding-bottom: 20px;
-
-    }
-
-    .card-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow);
-      transition: transform .25s ease;
-    }
-
-    .card-link:hover {
-      transform: translateY(-4px);
-    }
-
-    .card-link.active {
-      /* background: linear-gradient(120deg, var(--g-bg), var(--g-via2), var(--g-bg2)); */
-      background: #fe3e6f;
-      ;
-
-      font-weight: 600;
-    }
-
-
-
-
-    .card-link img.icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    section {
-      scroll-margin-top: 100px;
-      opacity: 0;
-      transform: translateY(40px);
-      margin-top: 4rem;
-      transition: opacity .6s ease, transform .6s ease;
-    }
-
-    section.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    .card-link.active {
-      background: #fe3e6f;
-
-      color: white;
-      font-weight: 600;
-    }
-
-    .mobile-nav-modal a.active {
-      background: linear-gradient(90deg, var(--g-from), var(--g-to));
-      color: white;
-      font-weight: 600;
-    }
-
-    main {
-      flex: 1;
-    }
-
-
-
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      background: linear-gradient(90deg, var(--g-from), var(--g-to));
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .chip {
-      display: inline-block;
-      width: 1rem;
-      height: 1rem;
-      border-radius: 50%;
-    }
-
-    .essential {
-      background: var(--c-essential);
-    }
-
-    .rec {
-      background: var(--c-rec);
-    }
-
-    .nice {
-      background: var(--c-nice);
-    }
-
-    .bullets {
-      list-style: disc;
-      padding-left: 1.25rem;
-    }
-
-    .bullets li::marker {
-      color: var(--g-via);
-    }
-
-    .figma-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      border-radius: 1rem;
-      overflow: hidden;
-      background: #1E293B;
-    }
-
-    .figma-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .gallery {
-      display: grid;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    @media(min-width:550px) {
-      .gallery {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(min-width:900px) {
-      .gallery {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .gallery img {
-      width: 100%;
-      border-radius: 1rem;
-      box-shadow: var(--shadow);
-    }
-
-    footer {
-      text-align: center;
-      font-size: .9rem;
-      color: var(--text-sec);
-      padding: 2.5rem 0;
-    }
-
-    @media (max-width: 900px) {
-      .layout {
-        flex-direction: column;
-      }
-
-      nav.sidebar {
-        display: none;
-      }
-
-      .mobile-nav-toggle {
-        position: fixed;
-        bottom: 1.25rem;
-        right: 1.25rem;
-        z-index: 50;
-        background: var(--g-from);
-        color: white;
-        padding: 0.75rem 1rem;
-        border-radius: 999px;
-        font-weight: 600;
-        box-shadow: var(--shadow);
-        border: none;
-      }
-
-      .mobile-nav-modal {
-        position: fixed;
-        inset: 0;
-        background: white;
-        z-index: 40;
-        padding: 2rem 1rem;
-        display: none;
-        flex-direction: column;
-        gap: 1rem;
-        overflow-y: auto;
-      }
-
-      .mobile-nav-modal.show {
-        display: flex;
-      }
-
-      .mobile-nav-modal a {
-        font-size: 1.1rem;
-        text-decoration: none;
-        color: var(--text);
-        padding: 0.75rem 1rem;
-        background: var(--card);
-        border-radius: 0.75rem;
-        box-shadow: var(--shadow);
-      }
-    }
-
-    @media (min-width: 900px) {
-
-      .mobile-nav-toggle,
-      .mobile-nav-modal {
-        display: none !important;
-      }
-    }
-  </style>
-
-
-  <style>
-    #overview {
-      padding: 2rem 1rem;
-      background-color: #f9fafb;
-      border-radius: 12px;
-    }
-
-    .section-title {
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-      color: #ec4899;
-    }
-
-    .project-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-
-    .project-insights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin: 2rem 0;
-    }
-
-    .insight-number {
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .insight-label {
-      color: #64748B;
-    }
-
-    .pink {
-      color: #EC4899;
-    }
-
-    .indigo {
-      color: #6366F1;
-    }
-
-    .sky {
-      color: #0EA5E9;
-    }
-
-    .green {
-      color: #22C55E;
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    a {
-      color: #2563eb;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
 
 </head>
 
@@ -493,22 +124,23 @@
 
         <div class="project-summary-grid">
           <div><strong>Client:</strong><br> Tamil Nadu Skill Development Corporation (TNSDC)</div>
-          <div><strong>Role:</strong><br> Product & UX Lead</div>
+          <div><strong>Role:</strong><br> Lead Product & UX Designer (End-to-End)</div>
           <div><strong>Timeline:</strong><br> 3 months</div>
-          <div><strong>Team:</strong><br> 1 PM, 2 Devs, 1 QA, 1 UI Designer, 1 UX Researcher</div>
-          <div><strong>Tools:</strong><br> Figma, ClickUp, Google Forms, Google Sheets, Wireframing Tools</div>
-          <div><strong>Target Audience:</strong><br> Tamil Nadu youth (18–30 years), especially from rural areas</div>
-          <div><strong>Languages:</strong><br> Tamil, English</div>
+          <div><strong>Team:</strong><br> Me (Lead Product Designer), 1 PM, 2 Devs, 1 QA, Govt Stakeholders</div>
+          <div><strong>Tools:</strong><br> Figma, Material Design, ClickUp</div>
+          <div><strong>Target Audience:</strong><br>18–30-year-old youth (urban + rural)</div>
+          <div><strong>Platform:</strong><br> Web + Mobile + Admin</div>
+          <div><strong>Languages:</strong><br> Tamil & English</div>
           <div>
-            <p><strong>Project URL:</strong><br> <a href="https://naanmudhalvan.tnsdc.gov.in"
-              target="_blank">naanmudhalvan.tnsdc.gov.in</a></p>
+            <p><strong>Project URL:</strong><br> <a href="https://www.naanmudhalvan.tn.gov.in/" target="_blank">View
+                Website</a></p>
 
           </div>
         </div>
 
         <br>
-       
-       
+
+
         <div class="project-insights">
           <div>
             <div class="insight-number pink">13.14+ lakh</div>
@@ -528,18 +160,22 @@
           </div>
         </div>
 
-        
+
       </section>
 
 
       <section id="context">
         <h2 class="section-title">2· Business Context & KPIs</h2>
-        <p>This was a high-impact government project with strong KPIs:</p>
+        <p>Tamil Nadu launched Naan Mudhalvan to upskill youth and increase employability.</p>
         <br>
         <ul class="bullets">
-          <li>Skill 10+ lakh students per year</li>
-          <li>Improve course completion rate from 37% → 60%+</li>
-          <li>Increase college entry rate of government-school students by 30%</li>
+
+          <li>✔ Skill 10+ lakh students per year</li>
+          <li>✔ Onboard 700+ colleges & 20,000 faculty</li>
+          <li>✔ Improve course completion rate: 37% → 60%+</li>
+          <li>✔ Increase student engagement: 20% → 50%</li>
+          <li>✔ Enable offline access for rural students</li>
+          <li>✔ Support multiple languages (Tamil, English)</li>
         </ul>
       </section>
 
@@ -548,33 +184,70 @@
         <p>Before Naan Mudhalvan, there was no single platform that helped Tamil Nadu’s youth explore careers, access
           training, apply for internships, or get mentorship in one place. Students had to rely on scattered sources —
           word-of-mouth, offline announcements, or third-party portals.</p>
-          <br>
-           <p><strong>Solution:</strong> <br>
-            Unified skill development platform with career paths, 200+ courses, mentorship,
-          internships, and placement support.</p>
+        <br>
+        <p><strong>Solution:</strong> <br>
+          A Unified skill development platform with career paths, 200+ courses, mentorship,
+          internships, and placement support.
+        </p>
       </section>
 
       <section id="role">
         <h2 class="section-title">4· My Role & Responsibilities</h2>
         <p>I was the only product designer on this large-scale public platform. I handled:</p>
         <br>
-        <ul class="bullets">
-          <li><strong>User Research:</strong> interviews, surveys, usability testing</li>
-          <li><strong>Research facilitator:</strong> 18 interviews, 210‑response survey</li>
-          <li><strong>Design owner:</strong> IA, wireframes, tokenised UI kit, prototypes</li>
-          <li><strong>Modules Designed:</strong> student portal, app, admin dashboards, internal tools</li>
-          <li><strong>Design System:</strong> reusable tokens, UI components, Figma files</li>
-          <li><strong>Testing:</strong> full flow testing before launch</li>
-        </ul>
+
+        <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size:16px;">
+          <thead>
+            <tr style="background:#f8f8f8;">
+              <th style="text-align:left; padding:10px; border-bottom:2px solid #ccc;">Detail</th>
+              <th style="text-align:left; padding:10px; border-bottom:2px solid #ccc;">My Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:10px; border-bottom:1px solid #eee;">End-to-end Design</td>
+              <td style="padding:10px; border-bottom:1px solid #eee;">Mobile, web, admin & category panels</td>
+            </tr>
+            <tr>
+              <td style="padding:10px; border-bottom:1px solid #eee;">User Research</td>
+              <td style="padding:10px; border-bottom:1px solid #eee;">18 interviews, 210 survey responses</td>
+            </tr>
+            <tr>
+              <td style="padding:10px; border-bottom:1px solid #eee;">UX Architecture</td>
+              <td style="padding:10px; border-bottom:1px solid #eee;">IA, user flows, wireframes</td>
+            </tr>
+            <tr>
+              <td style="padding:10px; border-bottom:1px solid #eee;">UI Design</td>
+              <td style="padding:10px; border-bottom:1px solid #eee;">120+ high‑fidelity responsive screens</td>
+            </tr>
+            <tr>
+              <td style="padding:10px; border-bottom:1px solid #eee;">Prototyping</td>
+              <td style="padding:10px; border-bottom:1px solid #eee;">Interactive Figma prototypes across key flows</td>
+            </tr>
+            <tr>
+              <td style="padding:10px; border-bottom:1px solid #eee;">Design System</td>
+              <td style="padding:10px; border-bottom:1px solid #eee;">Tokenized components + reusable UI patterns</td>
+            </tr>
+            <tr>
+              <td style="padding:10px;">Testing & Sign‑off</td>
+              <td style="padding:10px;">Manual usability + accessibility; final design approvals</td>
+            </tr>
+          </tbody>
+        </table>
+
+
+
+
         <br>
-        <p>Worked closely with developers, PM, API/backend teams, and government officials. We collaborated like a family to deliver the platform under a tight deadline.</p>
+        <p>Worked closely with developers, PM, API/backend teams, and government officials. We collaborated like a
+          family to deliver the platform under a tight deadline.</p>
       </section>
 
       <section id="process">
         <h2 class="section-title">5· Design Process</h2><img src="https://placehold.co/800x350/png?text=Double+Diamond"
           alt="Process diagram" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
-          <br>
-          <p>We followed an adaptive sprint model, aligned with backend and stakeholder cycles.</p>
+        <br>
+        <p>We followed an adaptive sprint model, aligned with backend and stakeholder cycles.</p>
       </section>
 
       <section id="research">
@@ -640,18 +313,16 @@
         </ul>
       </section>
 
-     <section id="prototype">
-  <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #ec4899;">13· Interactive Prototype</h2>
-  <div style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px;">
-    <iframe
-      title="Interactive Prototype"
-      loading="lazy"
-      allowfullscreen
-      style="width: 100%; height: 600px; border: none; border-radius: 12px;"
-      src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/cAMaoWzH1PoiFPcpEbScJb/Naan-Mudhalvan?page-id=98%3A9977&node-id=98-9984&p=f&viewport=399%2C239%2C0.03&t=BHX5mC1mFAU47e37-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=98%3A9984">
-    </iframe>
-  </div>
-</section>
+      <section id="prototype">
+        <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #ec4899;">13· Interactive
+          Prototype</h2>
+        <div style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px;">
+          <iframe title="Interactive Prototype" loading="lazy" allowfullscreen
+            style="width: 100%; height: 600px; border: none; border-radius: 12px;"
+            src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/cAMaoWzH1PoiFPcpEbScJb/Naan-Mudhalvan?page-id=98%3A9977&node-id=98-9984&p=f&viewport=399%2C239%2C0.03&t=BHX5mC1mFAU47e37-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=98%3A9984">
+          </iframe>
+        </div>
+      </section>
 
 
       <section id="gallery">
@@ -667,10 +338,10 @@
         <br>
 
         <ul class="bullets">
-        <li>Worked late nights and weekends to meet high-stakes deadlines</li>
-        <li>Improved time management, communication, and documentation</li>
-        <li>First time collaborating with IAS and top-level government officers</li>
-        <li>Learned to balance design quality with political, tech, and operational constraints</li>
+          <li>Worked late nights and weekends to meet high-stakes deadlines</li>
+          <li>Improved time management, communication, and documentation</li>
+          <li>First time collaborating with IAS and top-level government officers</li>
+          <li>Learned to balance design quality with political, tech, and operational constraints</li>
 
         </ul>
       </section>
@@ -683,7 +354,8 @@
 
       <section id="testing">
         <h2 class="section-title">17· Usability‑Test Findings</h2>
-        <p>Real feedback helped us improve clarity, reduce task time, and guide users more confidently across the platform.</p>
+        <p>Real feedback helped us improve clarity, reduce task time, and guide users more confidently across the
+          platform.</p>
         <br>
         <ul class="bullets">
           <li>Progress bar redesign → task success ↑ 31 %</li>
