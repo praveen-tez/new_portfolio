@@ -1,8 +1,8 @@
-/about            /pages/about.html                     200
-/skills           /pages/skills.html                    200
-/resources        /pages/resources.html                 200
-/works            /pages/works.html                     200
-/recent-projects  /pages/recent_projects.html           200
-/project_1        /pages/case_studies/project_1.html    200
-/project_2        /pages/case_studies/project_2.html    200
-/thank-you        /thank-you.html                       200
+/about            /pages/about.html            200
+/skills           /pages/skills.html           200
+/resources        /pages/resources.html        200
+/works            /pages/works.html            200
+/recent-projects  /pages/recent_projects.html  200
+/project_1        /pages/case_studies/project_1.html 200
+/project_2        /pages/case_studies/project_2.html 200
+/thank-you        /thank-you.html              200
