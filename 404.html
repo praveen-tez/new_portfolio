@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      const routes = {
+        "/": "/index.html",
+        "/about": "/pages/about.html",
+        "/works": "/pages/works.html",
+        "/skills": "/pages/skills.html",
+        "/resources": "/pages/resources.html",
+        "/recent-projects": "/pages/recent_projects.html",
+        "/project_1": "/pages/case_studies/project_1.html",
+        "/project_2": "/pages/case_studies/project_2.html",
+        "/thank-you": "/thank-you.html"
+      };
+
+      const path = window.location.pathname;
+      const target = routes[path];
+
+      if (target) {
+        window.location.replace(target);
+      } else {
+        document.write("<h1>404 – Page Not Found</h1>");
+      }
+    </script>
+  </head>
+  <body></body>
+</html>
