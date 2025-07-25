@@ -1702,7 +1702,7 @@ section.visible {
 
 
 
-/* ---------- 15. Contact Section ---------- */
+/* ---------- 15. Recentr Cards ---------- */
 .cta-section {
   padding: 10px 4px;
   margin-left: 10%;
@@ -1789,27 +1789,94 @@ section.visible {
   color: #212121;
 }
 
-/* Modal Styles */
+
+
+/* Modal Base Styles */
 .modal {
   display: none;
   position: fixed;
-  z-index: 9999;
+  z-index: 1000;
   left: 0;
   top: 0;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   background-color: rgba(0, 0, 0, 0.6);
   overflow: auto;
-  padding-top: 60px;
 }
 
 .modal-content {
   background: #f7f7f7;
-  margin: auto;
+  margin: 5% auto;
   padding: 30px;
   border-radius: 12px;
+  width: 90%;
   max-width: 600px;
   position: relative;
+}
+
+/* Special Fix for Select Dropdowns */
+.modal {
+  transform: translateZ(0); /* Creates new stacking context */
+}
+
+select {
+  position: relative;
+  z-index: 1; /* Regular state */
+}
+
+select:focus {
+  z-index: 2147483647 !important; /* Maximum value when focused */
+}
+
+/* Form Elements */
+.input-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group.full {
+  width: 100%;
+}
+
+input, textarea, select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 4px;
+  width: 100%;
+  height: 50px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Custom Select Styling */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 1em;
+  padding-right: 30px;
+}
+
+/* Other Elements */
+.error-message {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
 }
 
 .close {
@@ -1821,45 +1888,9 @@ section.visible {
   cursor: pointer;
 }
 
-.form-heading {
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
-}
-
-.input-row {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-.input-group {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.input-group.full {
-  flex: 100%;
-}
-
-input,
-textarea {
-  padding: 10px;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  margin-top: 4px;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
 .submit-btn {
-  background: linear-gradient(58deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
-
+  /* background: linear-gradient(58deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%); */
+  background: #ff704e;
   color: white;
   padding: 12px 24px;
   font-size: 1rem;
@@ -1867,11 +1898,15 @@ textarea {
   border-radius: 6px;
   cursor: pointer;
   margin-top: 1rem;
+  width: 100%;
+  height: 50px;
 }
 
 .submit-btn:hover {
-  background: #ff704e;
+  opacity: 0.9;
 }
+
+
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -1906,6 +1941,11 @@ textarea {
     margin: 11%;
   }
 
+  .iti-mobile .iti--container{
+   scale: 0.9;
+   margin: auto;
+  }
+
 }
 
 @media (max-width: 480px) {
@@ -1928,7 +1968,13 @@ textarea {
   }
 
   .modal-content {
-    width: 90%;
+    margin: 10% auto;
+    padding: 20px;
+  }
+  
+  .input-row {
+    flex-direction: column;
+    gap: 15px;
   }
 
   .input-row {
@@ -1955,7 +2001,9 @@ textarea {
     margin-top: 20px;
   }
 
+  
 }
+
 
 
 
@@ -2151,7 +2199,6 @@ header.hero span.subtitle {
   letter-spacing: .15em;
   z-index: 1;
 }
-
 
 
 

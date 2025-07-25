@@ -1,4 +1,4 @@
-<!-- index.html — FULL PAGE -->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,6 +14,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/utils.js"></script>
+
+
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 
@@ -375,7 +381,7 @@
             <h2 class="section-title">Past Projects</h2>
           </div>
 
-          <a href="/pages/recent_projects.html" class="view-all">
+          <a href="/pages/works.html" class="view-all">
             <h2 class="section-title">View All</h2>
             <i class='bx  bx-arrow-up-right-stroke' style="color: #ff704e;"></i>
           </a>
@@ -970,39 +976,59 @@
         <div class="modal-content">
           <span class="close" id="closeModal">&times;</span>
           <h3 class="form-heading">Let’s have a conversation!</h3>
-          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+          <br>
+ 
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/pages/thank-you.html"
+            id="contactForm" novalidate>
+
             <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="bot-field" />
 
-            <div class="input-row">
-              <div class="input-group">
+            <!-- Name and Email side-by-side -->
+            <div class="input-row" style="display: flex; gap: 15px;">
+              <div class="input-group" style="flex: 1;">
                 <label for="name">Full Name</label>
-                <input type="text" name="name" id="name" placeholder="Mister Tej" required />
+                <input type="text" name="name" id="name" class="input-field" placeholder="Mister Tej" required />
+                <span class="error-message" id="nameError"></span>
               </div>
-              <div class="input-group">
+
+              <div class="input-group" style="flex: 1;">
                 <label for="email">Email</label>
-                <input type="email" name="email" id="email" placeholder="your@example.com" required />
+                <input type="email" name="email" id="email" class="input-field" placeholder="your@example.com"
+                  required />
+                <span class="error-message" id="emailError"></span>
               </div>
             </div>
 
-            <div class="input-row">
-              <div class="input-group full">
-                <label for="phone">Phone (optional)</label>
-                <input type="tel" name="phone" id="phone" placeholder="+91 98765 43210" />
+            <!-- Phone Input row (no left margin, aligned similar to others) -->
+           
+            <div class="input-row direction-row" style="margin-top: 15px;">
+              <div class="input-group full" style="width: 100%;">
+                <label for="phone">Phone Number</label>
+                <input type="tel" name="phone" id="phone" class="input-field" placeholder="9876543210" required
+                  pattern="^[0-9]{7,15}$" style="width: 100%; margin-left: 0;" />
+                <span class="error-message" id="phoneError"></span>
               </div>
             </div>
 
-            <div class="input-group full">
+            <!-- Message -->
+            <div class="input-group full" style="margin-top: 15px;">
               <label for="message">Message</label>
-              <textarea name="message" id="message" placeholder="Let me know how I can help…" required></textarea>
+              <textarea name="message" id="message" class="input-field" placeholder="Let me know how I can help…"
+                required></textarea>
+              <span class="error-message" id="messageError"></span>
             </div>
 
-            <button type="submit" class="submit-btn">Submit</button>
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn" style="margin-top: 20px;">Submit</button>
           </form>
+
         </div>
       </div>
 
     </section>
+
+
 
 
 
@@ -1082,6 +1108,7 @@
       });
     });
   </script>
+
 
 
 
