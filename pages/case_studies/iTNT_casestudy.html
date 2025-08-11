@@ -7,7 +7,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta property="og:title" content="Tamil Nadu Technology Hub (iTNT)" />
   <meta property="og:image" content="/assets/mine/tez.png" />
-  <link rel="icon" href="/assets/logos/TA Logo_White.png" />
+  <!-- <link rel="icon" href="/assets/logos/TA Logo_White.png" /> -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
   <!-- Google fonts (kept) -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
     rel="stylesheet">
@@ -22,11 +24,11 @@
 <body>
 
 
-  <!-- Top navigation bar -->
-  <!-- <nav class="top-navbar">
-    <a href="/index.html" class="nav-back">← Back</a>
-    <img src="/assets/clients_logos/iTNT-Hub.jpg" alt="iTNT logo" class="nav-logo" />
-  </nav> -->
+  <a href="#top" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+   <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+
 
 
   <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
@@ -179,13 +181,15 @@
                   <li>"Low awareness of iTNT programs among the target audience"</li>
                   <li>"A need to make the registration process more seamless and engaging"</li>
                 </ul>
+                <br>
+
                 <div class="caption">PRIMARY OBJECTIVE</div>
                 <p>To design and deliver a digital platform that boosts registrations, improves engagement, and
                   effectively communicates iTNT’s offerings.</p>
               </div>
             </div>
             <br>
-            
+
             <div class="mw-760">
               <h3>Defining the problem</h3>
               <p>iTNT had no unified digital platform to showcase programs, onboard startups/researchers, and manage
@@ -333,7 +337,7 @@
             </div>
 
             <div class="mw-760">
-              <h3>Requirement Gathering & Alignment</h3>
+              <h3>Requirement Gathering</h3>
               <p>During initial meetings, iTNT officials shared their requirements, which my manager and I documented,
                 organized, and formalized into a requirements list. This foundational step ensured alignment on goals,
                 scope, and brand tone.
@@ -437,6 +441,18 @@
             </div>
 
 
+            <div
+              style="position:relative; padding-bottom:56.25%; height:fit-content; overflow:hidden; max-width:100%; border-radius: 12px;">
+              <iframe id="ytclip"
+                src="https://www.youtube.com/embed/MJwbnAXLf1Q?autoplay=1&mute=1&start=6411&controls=0&modestbranding=1&rel=0"
+                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+                style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; border-radius: 12px;">
+              </iframe>
+            </div>
+
+
+
+
 
 
 
@@ -464,7 +480,7 @@
 
               <h3>Key design highlights:</h3>
               <ul>
-                <li><strong>Website</strong> - cIntuitive navigation, program discovery cards, event calendars, success
+                <li><strong>Website</strong> - Intuitive navigation, program discovery cards, event calendars, success
                   stories, and easy registration forms.</li>
                 <li><strong>Mobile Experience </strong> - Optimized for speed, seamless onboarding, and quick event
                   signup — even on lower bandwidth conditions.</li>
@@ -482,12 +498,15 @@
                   scalability</li>
                 <li><span style="font-family: 'Poppins';">3 </span> responsive breakpoints across desktop, tablet, and
                   mobile devices</li>
-                <li><span style="font-family: 'Poppins';">50+ </span>UI screens designed to cover complete user journeys
+                <li>Over <span style="font-family: 'Poppins';">100 </span>UI screens designed to cover complete user
+                  journeys
                   and admin workflows</li>
               </ul>
 
 
             </div>
+
+            <br>
 
             <div><img class="cs-image" loading="lazy" alt="iTNT-Hub"
                 src="/assets/projects/case_studies/itnt/final_all.png" />
@@ -510,19 +529,22 @@
           <!-- Learnings -->
           <section id="learnings" class="cs-offset-section">
             <div class="mw-760">
-              <h2>What we learned</h2>
+              <h2>What I Learned</h2>
               <h3>Designing for a Diverse Audience</h3>
-              <p>We had to balance the needs of startups, researchers, students, and government officials — each
-                requiring different levels of detail and functionality — while keeping the UI consistent and navigable.
+              <p>I had to balance the needs of startups, researchers, students, and government officials — each
+                requiring different levels of detail and functionality — while ensuring the UI stayed consistent and
+                easy to navigate.
               </p>
 
               <h3>Government + Startup Collaboration Needs Flexibility</h3>
-              <p>Processes in government-backed ecosystems can evolve quickly. Building modular components and flexible
-                workflows helped us accommodate last-minute changes without breaking the user flow.</p>
+              <p>I experienced first-hand how processes in government-backed ecosystems can change rapidly. By building
+                modular components and keeping workflows flexible, I was able to accommodate last‑minute changes without
+                affecting the flow for end users.</p>
 
               <h3>Testing Early Prevents Bottlenecks Later</h3>
-              <p>Early usability testing revealed small navigation issues on mobile that could have become major
-                frustrations post-launch. Fixing these before development saved weeks of rework.</p>
+              <p>Conducting early usability tests gave me valuable insights, such as small navigation issues on mobile
+                that could have turned into major frustrations post‑launch. Catching these early saved weeks of rework
+                and ensured a smoother rollout.</p>
             </div>
           </section>
 
@@ -535,7 +557,8 @@
                 growth metrics.</p> -->
 
               <h3>Post-launch optimization</h3>
-              <p>Continuous UX improvements and performance monitoring to ensure a smooth and evolving user experience.</p>
+              <p>Continuous UX improvements and performance monitoring to ensure a smooth and evolving user experience.
+              </p>
 
               <h3>Community Features</h3>
               <p>Build a networking hub where startups, students, and researchers can connect directly on the platform.
@@ -592,6 +615,44 @@
   </footer>
 
   <script src="/js/casestudy.js"></script>
+
+
+  <script>
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+
+    // Show button after scrolling down 300px
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add('show');
+      } else {
+        scrollToTopBtn.classList.remove('show');
+      }
+    });
+
+    // Smooth scroll to top on click
+    scrollToTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+
+  <script>
+    // Times in seconds
+    const startTime = 6411; // 1:46:51
+    const endTime = 6442; // 1:47:22
+    const loopDuration = (endTime - startTime) * 1000; // ms
+
+    setInterval(() => {
+      const iframe = document.getElementById('ytclip');
+      iframe.src = `https://www.youtube.com/embed/MJwbnAXLf1Q?autoplay=1&mute=1&start=${startTime}&controls=0&modestbranding=1&rel=0`;
+    }, loopDuration);
+  </script>
+
+
+
 
 </body>
 

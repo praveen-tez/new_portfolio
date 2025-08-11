@@ -53,23 +53,25 @@ body {
 
 .breadcrumb-wrapper {
   padding: 16px 0 12px 0;
-  /* font-family: 'poppins'; */
   margin-top: 20px;
   padding: 20px;
+
 }
+
+
 
 .breadcrumb-nav {
   width: 100%;
-  max-width: 1200px;          /* Or your main content width */
+  max-width: 1200px;          
   margin: 0 auto;
-  padding-left: 40px;         /* Adjust so it lines up with your main sections/images */
+  padding-left: 40px;        
 }
 
 .breadcrumb-list {
   display: flex;
   align-items: center;
   list-style: none;
-  gap: 18px;                  /* Wide spacing for a modern feel */
+  gap: 18px;                  
   margin: 0;
   padding: 0;
   font-size: 17px;
@@ -93,6 +95,31 @@ body {
 }
 
 
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #FF7448; /* iTNT orange accent */
+  color: white;
+  font-size: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 48px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 10000;
+}
+
+.scroll-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
 
 
 
