@@ -22,6 +22,39 @@
     --text-sec: #64748B;
 }
 
+
+:root {
+  --gradient-primary: linear-gradient(90deg, #9845FF 0%, #FF31D9 100%);
+  --gradient-secondary: linear-gradient(90deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+  --color-primary: #9845FF;
+  --color-secondary: #FF31D9;
+  --color-accent: #FF7448;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Syne", "Ovo", sans-serif;
+  color: #333;
+  line-height: 1.5;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+
+
+
 .back-button {
     position: absolute;
     top: 1.5rem;
@@ -58,7 +91,7 @@ header.hero {
 header.hero::before {
     content: '';
     position: absolute;
-    inset: -20%;
+    /* inset: -20%; */
     background: linear-gradient(120deg, var(--g-from), var(--g-via), var(--g-to));
     filter: blur(120px);
     opacity: .45;
@@ -384,3 +417,14 @@ a {
 a:hover {
     text-decoration: underline;
 }
+
+
+
+
+
+
+
+
+
+
+
