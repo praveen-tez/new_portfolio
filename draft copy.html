@@ -1,0 +1,2323 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Tamil Nadu Technology Hub (iTNT)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta property="og:title" content="Tamil Nadu Technology Hub (iTNT)" />
+  <meta property="og:image" content="/assets/mine/tez.png" />
+  <!-- <link rel="icon" href="/assets/logos/TA Logo_White.png" /> -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Google fonts (kept) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+  <!-- main stylesheet -->
+  <link rel="stylesheet" href="/css/case2.css">
+
+  <meta name="description" content="Tamil Nadu Technology Hub (iTNT) — case study" />
+</head>
+
+<style>
+  /* Basic reset & variables */
+  :root {
+    --bg: #ffffff;
+    --text: #0b0b0b;
+    --muted: #666;
+    --accent: #111827;
+    --frosty-bg: rgba(255, 255, 255, 0.55);
+    --max-width: 1200px;
+    --container-padding: 24px;
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box
+  }
+
+  html,
+  body {
+    height: 100%
+  }
+
+  body {
+    font-family: "Syne", "Ovo", sans-serif;
+    color: #333;
+    line-height: 2;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* Layout helpers */
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .mw-760 {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pt-80 {
+    padding-top: 80px;
+  }
+
+  .pb-0 {
+    padding-bottom: 0;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .mw-650 {
+    max-width: 650px;
+  }
+
+  .pt-120 {
+    padding-top: 120px
+  }
+
+  .pb-0 {
+    padding-bottom: 0
+  }
+
+  .breadcrumb-wrapper {
+    padding: 16px 0 12px 0;
+    margin-top: 20px;
+    padding: 20px;
+  }
+
+  .breadcrumb-nav {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 40px;
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    color: #919191;
+  }
+
+  .breadcrumb-list li a {
+    color: #212121;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb-list li a:hover {
+    color: #FF7448;
+  }
+
+  .breadcrumb-list .current-page {
+    color: #919191;
+    font-weight: 500;
+  }
+
+  .scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #FF7448;
+    color: white;
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 48px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 10000;
+  }
+
+  .scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* NAV */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 78%;
+    max-width: 1400px;
+    margin: 1rem auto;
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.252);
+    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
+    transition: background .3s, box-shadow .3s, transform .3s;
+  }
+
+  .navbar.transparent {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .container-full-width {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .brand img {
+    height: 56px;
+  }
+
+  /* Hamburger */
+  #menu-button {
+    display: none;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  #menu-button span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #333;
+    transition: 0.3s;
+    transform: translateY(-50%);
+  }
+
+  #menu-button span::before,
+  #menu-button span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #333;
+    transition: 0.3s;
+  }
+
+  #menu-button span::before {
+    top: -10px;
+  }
+
+  #menu-button span::after {
+    top: 10px;
+  }
+
+  /* Open state transformation */
+  #menu-button.open span {
+    background: transparent;
+  }
+
+  #menu-button.open span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  #menu-button.open span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Nav links */
+  .nav-menu {
+    display: flex;
+    gap: 1.75rem;
+    align-items: center;
+    font-weight: 500;
+  }
+
+  .nav-link {
+    position: relative;
+    padding: .25rem 0;
+    transition: color .3s;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+    transition: width .3s;
+  }
+
+  .nav-link:hover {
+    color: #000;
+    font-weight: 600;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Mobile nav */
+  @media(max-width:768px) {
+    .navbar {
+      padding: .75rem 1rem;
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: calc(100% + .75rem);
+      right: 0;
+      background: rgba(255, 255, 255, .95);
+      border-radius: .75rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      display: none;
+    }
+
+    #nav-menu.open {
+      display: flex;
+    }
+
+    #menu-button {
+      display: block;
+    }
+  }
+
+  /* brand */
+  .brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none
+  }
+
+  /* nav menu (desktop) */
+  .navmenu {
+    display: flex;
+    align-items: center;
+    gap: 12px
+  }
+
+  .nav-left {
+    display: flex;
+    gap: 12px;
+    align-items: center
+  }
+
+  .nav-link {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-weight: 500
+  }
+
+  .nav-link:hover {
+    background: rgba(0, 0, 0, 0.03)
+  }
+
+  /* HERO */
+  .hero {
+    padding-bottom: 48px
+  }
+
+  .cs-cover-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 24px
+  }
+
+  /* title */
+  .cs-title {
+    font-size: 44px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #222;
+    animation: shimmer-text 2s infinite linear;
+    background: linear-gradient(58deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* overview grid */
+  .cs-overview.grid {
+    display: grid;
+    gap: 12px;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    grid-template-rows: auto;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 36px;
+    padding-top: 24px;
+    padding-bottom: 24px
+  }
+
+  .caption.all-caps {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted)
+  }
+
+  /* layout with sticky sidebar */
+  .container-with-sidebar .two-column {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    padding: 0px 48px;
+  }
+
+  .cs-sticky-sidebar {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    flex: 0 0 220px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .cs-side-nav {
+    display: block;
+    padding: 8px 10px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600
+  }
+
+  .cs-side-nav.active {
+    background: rgba(0, 0, 0, 0.04);
+    color: var(--accent)
+  }
+
+  /* content column */
+  .content-column {
+    flex: 1;
+    max-width: 760px
+  }
+
+  .cs-offset-section {
+    margin-bottom: 36px;
+    padding-top: 20px;
+  }
+
+  .mw-760 h2 {
+    margin-top: 0
+  }
+
+  /* a tag link */
+  .body-text,
+  p,
+  a {
+    text-decoration: none;
+  }
+
+  .highlight a {
+    /* color: #111111ae; */
+  }
+
+  .highlight a:hover {
+    text-decoration: none;
+    cursor: pointer;
+    color: #FF31D9;
+  }
+
+  .five-why-box h4 span {
+    font-family: 'Poppins';
+    font-weight: 600;
+  }
+
+  .mw-760 h3 span {
+    font-family: 'Poppins';
+    font-weight: 600;
+  }
+
+  /* grids used for images + text */
+  .user-impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .divider {
+    margin: 64px 0;
+    height: 1px;
+    background: #e0e0e0;
+  }
+
+  .caption {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .body-text p {
+    margin-bottom: 24px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .agile-method {
+    margin-top: 64px;
+  }
+
+  .agile-method p {
+    margin-bottom: 24px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .cs-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  /* --- password protection styles --- */
+  .password-protected-content {
+    display: none;
+  }
+
+  .password-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .password-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .password-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .password-modal h3 {
+    margin-top: 0;
+    font-size: 24px;
+    color: #222;
+  }
+
+  .password-modal input {
+    padding: 10px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .password-modal button {
+    padding: 10px 20px;
+    background-color: #FF7448;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .password-modal button:hover {
+    background-color: #ff5e33;
+  }
+
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .view-full-btn {
+    display: block;
+    margin: 40px auto;
+    padding: 12px 24px;
+    background-color: #FF7448;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+  }
+
+  .view-full-btn:hover {
+    background-color: #ff5e33;
+  }
+
+  /* responsiveness */
+  @media (max-width: 980px) {
+    .nav-left {
+      display: none
+    }
+
+    .menu-button {
+      display: block
+    }
+
+    .mobile-menu {
+      display: none
+    }
+
+    .container-with-sidebar .two-column {
+      flex-direction: column
+    }
+
+    .cs-sticky-sidebar {
+      position: relative;
+      top: 0;
+      order: -1;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .cs-side-nav {
+      padding: 8px
+    }
+
+    .user-impact-grid {
+      grid-template-columns: 1fr
+    }
+
+    .grid-services {
+      grid-template-columns: 1fr
+    }
+  }
+
+  /* small screens */
+  @media (max-width: 560px) {
+    .cs-title {
+      font-size: 28px
+    }
+
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+      background: #111
+    }
+  }
+</style>
+
+<body>
+
+
+  <a href="#top" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+
+
+
+  <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
+    <div class="container-full-width middle-align w-container">
+      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.png" alt="Teja logo"
+          loading="lazy" height="56"></a>
+      <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
+        <a href="/works" class="nav-link w-nav-link">Works</a>
+        <a href="/skills" class="nav-link w-nav-link">Skills</a>
+        <a href="/about" class="nav-link w-nav-link">About Me</a>
+        <a href="/resources" class="nav-link w-nav-link">My Resources</a>
+        <a href="#contact" class="nav-link w-nav-link">Say hi !</a>
+      </nav>
+      <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+
+  <!-- Simple breadcrumb section for case study pages -->
+  <section class="breadcrumb-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/index.html">Home</a></li>
+        <li>&#8250;</li>
+        <!-- <li><a href="/works">Works</a></li>
+        <li>&#8250;</li> -->
+        <li class="current-page">iTNT Case Study</li>
+      </ol>
+    </nav>
+  </section>
+
+
+
+  <br>
+
+
+  <main>
+    <section class="hero section pt-80 pb-0">
+      <div class="container">
+        <img class="cs-cover-image" src="/assets/projects/case_studies/itnt/iTNT.png"
+          alt="Tamil Nadu Technology Hub (iTNT)" loading="lazy"
+          sizes="(max-width: 767px) 92vw, (max-width: 991px) 90vw, 80vw" />
+
+        <div class="mw-760">
+          <h1 class="cs-title" style="text-align: center;">Building the iTNT Digital Ecosystem from Scratch</h1>
+
+          <div class="cs-overview grid" style="justify-items: center;">
+            <div>
+              <div class="caption all-caps">Timeline</div>
+              <div>Dec <span style="font-family: 'Ovo';">2023</span> – Feb <span style="font-family: 'Ovo';">2024</span>
+              </div>
+            </div>
+            <div>
+              <div class="caption all-caps">PLATFORM</div>
+              <div>Web | Mobile App | Admin Panel </div>
+            </div>
+            <div>
+              <div class="caption all-caps">MY ROLE</div>
+              <div>Lead Product Designer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- content with sticky sidebar -->
+    <div class="section container-with-sidebar">
+      <div class="container two-column">
+        <aside class="cs-sticky-sidebar" id="side-nav">
+          <a class="cs-side-nav" href="#introduction">Introduction</a>
+          <a class="cs-side-nav" href="#problem">Problem</a>
+          <a class="cs-side-nav" href="#goal">Goals</a>
+          <a class="cs-side-nav" href="#impact">Impact</a>
+          <a class="cs-side-nav" href="#our-users">Our Users</a>
+          <a class="cs-side-nav" href="#process">Process</a>
+
+
+          <a class="cs-side-nav" href="#final-designs">Final Designs</a>
+          <a class="cs-side-nav" href="#learnings">Learnings</a>
+          <a class="cs-side-nav" href="#future">Future</a>
+        </aside>
+
+        <div class="content-column">
+
+
+          <!-- Introduction -->
+          <section id="introduction" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Introduction</h2>
+              <div class="body-text">
+                <!-- <p>The Tamil Nadu Technology Hub (ITNT) serves as India’s premier innovation network for emerging and
+                  deep technologies. Its mission is to connect startups, researchers, incubators, government bodies, and
+                  industries to foster a thriving technology ecosystem. The project involved designing and launching the
+                  official ITNT website, a responsive mobile app, and a streamlined admin panel to support backend
+                  operations.</p> -->
+
+                <p>The <span style="color: #FF7448; font-weight: 600;">Tamil Nadu Technology Hub (iTNT)</span> is
+                  Tamil Nadu’s official innovation network aimed at uniting
+                  startups, researchers, students, government agencies, and industry partners to foster deep-tech
+                  innovation across the state. This project involved conceptualizing, designing, and launching a digital
+                  ecosystem including a public-facing website, a mobile experience, and an admin panel to streamline
+                  program management.</p>
+                <p>Starting from scratch, I led the product design efforts by collaborating with cross-functional teams
+                  and government officials to deliver a cohesive, accessible platform that meets diverse user needs
+                  while strengthening iTNT’s digital presence.</p>
+
+                <br>
+
+                <div class="caption" style="text-transform: uppercase;">Timeline & Milestones</div>
+                <!-- <ul>
+                  <li>"The official iTNT website"</li>
+                  <li>"A responsive mobile experience"</li>
+                  <li>"A streamlined admin panel for backend operations"</li>
+                </ul> -->
+
+
+                <div class="mw-760">
+                  <img class="cs-image" src="/assets/projects/case_studies/itnt/project_timeline.png"
+                    alt="project timeline" loading="lazy"
+                    sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" />
+
+                </div>
+
+              </div>
+
+              <br>
+
+              <h2>My Role</h2>
+              <div class="body-text">
+                <p>
+                  I'm the lead product designer for this project. I collaborated with product designer
+                  <span class="highlight"><a href="#">(Mounika)</a></span>, product manager
+                  <span class="highlight"><a href="#">(Pranay)</a></span>, and developers
+                  <span class="highlight">
+                    <a href="#">(Arun VPP</a>, <a href="#">Lok Prasanth</a>, <a href="#">Ratheesh</a>, <a
+                      href="#">Mahesh)</a>
+                  </span>, <br> and iTNT officials
+                  <span class="highlight">
+                    <a href="#">(Vanitha Ma'am</a>, <a href="#">Rithika</a>, <a href="#">Shivendra</a>, <a
+                      href="#">Harini</a>,
+                    <a href="#">Palanivel</a>, <a href="#">Ananth</a>, <a href="#">Ajay</a>, & <a href="#">Surya)</a>
+                  </span> throughout this project.
+                </p>
+              </div>
+
+
+            </div>
+          </section>
+
+          <!-- Problem -->
+          <section id="problem" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Problem</h2>
+              <div class="body-text">
+                <p>Before the launch, iTNT did not have a unified, user-friendly digital platform to showcase its
+                  initiatives, programs, and opportunities. The main challenges were:</p>
+                <ul>
+                  <li>"No single place for startups, researchers, and government agencies to connect"</li>
+                  <li>"Low awareness of iTNT programs among the target audience"</li>
+                  <li>"A need to make the registration process more seamless and engaging"</li>
+                </ul>
+                <br>
+
+                <div class="caption">PRIMARY OBJECTIVE</div>
+                <p>To design and deliver a digital platform that boosts registrations, improves engagement, and
+                  effectively communicates iTNT’s offerings.</p>
+              </div>
+            </div>
+
+            <div class="mw-760">
+              <h3>Defining the problem</h3>
+              <p>iTNT had no unified digital platform to showcase programs, onboard startups/researchers, and manage
+                operations efficiently.</p>
+
+
+              <div class="mw-760">
+                <img class="cs-image" src="/assets/projects/case_studies/itnt/iTNT_problem1.png" alt="problem statement"
+                  loading="lazy" sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" />
+              </div>
+
+            </div>
+
+            <div class="mw-760">
+              <h3>Root Cause Analysis</h3>
+              <p>To understand the deeper reasons behind the core problem, we asked “Why?” five times. This helped us
+                find the root cause and figure out the right solution.</p>
+              <!-- <img class="cs-image" src="/assets/projects/case_studies/itnt/iTNT_problem1.png" alt="problem statement"
+                loading="lazy" sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" /> -->
+
+              <div class="mw-760">
+                <img class="cs-image" src="/assets/projects/case_studies/itnt/5_whys.png"
+                  alt="Root Cause Analysis: The 5 Whys" loading="lazy"
+                  sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" />
+              </div>
+
+            </div>
+
+            <!-- <div class="mw-760">
+              <h3>Root Cause Analysis: <span> The 5 Whys</span></h3>
+
+              <div class="five-whys-container">
+
+                <div class="five-why-box">
+                  <h4>Core Problem</h4>
+                  <p>iTNT lacked a unified digital platform to showcase programs, onboard startups and researchers, and
+                    efficiently manage operations.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Why <span>1</span></h4>
+                  <p>There was no single, user-friendly platform to bring together startups, researchers, and government
+                    teams, making it difficult for everyone to connect seamlessly.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Why <span>2</span></h4>
+                  <p>Information and programs were scattered across various offline and online channels, causing
+                    confusion and missed opportunities for collaboration.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Why <span>3</span></h4>
+                  <p>Departments worked in isolation, without a centralized system to coordinate efforts and share
+                    resources effectively.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Why <span>4</span></h4>
+                  <p>The organization primarily focused on traditional in-person events and outreach methods, limiting
+                    adoption of digital solutions.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Why <span>5</span></h4>
+                  <p>The transition to an integrated platform was happening step-by-step, balancing day-to-day
+                    operations with the rollout of new digital capabilities.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Root Cause</h4>
+                  <p>The absence of a centralized digital vision and platform hindered the ability to unify stakeholders
+                    and streamline operations efficiently.</p>
+                </div>
+
+                <div class="five-why-box">
+                  <h4>Conclusion</h4>
+                  <p>To truly empower startups, researchers, and government agencies, a cohesive, user-centric digital
+                    platform is essential—one that simplifies access, fosters collaboration, and drives engagement.</p>
+                </div>
+
+              </div>
+
+              <div class="mw-760">
+                <img class="cs-image" src="/assets/projects/case_studies/itnt/5_whys.png" alt="5 whys" loading="lazy"
+                  sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" />
+
+              </div>
+            </div> -->
+
+          </section>
+
+          <!-- Goal -->
+          <section id="goal" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Goals</h2>
+              <p>The goal was to balance organizational requirements with user expectations.
+                Clear business objectives and user goals were established to guide the process, ensuring the platform
+                delivers value across all stakeholders.</p>
+              <br>
+
+              <div class="caption">BUSINESS GOALS</div>
+              <div class="body-text">
+                <h3>Establish iTNT’s digital presence</h3>
+                <p>Create a unified online platform that represents iTNT as Tamil Nadu’s official hub for deep-tech
+                  innovation, attracting startups, researchers, and students.</p>
+
+                <h3>Streamline program and content management</h3>
+                <p>Build an efficient admin panel that allows iTNT officials to manage events, programs, and user
+                  registrations with minimal effort.</p>
+
+                <h3>Enhance brand credibility</h3>
+                <p>Deliver a modern, accessible, and mobile-friendly platform that strengthens iTNT’s identity and
+                  positions it as a leader in the innovation ecosystem.</p>
+
+              </div>
+              <div class="divider"></div>
+              <div class="caption">USER GOALS</div>
+              <div class="body-text">
+                <h3>Seamless onboarding for all user groups</h3>
+                <p>Design clear, intuitive flows for startups, researchers, students, and government officials to
+                  register and participate in programs.</p>
+
+                <h3>Easy access to relevant information</h3>
+                <p>Ensure users can quickly find programs, events, resources, and contact information without navigation
+                  friction.</p>
+
+                <h3>Consistent and delightful user experience</h3>
+                <p>Implement a robust design system to maintain visual consistency and improve usability across desktop,
+                  mobile, and admin interfaces.</p>
+
+              </div>
+            </div>
+
+
+            <div class="mw-760">
+              <img class="cs-image" src="/assets/projects/case_studies/itnt/user_goals.png" alt="impacts" loading="lazy"
+                sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" />
+            </div>
+          </section>
+
+
+          <!-- Users -->
+          <section id="our-users" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Our Users</h2>
+
+              <p>
+                At the heart of iTNT’s digital platform are five priority user groups, each playing a vital role in
+                <span style="color: #FF7448; font-weight: 600;">Tamil Nadu’s innovation ecosystem.</span>Understanding
+                their unique needs and goals shaped
+                our design strategy. The platform offers <span style="font-family: 'Ovo';">07</span> registration types,
+                mapped to these
+                <span style="font-family: 'Ovo';">5</span> groups.
+              </p>
+              <br>
+            </div>
+
+            <!-- User Groups -->
+            <div>
+              <div class="caption" style="text-transform: uppercase;">User Groups</div>
+
+              <div class="user-impact-grid">
+                <div>
+                  <h3>Startups & Entrepreneurs</h3>
+                  <p>Driven founders seeking funding, mentorship, and networking opportunities. They need quick access
+                    to
+                    relevant programs, the ability to showcase their work, and tools to connect with investors and
+                    partners.</p>
+                </div>
+
+                <div>
+                  <h3>Researchers & Academics</h3>
+                  <p>Professors and scientists in deep-tech domains looking for collaborative projects and grant
+                    opportunities. They require detailed program information, an easy application process, and a network
+                    of peers and industry experts.</p>
+                </div>
+
+                <div>
+                  <h3>Students & Early-career professionals</h3>
+                  <p>Engineering and science students eager to explore emerging technologies and gain industry exposure.
+                    They look for training programs, internships, and competitions to enhance their skills and
+                    employability.</p>
+                </div>
+
+                <div>
+                  <h3>Corporate Partners & Investors</h3>
+                  <p>Leading companies, investors, and technology mentors involved in strategic collaborations,
+                    providing
+                    funding, mentorship, technology resources, and market access to startups and researchers.</p>
+                </div>
+
+                <div>
+                  <h3>Government & iTNT Officials</h3>
+                  <p>Policy makers and administrators managing programs, partnerships, and operational workflows. They
+                    require an efficient admin panel to approve applications, monitor progress, and generate reports
+                    effortlessly.</p>
+                </div>
+              </div>
+
+              <div class="mw-760">
+                <img class="cs-image" src="/assets/projects/case_studies/itnt/user_groups.png" alt="user groups"
+                  loading="lazy" sizes="(max-width: 479px) 93vw, (max-width: 767px) 88vw, 650px" />
+              </div>
+            </div>
+
+            <br>
+
+          </section>
+        </div>
+
+
+      </div>
+    </div>
+
+
+
+  </main>
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+<button id="view-full-btn" class="view-full-btn">View Full Case Study</button>
+
+<div id="password-protected-content" class="password-protected-content">
+
+  <!-- Process -->
+          <section id="process" class="cs-offset-section">
+
+
+            <div class="mw-760">
+              <h2>Process</h2>
+
+              <!-- Overview -->
+              <div>
+                <!-- <div id="overview" class="caption">OVERVIEW</div> -->
+
+                <p>
+                  For the iTNT Digital Ecosystem, I followed a design process blending <strong>Agile
+                    methodology</strong> with classic UX principles.
+                  Every step focused on solving real user and business needs, ensuring the platform was practical,
+                  intuitive, and aligned with stakeholder goals.
+                </p>
+
+                <p>
+                  I structured the design process using the <strong>Double Diamond framework</strong>, guiding the
+                  project
+                  through
+                  <em>Discover → Define → Develop → Deliver</em> &nbsp; to ensure every decision was user-centered and
+                  goal-driven.
+                </p>
+                <p>
+                  All activities were planned across a <strong>12-week project timeline</strong>, organized into six
+                  2-week sprints.
+                  Development began only after design approval, ensuring quality and alignment with user expectations.
+                  The sprints allowed me to structure work efficiently and track progress using a <strong>Kanban
+                    board</strong>.
+                </p>
+                <br>
+
+                <!-- UX Design Process Image -->
+                <div>
+                  <div class="small-caption" style="text-align: center;">
+                    UX Design Process
+                  </div>
+                  <img class="cs-image" loading="lazy" alt="UX Design Process Diagram"
+                    src="/assets/projects/case_studies/itnt/ux_process.png" />
+                </div>
+
+              </div>
+
+              <!-- Agile / Kanban -->
+              <div class="agile-method">
+
+                <div class="caption">AGILE-KANBAN BOARD</div>
+                <p style="padding-bottom: 10px;">
+                  To manage work efficiently and keep the team aligned, I tracked progress using a <strong>Kanban
+                    board</strong>
+                  with clearly defined stages: <em>Backlog → To Do → In Progress → Review / QA → Done</em>.
+                </p>
+                <div>
+                  <img class="cs-image" loading="lazy" alt="Agile Kanban Board for iTNT"
+                    src="/assets/projects/case_studies/itnt/agile_kanban_workflow.png" />
+                </div>
+              </div>
+
+              <br>
+
+              <!-- PHASE 1 - DISCOVER -->
+              <div id="phase1">
+                <h3>Phase 1 - Discover</h3>
+                <p>
+                  This phase focused on understanding the problem space and building empathy with users. Insights from
+                  research, workshops, and conversations with stakeholders formed the foundation for the design
+                  decisions ahead.
+                </p>
+
+
+                <br>
+
+                <!-- Requirements Gathering -->
+                <div>
+                  <div class="body-text">
+                    <div class="caption">REQUIREMENTS GATHERING</div>
+                    <p> Initial meetings with iTNT officials produced a working requirements list that set goals, scope,
+                      and
+                      tone. Requirements stayed flexible and were revisited as new insights emerged.</p>
+                  </div>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Requirement Gathering"
+                      src="/assets/projects/case_studies/itnt/iTNT_Req.png" />
+                    <img class="cs-image" loading="lazy" alt="Branding"
+                      src="/assets/projects/case_studies/itnt/branding.png" />
+                  </div>
+                </div>
+                <br>
+
+                <!-- User personas -->
+                <div>
+                  <div class="caption">USER PERSONAS</div>
+
+                  <p>To ensure iTNT’s platform addressed the needs of all key stakeholders in Tamil Nadu’s innovation
+                    ecosystem, we developed five detailed user personas. These guided our design decisions, helping us
+                    prioritise features, workflows, and content structure.</p>
+
+
+
+                  <div class="persona-carousel-wrapper">
+                    <!-- Left Button -->
+                    <button class="carousel-btn prev"><i class="fa-solid fa-angle-left"></i></button>
+
+                    <!-- Carousel -->
+                    <div class="persona-carousel">
+                      <div class="carousel-container">
+                        <div class="persona-card"><img src="/assets/projects/case_studies/itnt/user_persona_startup.png"
+                            alt="user_persona_startup"></div>
+                        <div class="persona-card"><img
+                            src="/assets/projects/case_studies/itnt/user_persona_researcher.png"
+                            alt="user_persona_researcher"></div>
+                        <div class="persona-card"><img src="/assets/projects/case_studies/itnt/user_persona_student.png"
+                            alt="user_persona_student"></div>
+                        <div class="persona-card"><img
+                            src="/assets/projects/case_studies/itnt/user_persona_investor.png"
+                            alt="user_persona_investor"></div>
+                        <div class="persona-card"><img
+                            src="/assets/projects/case_studies/itnt/user_persona_govtofficial.png"
+                            alt="user_persona_govtofficial"></div>
+                      </div>
+                    </div>
+
+                    <!-- Right Button -->
+                    <button class="carousel-btn next"><i class="fa-solid fa-angle-right"></i></button>
+                  </div>
+                </div>
+
+                <br />
+
+                <!-- User Stories -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">User Stories</div>
+                  <p>We translated each persona’s needs into actionable user stories, capturing their goals, challenges,
+                    and
+                    expected outcomes. This allowed us to design workflows and content paths that felt intuitive for all
+                    audience segments.</p>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="user stories"
+                      src="/assets/projects/case_studies/itnt/user_stories.png" />
+                  </div>
+                </div>
+                <br>
+                <!-- Empathy Mapping -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Empathy Mapping</div>
+                  <p>Using the Say / Think / Feel / Gain framework, we mapped user perspectives and emotions. This
+                    helped
+                    surface hidden frustrations and aspirations across five personas, shaping both functional and
+                    emotional
+                    design choices.</p>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Empathy mapping across five personas"
+                      src="/assets/projects/case_studies/itnt/empathy_mapping_dark.jpg" />
+                  </div>
+                </div>
+                <br />
+
+                <!-- Stakeholder Mapping -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Stakeholder Mapping</div>
+                  <p>We charted stakeholders based on influence and interest, from government policy-makers to
+                    early-stage
+                    founders. This helped prioritize communication strategies and ensured each group’s needs were
+                    addressed
+                    at the right stage of development.</p>
+
+
+                  <div class="small-caption" style="text-align: center;">
+                    Influence (Y) vs Interest (X)
+                  </div>
+
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Stakeholder mapping of iTNT platform"
+                      src="/assets/projects/case_studies/itnt/stakeholder_mapping.png" />
+                  </div>
+
+                  <!-- <div class="matrix">
+                    <div class="card" style="--x:22; --y:22;">Government<br />Officials</div>
+                    <div class="card internal" style="--x:35; --y:22;">Program<br />Team</div>
+                    <div class="card" style="--x:72; --y:24;">Investors</div>
+                    <div class="card" style="--x:58; --y:56;">Startup<br />Founders</div>
+                    <div class="card" style="--x:50; --y:54;">Researchers<br />&amp; Academics</div>
+                    <div class="card" style="--x:70; --y:72;">Students</div>
+                    <span class="axis axis-y">Influence</span>
+                    <span class="axis axis-x">Interest</span>
+                  </div>
+                </div> -->
+
+                </div>
+
+
+                <!-- Affinity Mapping -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Affinity Mapping</div>
+                  <p>Insights from interviews, surveys, and workshops were clustered into themes, exposing shared
+                    challenges
+                    and opportunities. These clusters guided our feature roadmap and aligned the team on top
+                    priorities.
+                  </p>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Affinity Mapping of iTNT platform"
+                      src="/assets/projects/case_studies/itnt/affinity_mapping.png" />
+                  </div>
+                </div>
+                <br />
+
+                <!-- Customer Journey Mapping -->
+                <!-- <div>
+                    <div class="caption" style="text-transform: uppercase;">Customer Journey Mapping</div>
+                    <p>For each core persona, we mapped their end-to-end journey — from discovering iTNT to achieving
+                      their
+                      goals. This revealed pain points at every stage and helped us pinpoint where design improvements
+                      would
+                      have the most impact.
+                    </p>
+                    <div>
+
+                      <img class="cs-image" loading="lazy" alt="Customer Journey Mapping for iTNT"
+                        src="/assets/projects/case_studies/itnt/affinity mapping.png" />
+                    </div>
+                  </div> -->
+
+
+
+
+
+              </div>
+
+              <!-- <div class="divider"></div> -->
+
+              <!-- PHASE 2 - DEFINE -->
+              <div id="phase2">
+                <h3>Phase 2 - Define</h3>
+
+                <p>After understanding user needs and ecosystem challenges in the Discover phase, I shifted focus to
+                  framing the problem clearly and creating a structured foundation for the design. For iTNT, this meant
+                  balancing the needs of startups, researchers, students, investors, and government officials into one
+                  unified platform that felt inclusive yet simple to use.</p>
+
+                <br>
+
+                <!-- How Might We -->
+                <div>
+                  <div class="caption">HOW MIGHT WE?</div>
+                  <p>
+                    To reframe the challenges into opportunities, I used the "How Might We" approach. This helped in
+                    guiding brainstorming and keeping solutions user-focused:
+                  </p>
+                  <ul>
+                    <li>How might we create a single digital hub that connects startups, researchers, students, and
+                      government officials?</li>
+                    <li>How might we make program discovery and registration simple and seamless for all user groups?
+                    </li>
+                    <li>How might we increase awareness and engagement with iTNT’s initiatives?</li>
+                    <li>How might we provide administrators with tools to efficiently manage events, registrations, and
+                      content?</li>
+                    <li>How might we ensure the platform feels credible, modern, and trustworthy to all stakeholders?
+                    </li>
+                  </ul>
+                  <div>
+                    <img class="cs-image" loading="lazy"
+                      alt="How Might We statements for the iTNT digital ecosystem, summarizing core opportunity areas"
+                      src="/assets/projects/case_studies/itnt/HMW.png" />
+                  </div>
+                </div>
+
+
+                <!-- Information Architecture -->
+                <div>
+                  <div class="caption">INFORMATION ARCHITECTURE</div>
+                  <p>
+                    Research insights were translated into a clear structural blueprint. The Information Architecture
+                    outlined how core modules fit together, ensuring intuitive navigation, logical grouping of content,
+                    and smooth program discovery for every user group.
+                  </p>
+                  <!-- <div>
+                    <img class="cs-image" loading="lazy" alt="Information Architecture of iTNT platform"
+                      src="/assets/projects/case_studies/itnt/iTNT_IA2.jpg" />
+                  </div> -->
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Information Architecture of iTNT platform"
+                      src="/assets/projects/case_studies/itnt/iTNT_IA2.jpg" />
+                  </div>
+                </div>
+
+                <!-- Information Architecture  - Before & After Slider -->
+                <!-- <div>
+                  <div class="body-text">
+                    <div class="caption">INFORMATION ARCHITECTURE</div>
+                    <p>Research insights were translated into a clear structural blueprint.
+                      Compare the initial IA (client requirements) with the reorganized IA (optimized structure) using
+                      the slider below.</p>
+                  </div>
+
+        
+                  <div class="ia-slider">
+                    <div class="slider-wrapper">
+                      <img src="/assets/projects/case_studies/itnt/user_persona_student.png" alt="IA Before"
+                        class="ia-image before">
+                      <img src="/assets/projects/case_studies/itnt/user_persona_researcher.png" alt="IA After"
+                        class="ia-image after">
+
+
+                      <div class="compare-handle" aria-hidden="true">
+                        <span class="compare-line"></span>
+                     
+                        <span class="compare-knob" role="presentation">
+                          <div style="display: flex; gap: 8px; align-items: center;">
+                            <i class="fa-solid fa-angle-left" style="font-size: 12px; color: #fff;"></i>
+                            <i class="fa-solid fa-angle-right" style="font-size: 12px; color: #fff;"></i>
+                          </div>
+                        </span>
+
+                      </div>
+
+                      <input type="range" min="0" max="100" value="50" class="slider-input"
+                        aria-label="Before/After slider">
+                    </div>
+                  </div>
+
+                </div>
+                <br>
+ -->
+
+
+                <!-- TREE DIAGRAM (CODED, DETAILED) -->
+                <div>
+                  <div class="caption">TREE DIAGRAM</div>
+                  <p>
+                    The tree view drills into hierarchical relationships, clarifying how sub-pages group under each
+                    section and how
+                    users traverse to tasks like program application or event registration.
+                  </p>
+
+                  <div class="ia-tree" role="tree" aria-label="iTNT IA Tree">
+                    <ul>
+                      <li>
+                        <span>Authentication</span>
+                        <ul>
+                          <li>Login
+                            <ul>
+                              <li>Unified Login (All Roles)</li>
+                              <li>ID Validation &amp; Role Redirect</li>
+                            </ul>
+                          </li>
+                          <li>Registration
+                            <ul>
+                              <li>Industry</li>
+                              <li>Researcher</li>
+                              <li>Student</li>
+                              <li>Startup</li>
+                              <li>Investor</li>
+                              <li>Mentor</li>
+                              <li>Government</li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <span>Navigation Bar</span>
+                        <ul>
+                          <li>Overview
+                            <ul>
+                              <li>About Us</li>
+                              <li>Events</li>
+                              <li>Careers</li>
+                              <li>Forums</li>
+                              <li>Contact Us</li>
+                              <li>Join iTNT</li>
+                            </ul>
+                          </li>
+                          <li>Programs
+                            <ul>
+                              <li>Bootcamp</li>
+                              <li>Pre-Incubation</li>
+                              <li>Incubation</li>
+                              <li>Acceleration</li>
+                              <li>Venture Studio</li>
+                              <li>Innovation Network</li>
+                              <li>International Pavilion</li>
+                              <li>Fab Lab &amp; Design Studio</li>
+                            </ul>
+                          </li>
+                          <li>JIGSAW</li>
+                          <li>Experience iTNT</li>
+                          <li>Media
+                            <ul>
+                              <li>Blogs</li>
+                              <li>Gallery</li>
+                              <li>Meet-ups</li>
+                              <li>News</li>
+                              <li>Mewsletters</li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <span>Homepage</span>
+                        <ul>
+                          <li>Hero</li>
+                          <li>About Us
+                            <ul>
+                              <li>Vision</li>
+                              <li>Mission</li>
+                              <li>Values</li>
+                              <li>Impacts</li>
+                            </ul>
+                          </li>
+                          <li>Programs &amp; Initiatives
+                            <ul>
+                              <li>Tabs Overview</li>
+                              <li>iTNT Innovation</li>
+                            </ul>
+                          </li>
+                          <li>Registrations
+                            <ul>
+                              <li>Industry</li>
+                              <li>Researchers</li>
+                              <li>Students</li>
+                              <li>Startups</li>
+                              <li>Investors</li>
+                              <li>Mentors</li>
+                              <li>Government</li>
+                            </ul>
+                          </li>
+                          <li>Latest Events</li>
+                          <li>Meetups</li>
+                          <li>Gallery</li>
+                          <li>Recent Blogs</li>
+                          <li>Newsletter</li>
+                        </ul>
+                      </li>
+                      <li>
+                        <span>Programs</span>
+                        <ul>
+                          <li>Bootcamp
+                            <ul>
+                              <li>Overview</li>
+                              <li>Curriculum Highlights</li>
+                              <li>Outcomes</li>
+                              <li>Mentors</li>
+                            </ul>
+                          </li>
+                          <li>Pre-Incubation
+                            <ul>
+                              <li>Overview</li>
+                              <li>Curriculum Highlights</li>
+                              <li>Outcomes</li>
+                              <li>Mentors</li>
+                            </ul>
+                          </li>
+                          <li>Incubation
+                            <ul>
+                              <li>Overview</li>
+                              <li>Key Points</li>
+                              <li>Benefits</li>
+                              <li>Resources</li>
+                              <li>Facilities</li>
+                              <li>Process</li>
+                            </ul>
+                          </li>
+                          <li>Acceleration
+                            <ul>
+                              <li>Overview</li>
+                              <li>Outcomes</li>
+                              <li>Process</li>
+                            </ul>
+                          </li>
+                          <li>Venture Studio
+                            <ul>
+                              <li>Overview</li>
+                              <li>Key Points</li>
+                              <li>Benefits</li>
+                              <li>Resources</li>
+                              <li>Facilities</li>
+                              <li>Process</li>
+                            </ul>
+                          </li>
+                          <li>Innovation Network
+                            <ul>
+                              <li>Overview</li>
+                              <li>Key Points</li>
+                              <li>Benefits</li>
+                              <li>Resources</li>
+                              <li>Opportunities</li>
+                              <li>Connect/Register</li>
+                            </ul>
+                          </li>
+                          <li>International Pavilion
+                            <ul>
+                              <li>Overview</li>
+                              <li>Key Points</li>
+                              <li>Benefits</li>
+                              <li>Resources</li>
+                              <li>Facilities</li>
+                              <li>Process</li>
+                            </ul>
+                          </li>
+                          <li>Fab Lab &amp; Design Studio
+                            <ul>
+                              <li>Overview</li>
+                              <li>Key Points</li>
+                              <li>Benefits</li>
+                              <li>Resources</li>
+                              <li>Facilities</li>
+                              <li>Process</li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <span>Innovation Ecosystem / JIGSAW</span>
+                        <ul>
+                          <li>Hero</li>
+                          <li>JIGSAW</li>
+                          <li>Stats</li>
+                          <li>Industry Partner + Solution Provider</li>
+                          <li>Why JIGSAW</li>
+                          <li>Stakeholders</li>
+                          <li>About Innovation Challenge</li>
+                          <li>Ongoing Challenges</li>
+                          <li>Hackathons (Overview)</li>
+                          <li>Completed Challenges</li>
+                        </ul>
+                      </li>
+                      <li>
+
+                        <span>Media</span>
+                        <ul>
+                          <li>Blogs <ul>
+                              <li> Blog Details</li>
+                            </ul>
+
+                          </li>
+                          <li>Gallery</li>
+                          <li>Meet-ups</li>
+                          <li>News</li>
+                          <li>Mewsletters</li>
+                        </ul>
+
+                      </li>
+                      <li>
+
+                        <span>Footer</span>
+                        <ul>
+                          <li>Block 1
+                            <ul>
+                              <li>Team/People</li>
+                              <li>Boards &amp; Advisors</li>
+                              <li>Facilities</li>
+                              <li>Events</li>
+                              <li>Careers</li>
+                              <li>Forums</li>
+                            </ul>
+                          </li>
+                          <li>Block 2
+                            <ul>
+                              <li>Program Details (all programs)</li>
+                            </ul>
+                          </li>
+                          <li>Block 3
+                            <ul>
+                              <li>FAQs</li>
+                              <li>Terms &amp; Conditions</li>
+                              <li>Privacy Policy</li>
+                            </ul>
+                          </li>
+                        </ul>
+
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <br />
+
+                <!-- USER FLOWS -->
+                <div>
+                  <div class="caption">USER FLOWS</div>
+                  <p>
+                    Key flows validated navigation logic and reduced friction across roles (student, researcher,
+                    startup, investor, admin).
+                    These ensured users could discover programs, register, and participate in events smoothly.
+                  </p>
+
+                  <!-- FLOW 1: Unified Registration & Login -->
+                  <div class="flow-block">
+                    <div class="small-caption">Unified Registration &amp; Login</div>
+                    <ol>
+                      <li>Visit “Join iTNT” → choose role (Startup / Student / Researcher / Investor / Mentor /
+                        Government / Industry)</li>
+                      <li>Fill role-specific registration → submit → confirmation email / OTP</li>
+                      <li>Login via Unified Portal → ID validation → auto-redirect to role dashboard</li>
+                      <li>Dashboard shows recommended programs/events + profile completion prompts</li>
+                    </ol>
+                  </div>
+
+                  <!-- <svg width="100%" height="auto" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <style>
+                        .flow-text {
+                          font: 14px "Inter", sans-serif;
+                          fill: #2b2b2b;
+                          text-anchor: middle;
+                          dominant-baseline: middle;
+                        }
+
+                        .start {
+                          fill: #c8e6c9;
+                          stroke: #2e7d32;
+                          stroke-width: 2;
+                          rx: 20;
+                          ry: 20;
+                        }
+
+                        .action {
+                          fill: #bbdefb;
+                          stroke: #1565c0;
+                          stroke-width: 2;
+                          rx: 8;
+                          ry: 8;
+                        }
+
+                        .decision {
+                          fill: #ffe0b2;
+                          stroke: #ef6c00;
+                          stroke-width: 2;
+                        }
+
+                        .end {
+                          fill: #d1c4e9;
+                          stroke: #4527a0;
+                          stroke-width: 2;
+                          rx: 20;
+                          ry: 20;
+                        }
+
+                        .arrow-icon {
+                          font-family: "Font Awesome 5 Free";
+                          font-weight: 900;
+                          font-size: 16px;
+                          fill: #424242;
+                        }
+                      </style>
+                    </defs>
+
+                    <rect x="300" y="30" width="200" height="40" class="start" />
+                    <text x="400" y="55" class="flow-text">Join iTNT</text>
+
+                    <text x="400" y="90" class="arrow-icon">&#xf061;</text>
+
+                    <polygon points="400,100 500,140 400,180 300,140" class="decision" />
+                    <text x="400" y="140" class="flow-text">Choose Role?</text>
+
+                    <text x="340" y="160" class="arrow-icon">&#xf061;</text>
+                    <text x="460" y="160" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="200" width="200" height="40" class="action" />
+                    <text x="400" y="225" class="flow-text">Fill Role-specific Form</text>
+
+                    <text x="400" y="245" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="250" width="200" height="40" class="action" />
+                    <text x="400" y="275" class="flow-text">Submit → Email/OTP</text>
+
+                    <text x="400" y="295" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="300" width="200" height="40" class="action" />
+                    <text x="400" y="325" class="flow-text">Login via Portal</text>
+
+                    <text x="400" y="345" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="350" width="200" height="40" class="end" />
+                    <text x="400" y="375" class="flow-text">Role Dashboard</text>
+                  </svg> -->
+
+                  <!-- FLOW 2: Program Discovery & Application -->
+                  <div class="flow-block">
+                    <div class="small-caption">Program Discovery &amp; Application</div>
+                    <ol>
+                      <li>Homepage → Programs → select (e.g., Pre-Incubation)</li>
+                      <li>Read Overview, Eligibility, Outcomes → CTA: “Apply Now”</li>
+                      <li>Login/Register (if needed) → prefilled profile data → submit application</li>
+                      <li>Status tracking on dashboard → email/SMS notifications on updates</li>
+                    </ol>
+                  </div>
+
+                  <!-- <svg width="100%" height="auto" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <style>
+                        .flow-text {
+                          font: 14px "Inter", sans-serif;
+                          fill: #2b2b2b;
+                          text-anchor: middle;
+                          dominant-baseline: middle;
+                        }
+
+                        .start {
+                          fill: #c8e6c9;
+                          stroke: #2e7d32;
+                          stroke-width: 2;
+                          rx: 20;
+                          ry: 20;
+                        }
+
+                        .action {
+                          fill: #bbdefb;
+                          stroke: #1565c0;
+                          stroke-width: 2;
+                          rx: 8;
+                          ry: 8;
+                        }
+
+                        .decision {
+                          fill: #ffe0b2;
+                          stroke: #ef6c00;
+                          stroke-width: 2;
+                        }
+
+                        .end {
+                          fill: #d1c4e9;
+                          stroke: #4527a0;
+                          stroke-width: 2;
+                          rx: 20;
+                          ry: 20;
+                        }
+
+                        .arrow-icon {
+                          font-family: "Font Awesome 5 Free";
+                          font-weight: 900;
+                          font-size: 16px;
+                          fill: #424242;
+                        }
+                      </style>
+                    </defs>
+
+                    <rect x="300" y="30" width="200" height="40" class="start" />
+                    <text x="400" y="55" class="flow-text">Homepage</text>
+
+                    <text x="400" y="90" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="100" width="200" height="40" class="action" />
+                    <text x="400" y="125" class="flow-text">Go to Programs</text>
+
+                    <text x="400" y="155" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="165" width="200" height="40" class="action" />
+                    <text x="400" y="190" class="flow-text">Select Program</text>
+
+                    <text x="400" y="220" class="arrow-icon">&#xf061;</text>
+
+                    <polygon points="400,230 500,270 400,310 300,270" class="decision" />
+                    <text x="400" y="270" class="flow-text">Login/Register?</text>
+
+                    <text x="340" y="290" class="arrow-icon">&#xf061;</text>
+                    <text x="460" y="290" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="300" width="200" height="40" class="action" />
+                    <text x="400" y="325" class="flow-text">Prefilled Application</text>
+
+                    <text x="400" y="355" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="360" width="200" height="40" class="action" />
+                    <text x="400" y="385" class="flow-text">Submit Application</text>
+
+                    <text x="400" y="415" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="420" width="200" height="40" class="end" />
+                    <text x="400" y="445" class="flow-text">Track Status</text>
+                  </svg> -->
+
+                  <!-- FLOW 3: Event Discovery & Sign-up -->
+                  <div class="flow-block">
+                    <div class="small-caption">Event Discovery &amp; Sign-up</div>
+                    <ol>
+                      <li>Homepage → Events / Meetups → filter by date/topic</li>
+                      <li>Event details → “Register” → quick form</li>
+                      <li>Confirmation + calendar add → reminder notifications</li>
+                      <li>Post-event: feedback prompt and related opportunities</li>
+                    </ol>
+                  </div>
+
+                  <!-- <svg width="100%" height="auto" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <style>
+                        .flow-text {
+                          font: 14px "Inter", sans-serif;
+                          fill: #2b2b2b;
+                          text-anchor: middle;
+                          dominant-baseline: middle;
+                        }
+
+                        .start {
+                          fill: #c8e6c9;
+                          stroke: #2e7d32;
+                          stroke-width: 2;
+                          rx: 20;
+                          ry: 20;
+                        }
+
+                        .action {
+                          fill: #bbdefb;
+                          stroke: #1565c0;
+                          stroke-width: 2;
+                          rx: 8;
+                          ry: 8;
+                        }
+
+                        .decision {
+                          fill: #ffe0b2;
+                          stroke: #ef6c00;
+                          stroke-width: 2;
+                        }
+
+                        .end {
+                          fill: #d1c4e9;
+                          stroke: #4527a0;
+                          stroke-width: 2;
+                          rx: 20;
+                          ry: 20;
+                        }
+
+                        .arrow-icon {
+                          font-family: "Font Awesome 5 Free";
+                          font-weight: 900;
+                          font-size: 16px;
+                          fill: #424242;
+                        }
+                      </style>
+                    </defs>
+
+                    <rect x="300" y="30" width="200" height="40" class="start" />
+                    <text x="400" y="55" class="flow-text">Homepage</text>
+
+                    <text x="400" y="90" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="100" width="200" height="40" class="action" />
+                    <text x="400" y="125" class="flow-text">Events / Meetups</text>
+
+                    <text x="400" y="155" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="165" width="200" height="40" class="action" />
+                    <text x="400" y="190" class="flow-text">Filter Date / Topic</text>
+
+                    <text x="400" y="220" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="230" width="200" height="40" class="action" />
+                    <text x="400" y="255" class="flow-text">View Event Details</text>
+
+                    <text x="400" y="285" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="295" width="200" height="40" class="action" />
+                    <text x="400" y="320" class="flow-text">Register</text>
+
+                    <text x="400" y="350" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="360" width="200" height="40" class="action" />
+                    <text x="400" y="385" class="flow-text">Confirmation + Calendar</text>
+
+                    <text x="400" y="415" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="425" width="200" height="40" class="action" />
+                    <text x="400" y="450" class="flow-text">Notifications</text>
+
+                    <text x="400" y="475" class="arrow-icon">&#xf061;</text>
+
+                    <rect x="300" y="485" width="200" height="40" class="end" />
+                    <text x="400" y="510" class="flow-text">Post-event Feedback</text>
+                  </svg> -->
+                </div>
+
+              </div>
+
+              <div class="divider"></div>
+
+
+              <!-- PHASE 3 – DESIGN -->
+              <div id="phase3">
+                <h3>Phase 3 – Design</h3>
+                <p>
+                  Due to tight deadlines, I directly started working on <strong>high-fidelity designs</strong> in
+                  Figma.
+                  These designs were <strong>iterative</strong>, refined continuously until finalized, ensuring
+                  alignment
+                  with research insights and the information architecture from Phase 2. My focus was to create
+                  intuitive, user-centered interfaces that balanced business objectives and user needs.
+                </p>
+
+                <br>
+
+                <!-- Design System -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Design System & UI Components</div>
+                  <p>
+                    To ensure a cohesive and scalable interface, I established a design system including typography,
+                    color palettes, buttons, cards, and other UI components. This system maintained visual consistency
+                    across
+                    screens and supports efficient future updates.
+                  </p>
+                  <div class="design-system">
+                    <img class="cs-image" loading="lazy" alt="iTNT Color Palette and Typography"
+                      src="/assets/projects/case_studies/itnt/iTNT_design_system.png" />
+                    <img class="cs-image" loading="lazy" alt="iTNT Buttons and UI Components"
+                      src="/assets/projects/case_studies/itnt/iTNT_design_system_1.png" />
+                  </div>
+                </div>
+
+                <br>
+
+                <!-- Microinteractions & Interactive Flows -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Microinteractions & Interactive Flows</div>
+                  <p>
+                    Smooth transitions, hover effects, and subtle animated feedback cues guide users naturally through
+                    the platform.
+                    These microinteractions improved program discovery, helped users understand system responses, and
+                    made the overall
+                    experience more engaging.
+                  </p>
+
+                  <!-- Video with autoplay, muted, loop, and fallback -->
+                  <video class="cs-image" loading="lazy" autoplay muted loop playsinline
+                    poster="/assets/projects/case_studies/itnt/visuals.png">
+                    <source src="/assets/projects/case_studies/itnt/itnt.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+
+                  <!-- Reference images -->
+                  <img class="cs-image" loading="lazy" alt="Prototype screen 1"
+                    src="/assets/projects/case_studies/itnt/visuals.png" />
+                  <img class="cs-image" loading="lazy" alt="Prototype screen 2"
+                    src="/assets/projects/case_studies/itnt/prototype.png" />
+                </div>
+
+
+                <br>
+
+
+                <br>
+
+                <!-- Iterative Feedback & Refinement -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Iterative Feedback & Refinement</div>
+                  <p>
+                    User testing sessions and stakeholder reviews informed incremental improvements. I tracked
+                    usability
+                    issues, refined flows, and optimized content placement to ensure a seamless experience for
+                    startups,
+                    researchers, and internal admins.
+                  </p>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Feedback and refinement board"
+                      src="/assets/projects/case_studies/itnt/board.jpeg" />
+                  </div>
+                </div>
+
+              </div>
+
+              <br>
+
+              <!-- PHASE 4 – DELIVER -->
+              <div id="phase4">
+                <h3>Phase 4 – Deliver</h3>
+
+                <!-- Testing & Feedback Loops -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Testing & Feedback Loops</div>
+                  <p>
+                    Throughout the design sprints, we integrated usability testing to ensure the platform met user
+                    needs. Early prototypes were shared with stakeholders, uncovering navigation challenges and
+                    registration bottlenecks, particularly on mobile devices. Feedback from these sessions informed
+                    iterative improvements, keeping the product aligned with user expectations.
+                  </p>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Usability Testing Insights"
+                      src="/assets/projects/case_studies/itnt/testing.png" />
+                  </div>
+                  <div>
+                    <img class="cs-image" loading="lazy" alt="Usability Testing Insights"
+                      src="/assets/projects/case_studies/itnt/Bugs.png" />
+                  </div>
+                </div>
+                <br>
+
+                <!-- Development Handoff & Parallel Work -->
+                <div>
+                  <div class="caption" style="text-transform: uppercase;">Development Handoff & Parallel Work</div>
+                  <p>
+                    Once design elements were finalized, I prepared detailed specifications and asset packages for the
+                    development team. By running design and development in parallel, we accelerated delivery timelines
+                    and allowed future iterations to adapt seamlessly to early development insights or changing
+                    requirements.
+                  </p>
+
+                </div>
+                <br>
+
+
+              </div>
+
+
+          </section>
+
+          <br>
+
+          <!-- FINAL DESIGNS -->
+          <section id="final-designs" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Final Designs</h2>
+              <p>The final designs for the iTNT Digital Ecosystem combine a modern, accessible, and cohesive experience
+                across the website, mobile app, and admin panel.</p>
+
+              <h3>Design System & UI Components</h3>
+              <p>We built a scalable design system to ensure consistency and efficiency across the platform. This
+                included:</p>
+              <ul>
+                <li>Grid-based layouts to establish a clear visual hierarchy.</li>
+                <li>Bold, vibrant colors reflecting Tamil Nadu’s innovation identity.</li>
+                <li>Accessible typography optimized for readability across devices.</li>
+                <li>Reusable UI components to support fast updates and maintain consistency.</li>
+              </ul>
+
+              <h3>Key Design Highlights</h3>
+              <ul>
+                <li><strong>Website:</strong> Intuitive navigation, program discovery cards, event calendars, success
+                  stories, and simplified registration forms.</li>
+                <li><strong>Mobile Experience:</strong> Optimized onboarding, quick event signups, and smooth
+                  performance, even on lower bandwidth.</li>
+                <li><strong>Admin Panel:</strong> Streamlined dashboards for officials to approve applications, manage
+                  programs, and monitor engagement analytics.</li>
+              </ul>
+
+              <h3>Design Scale in Numbers</h3>
+              <ul>
+                <li><span style="font-family: 'Ovo';">24 </span>reusable UI components for consistency and scalability.
+                </li>
+                <li><span style="font-family: 'Ovo';"> 03 </span>responsive breakpoints across desktop, tablet, and
+                  mobile devices.</li>
+                <li>Over <span style="font-family: 'Ovo';"> 100 </span> UI screens covering complete user journeys and
+                  admin workflows.</li>
+              </ul>
+            </div>
+
+            <br>
+            <div>
+              <img class="cs-image" loading="lazy" alt="iTNT Final Designs"
+                src="/assets/projects/case_studies/itnt/final_design.png" />
+            </div>
+          </section>
+
+          <br>
+
+          <!-- Launch Highlights -->
+          <div>
+            <div class="caption" style="text-transform: uppercase;">Launch Highlights</div>
+            <p>
+              The iTNT Digital Ecosystem successfully launched during the inaugural event. Post-launch, we
+              continued refining the platform based on real user feedback, improving onboarding flows, mobile
+              usability, and content accessibility. This iterative approach ensured the platform remained
+              aligned with evolving user and business goals.
+            </p>
+            <div>
+              <img class="cs-image" loading="lazy" alt="Platform Launch Highlights"
+                src="/assets/projects/case_studies/itnt/iTNT_Launch.png" />
+            </div>
+
+            <div
+              style="position:relative; padding-bottom:56.25%; height:fit-content; overflow:hidden; max-width:100%; border-radius:12px;">
+              <iframe id="ytclip"
+                src="https://www.youtube.com/embed/MJwbnAXLf1Q?autoplay=1&mute=1&start=6411&controls=0&modestbranding=1&rel=0"
+                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+                style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; border-radius:12px;">
+              </iframe>
+            </div>
+          </div>
+
+          <br>
+
+          <!-- LEARNINGS -->
+          <section id="learnings" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Key Learnings</h2>
+
+              <h3>Designing for a Diverse Audience</h3>
+              <p>Balancing the needs of startups, researchers, students, and government officials required attention to
+                different levels of detail and functionality, while keeping the UI intuitive and consistent.</p>
+
+              <h3>Flexibility in Government + Startup Collaboration</h3>
+              <p>Processes in government-backed ecosystems can change quickly. Building modular components and flexible
+                workflows allowed us to accommodate last-minute changes without disrupting the user experience.</p>
+
+              <h3>Early Testing Prevents Bottlenecks</h3>
+              <p>Conducting usability tests early uncovered navigation and registration issues on mobile that could have
+                caused major delays post-launch. Addressing these early saved weeks of rework and ensured a smoother
+                rollout.</p>
+            </div>
+          </section>
+
+          <!-- FUTURE -->
+          <section id="future" class="cs-offset-section">
+            <div class="mw-760">
+              <h2>Future Vision</h2>
+
+              <h3>Post-launch Optimization</h3>
+              <p>Continuous UX improvements and performance monitoring will ensure the platform evolves smoothly
+                alongside user and business needs.</p>
+
+              <h3>Community Features</h3>
+              <p>Creating a networking hub for startups, students, and researchers to connect directly on the platform
+                will further strengthen the ecosystem.</p>
+
+
+              <div class="divider"></div>
+
+
+              <h3>Reflections</h3>
+              <p>This project has been one of my proudest contributions at iTNT. The collaboration of designers, product
+                managers, engineers, QA, and iTNT officials made it possible to deliver not just a digital platform, but
+                a foundation that empowers Tamil Nadu’s innovation ecosystem for years to come. :)</p>
+
+              <p>Thank you for exploring my design journey. I hope it provides insight into the thinking, collaboration,
+                and problem-solving that went into building the iTNT Digital Ecosystem. 🚀</p>
+            </div>
+          </section>
+
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+
+
+
+  <!-- ---------- 12. Footer ---------- -->
+
+  <footer class="section">
+    <div class="container section">
+      <div class="footer-holder footer">
+        <div class="footer-div">
+          <div class="social-wrapper">
+            <a class="social-link w-inline-block" target="_blank" href="https://www.linkedin.com/in/tejaalamanda/"><img
+                class="social-icon" height="32"
+                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
+                alt="LinkedIn"></a>
+
+            <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
+                class="social-icon" height="32"
+                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
+                alt="Instagram"></a>
+
+            <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
+                class="social-icon" height="32"
+                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
+                alt="Behance"></a>
+
+          </div>
+          <div class="reserved-rights">© Teja Praveen Alamanda. All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  
+
+
+
+</div>
+
+
+
+
+
+<div id="password-overlay" class="password-overlay">
+  <div class="password-modal">
+    <h3>Enter Password</h3>
+    <p>Enter the password to view the full case study.</p>
+    <input type="password" id="password-input" placeholder="Password">
+    <button id="submit-password-btn">Submit</button>
+    <div id="error-message" class="error-message">Incorrect password. Please try again.</div>
+  </div>
+</div>
+
+<script>
+  const menuButton = document.getElementById("menu-button");
+  const navMenu = document.getElementById("nav-menu");
+  const viewFullBtn = document.getElementById("view-full-btn");
+  const passwordOverlay = document.getElementById("password-overlay");
+  const passwordInput = document.getElementById("password-input");
+  const submitPasswordBtn = document.getElementById("submit-password-btn");
+  const protectedContent = document.getElementById("password-protected-content");
+  const errorMessage = document.getElementById("error-message");
+
+  menuButton.addEventListener("click", () => {
+    menuButton.classList.toggle("open");
+    navMenu.classList.toggle("open");
+  });
+
+  viewFullBtn.addEventListener("click", () => {
+    passwordOverlay.classList.add("show");
+    passwordInput.focus();
+  });
+
+  submitPasswordBtn.addEventListener("click", () => {
+    if (passwordInput.value === "iTNT2024") {
+      passwordOverlay.classList.remove("show");
+      protectedContent.style.display = "block";
+      viewFullBtn.style.display = "none";
+    } else {
+      errorMessage.style.display = "block";
+      passwordInput.value = "";
+    }
+  });
+
+  passwordInput.addEventListener("keypress", (event) => {
+    if (event.key === "Enter") {
+      submitPasswordBtn.click();
+    }
+  });
+
+  // Handle scroll to top button
+  const scrollToTopBtn = document.getElementById("scrollToTop");
+  window.addEventListener("scroll", () => {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      scrollToTopBtn.classList.add("show");
+    } else {
+      scrollToTopBtn.classList.remove("show");
+    }
+  });
+
+  scrollToTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>
+

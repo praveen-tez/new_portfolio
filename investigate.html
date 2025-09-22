@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Detective's Dossier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ffc4; /* Neon green for tech highlights */
+            --secondary-color: #fff;
+            --bg-color: #0d1117; /* Deep, dark blue-grey */
+            --text-color: #e6e6e6;
+            --text-secondary: #8b949e;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--border-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        /* === Hero Section (Agent Dossier) === */
+        .agent-dossier-banner {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(rgba(0, 255, 196, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 8rem 2rem 10rem;
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+        
+        .dossier-content {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dossier-details {
+            display: flex;
+            gap: 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-family: 'Roboto Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: -2px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-top: 1.5rem;
+        }
+
+        @keyframes pulse-glow {
+            from { text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color); }
+            to { text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color); }
+        }
+
+        /* === Specializations & Toolkit === */
+        #specializations .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        #specializations .skill-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        #specializations .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 196, 0.15);
+        }
+        #specializations .skill-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        #specializations h3 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.25rem;
+            margin: 0;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+        #specializations p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* === Operational Briefs Grid === */
+        #portfolio-grid .section-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 196, 0.15);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .project-info {
+            padding: 1.5rem;
+        }
+        
+        .project-info h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .project-info p {
+            margin: 0.5rem 0 0;
+            color: var(--text-secondary);
+        }
+
+        /* === Witness Statements === */
+        .testimonials-section {
+            background-color: var(--bg-color);
+            padding: 6rem 0;
+        }
+        
+        .testimonials-section .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+        
+        .testimonials-content {
+            text-align: left;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+        }
+        
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-button:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border-color: var(--primary-color);
+        }
+        
+        .contact-button svg {
+            width: 1.1em;
+            height: 1.1em;
+            stroke: currentColor;
+        }
+        
+        .testimonials-grid-container {
+            max-height: 600px;
+            overflow: hidden;
+            position: relative;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        }
+        
+        .testimonials-scroller {
+            display: flex;
+            flex-direction: column;
+            animation: scroll-up 60s linear infinite;
+        }
+        
+        .testimonials-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem 0;
+            flex-shrink: 0;
+            min-height: 100%;
+        }
+        
+        .testimonial-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonial-card .quote {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+        }
+        
+        .author-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .author-details img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+        
+        .author-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        @keyframes scroll-up {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+        
+        /* === Responsive Styles === */
+        @media (max-width: 1024px) {
+            .agent-dossier-banner {
+                padding: 4rem 1.5rem;
+            }
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .testimonials-section .container {
+                grid-template-columns: 1fr;
+            }
+            .testimonials-content {
+                text-align: center;
+                margin-bottom: 3rem;
+            }
+            .contact-button {
+                margin: 0 auto;
+            }
+            .testimonials-grid-container {
+                max-height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .project-info h3 {
+                font-size: 1.2rem;
+            }
+            .testimonial-card .quote {
+                font-size: 1.1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Agent Dossier (Hero) Section -->
+    <section class="agent-dossier-banner">
+      <div class="dossier-content">
+        <div class="dossier-details">
+          <span class="case-number">Agent Profile: [Your Name]</span>
+          <span class="case-date">Status: Active Investigation</span>
+        </div>
+        <div class="dossier-brief">
+          <h1 class="main-title">Operational Brief</h1>
+          <p class="subtitle">Decoding complex user challenges with forensic precision and strategic design.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specializations & Toolkit Section -->
+    <section id="specializations" class="section">
+        <div class="container">
+            <h2 class="section-title">Specializations & Toolkit</h2>
+            <p class="section-description" style="max-width: none; margin-top: 1rem; font-size: 1.1rem;">
+                My expertise is my arsenal. I apply these specialized techniques and advanced technologies to uncover insights and build robust design solutions.
+            </p>
+            <div class="grid">
+                <div class="skill-card">
+                    <span class="skill-icon">🧠</span>
+                    <h3>Forensic UX Research</h3>
+                    <p>Uncovering hidden user needs through methodical investigation and data analysis.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🗺️</span>
+                    <h3>Strategic Information Architecture</h3>
+                    <p>Mapping complex digital territories to create intuitive, logical user journeys.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">💻</span>
+                    <h3>Advanced Prototyping</h3>
+                    <p>Constructing high-fidelity simulations for rigorous testing and validation.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🎯</span>
+                    <h3>Usability Testing & Interrogation</h3>
+                    <p>Putting designs to the test to expose flaws and validate solutions with real users.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">📈</span>
+                    <h3>Data Forensics</h3>
+                    <p>Analyzing behavioral data to identify critical patterns and key opportunities.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🎨</span>
+                    <h3>Visual Identity & Briefing</h3>
+                    <p>Crafting a compelling visual narrative that supports the mission's objective.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operational Briefs (Case Files) Section -->
+    <section id="portfolio-grid" class="section">
+      <div class="container">
+        <h2 class="section-title">Operational Briefs</h2>
+        <p class="section-description">
+          Each brief below documents a completed operation, from initial threat analysis to the final, evidence-backed design solution.
+        </p>
+        <div class="project-grid">
+          <!-- Project Card 1 -->
+          <a href="#" class="project-card">
+            <img src="https://placehold.co/600x400/1a1a1a/cccccc?text=Case+File+01" alt="Project 1">
+            <div class="project-info">
+              <h3>The Mobile App Usability Mystery</h3>
+              <p>Investigating and fixing a convoluted user onboarding process.</p>
+            </div>
+          </a>
+          <!-- Project Card 2 -->
+          <a href="#" class="project-card">
+            <img src="https://placehold.co/600x400/1a1a1a/cccccc?text=Case+File+02" alt="Project 2">
+            <div class="project-info">
+              <h3>The E-commerce Conversion Crime</h3>
+              <p>Analyzing user behavior to boost sales and streamline the checkout flow.</p>
+            </div>
+          </a>
+          <!-- Project Card 3 -->
+          <a href="#" class="project-card">
+            <img src="https://placehold.co/600x400/1a1a1a/cccccc?text=Case+File+03" alt="Project 3">
+            <div class="project-info">
+              <h3>The Data Visualization Conundrum</h3>
+              <p>Turning complex datasets into a clear and actionable dashboard.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Witness Statements Section -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="testimonials-content">
+          <span class="tag">Evidence</span>
+          <h2 class="section-title">See what <span class="highlight">others</span> say about my work</h2>
+          <p class="section-description">The testimony of clients and colleagues confirms the success of my methods. Wanna be the next to testify?</p>
+          <a href="#" class="contact-button">
+            Hire me
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up-right">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      
+        <div class="testimonials-grid-container">
+          <div class="testimonials-scroller">
+            <div class="testimonials-grid vertical-scroll">
+              <div class="testimonial-card">
+                <p class="quote">“Teja has great design sense. For our Japanese-focused app, he made culturally appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love to work with him again.”</p>
+                <div class="author-details">
+                  <img src="https://placehold.co/50x50/1a1a1a/cccccc?text=K.S." alt="Kotone Sakashita">
+                  <div class="author-info">
+                    <p class="author-name">Kotone Sakashita</p>
+                    <p class="author-title">Product Owner – Toritora App</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <p class="quote">“What stood out about Teja was his design-to-dev handoff. The components were neatly structured, and documentation was clear — it saved our dev team hours. He was always available for edge cases and QA too. A very collaborative designer.”</p>
+                <div class="author-details">
+                  <img src="https://placehold.co/50x50/1a1a1a/cccccc?text=R.P." alt="Ramesh Prabha">
+                  <div class="author-info">
+                    <p class="author-name">Ramesh Prabha</p>
+                    <p class="author-title">R & D Department – Agrihitha Tech</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <p class="quote">“JIGSAW – iTNT’s Innovation Platform – is close to my heart, and Teja played a pivotal role in building it. We worked round the clock to get it ready for launch by Hon’ble Minister Udhayanidhi Stalin at UmagineTN 2024. Super proud of the entire team!”</p>
+                <div class="author-details">
+                  <img src="https://placehold.co/50x50/1a1a1a/cccccc?text=R.M." alt="Rithika M">
+                  <div class="author-info">
+                    <p class="author-name">Rithika M</p>
+                    <p class="author-title">Ex–Associate, Marketing Communications – iTNT Hub</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Secure Communications Section -->
+    <section id="contact" class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title" style="font-size: 2.5rem; text-transform: uppercase;">Secure Communications</h2>
+            <p class="section-description" style="max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem;">
+                Ready to initiate a new case file? For a confidential briefing on your next project, contact me via a secure channel.
+            </p>
+            <a href="mailto:youremail@example.com" class="contact-button">
+                Send Encrypted Message
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Agent Dossier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e50914; /* Redacted Red */
+            --secondary-color: #fff;
+            --bg-color: #0c1116; 
+            --text-color: #d1d5db;
+            --text-secondary: #9ca3af;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+        }
+        
+        /* === Hero Section (Agent Dossier) === */
+        .agent-dossier-banner {
+            position: relative;
+            text-align: left;
+            overflow: hidden;
+            padding-top: 50px;
+        }
+
+        .police-line-tape {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: yellow;
+            color: black;
+            text-transform: uppercase;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            white-space: nowrap;
+            animation: moveTape 20s linear infinite;
+        }
+
+        @keyframes moveTape {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .police-line-tape span {
+            padding: 0 20px;
+        }
+        
+        .dossier-content {
+            padding: 8rem 2rem 10rem;
+            max-width: 900px;
+            margin: 0 auto;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .main-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-top: 1.5rem;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* === Themed Paper Elements === */
+        .paper-clip {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 30px;
+            background-color: #777;
+            border-radius: 5px 5px 0 0;
+            border: 2px solid #555;
+            z-index: 10;
+        }
+        
+        .document-card {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform: rotate(-1deg);
+            z-index: 5;
+        }
+        .document-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .document-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            mix-blend-mode: multiply;
+            filter: url(#wavy) brightness(1.2);
+            z-index: -1;
+        }
+
+        /* --- Specializations & Toolkit Section --- */
+        #specializations .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        #specializations .skill-card {
+            background-color: #2c3340;
+            border: 1px solid #4a5568;
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        #specializations .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        .skill-icon {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+        #specializations h3 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.25rem;
+            margin: 0;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+        #specializations p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        /* === Operational Workflow === */
+        #workflow .workflow-list {
+            position: relative;
+            padding-top: 3rem;
+        }
+        #workflow .workflow-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background-color: var(--primary-color);
+            opacity: 0.5;
+            z-index: 0;
+        }
+        #workflow .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        #workflow .workflow-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .workflow-step .line {
+            width: 50%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        .workflow-step .line::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            position: absolute;
+            top: -4px;
+        }
+        #workflow .step-number {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--bg-color);
+            padding: 0 10px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+        }
+        #workflow .step-content {
+            background-color: #2c3340;
+            border: 1px solid #4a5568;
+            padding: 2rem;
+            border-radius: 12px;
+            transition: box-shadow 0.3s ease;
+            flex: 1;
+            position: relative;
+        }
+        #workflow .step-content h3 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-top: 0;
+        }
+        #workflow .step-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* === Operational Briefs Grid === */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background-color: #f8f8f8;
+            color: #333;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transform: rotate(2deg);
+            padding: 1rem;
+            line-height: 1.4;
+        }
+
+        .project-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(229, 9, 20, 0.1),
+                rgba(229, 9, 20, 0.1) 5px,
+                transparent 5px,
+                transparent 10px
+            );
+            z-index: 10;
+        }
+
+        .project-card h3 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f2937;
+            text-transform: uppercase;
+        }
+        
+        .project-card p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 0;
+            color: #4b5563;
+        }
+        
+        .project-card .redacted {
+            background-color: #1f2937;
+            color: transparent;
+            text-shadow: 0 0 8px #000;
+        }
+
+        /* === Witness Statements === */
+        .testimonials-section {
+            background-color: var(--bg-color);
+            padding: 6rem 0;
+        }
+        
+        .testimonials-section .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+        
+        .testimonials-content {
+            text-align: left;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+        }
+        
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-button:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border-color: var(--primary-color);
+        }
+        
+        .contact-button svg {
+            width: 1.1em;
+            height: 1.1em;
+            stroke: currentColor;
+        }
+        
+        .testimonials-grid-container {
+            max-height: 600px;
+            overflow: hidden;
+            position: relative;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        }
+        
+        .testimonials-scroller {
+            display: flex;
+            flex-direction: column;
+            animation: scroll-up 60s linear infinite;
+        }
+        
+        .testimonials-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem 0;
+            flex-shrink: 0;
+            min-height: 100%;
+        }
+        
+        .testimonial-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonial-card .quote {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+        }
+        
+        .author-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .author-details img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+        
+        .author-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        @keyframes scroll-up {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+        
+        /* === Responsive Styles === */
+        @media (max-width: 1024px) {
+            .dossier-content {
+                padding: 4rem 1.5rem;
+            }
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .testimonials-section .container {
+                grid-template-columns: 1fr;
+            }
+            .testimonials-content {
+                text-align: center;
+                margin-bottom: 3rem;
+            }
+            .contact-button {
+                margin: 0 auto;
+            }
+            .testimonials-grid-container {
+                max-height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .project-info h3 {
+                font-size: 1.2rem;
+            }
+            .testimonial-card .quote {
+                font-size: 1.1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Agent Dossier (Hero) Section -->
+    <section class="agent-dossier-banner">
+        <div class="police-line-tape">
+            <span>POLICE LINE DO NOT CROSS</span>
+            <span>POLICE LINE DO NOT CROSS</span>
+            <span>POLICE LINE DO NOT CROSS</span>
+            <span>POLICE LINE DO NOT CROSS</span>
+        </div>
+      <div class="dossier-content">
+        <h1 class="main-title">
+            <span id="main-title-text"></span>
+        </h1>
+        <p class="subtitle">Agent ID: [Your Name] | Product Designer & UX Investigator</p>
+      </div>
+    </section>
+
+    <!-- Specializations & Toolkit Section -->
+    <section id="specializations" class="section">
+        <div class="container">
+            <h2 class="section-title">Specializations & Toolkit</h2>
+            <p class="section-description" style="max-width: none; margin-top: 1rem; font-size: 1.1rem;">
+                My expertise is my arsenal. I apply these specialized techniques and advanced technologies to uncover insights and build robust design solutions.
+            </p>
+            <div class="grid">
+                <div class="skill-card">
+                    <span class="skill-icon">🧠</span>
+                    <h3>Forensic UX Research</h3>
+                    <p>Uncovering hidden user needs through methodical investigation and data analysis.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🗺️</span>
+                    <h3>Strategic Information Architecture</h3>
+                    <p>Mapping complex digital territories to create intuitive, logical user journeys.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">💻</span>
+                    <h3>Advanced Prototyping</h3>
+                    <p>Constructing high-fidelity simulations for rigorous testing and validation.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🎯</span>
+                    <h3>Usability Testing & Interrogation</h3>
+                    <p>Putting designs to the test to expose flaws and validate solutions with real users.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">📈</span>
+                    <h3>Data Forensics</h3>
+                    <p>Analyzing behavioral data to identify critical patterns and key opportunities.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🎨</span>
+                    <h3>Visual Identity & Briefing</h3>
+                    <p>Crafting a compelling visual narrative that supports the mission's objective.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operational Workflow Section -->
+    <section id="workflow" class="section">
+        <div class="container">
+            <h2 class="section-title">Operational Workflow</h2>
+            <p class="section-description" style="max-width: 800px; font-size: 1.1rem; color: var(--text-secondary);">
+                Every operation follows a methodical process, designed to eliminate guesswork and deliver precise, effective results.
+            </p>
+            <div class="workflow-list">
+                <div class="workflow-step">
+                    <div class="step-content">
+                        <h3>Briefing & Analysis</h3>
+                        <p>Receive mission objectives and conduct a preliminary threat assessment.</p>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-content">
+                        <h3>Information Gathering</h3>
+                        <p>Deploy research techniques to collect all necessary evidence and intelligence.</p>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-content">
+                        <h3>Strategic Blueprinting</h3>
+                        <p>Analyze collected intelligence to formulate a strategic plan and create a solution blueprint.</p>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-content">
+                        <h3>Design & Deployment</h3>
+                        <p>Construct the final solution. Monitor its performance and conduct a final analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operational Briefs (Case Files) Section -->
+    <section id="portfolio-grid" class="section">
+      <div class="container">
+        <h2 class="section-title">Operational Briefs</h2>
+        <p class="section-description">
+          Each brief below documents a completed operation, from initial threat analysis to the final, evidence-backed design solution.
+        </p>
+        <div class="project-grid">
+          <!-- Project Card 1 -->
+          <a href="#" class="project-card">
+            <div class="project-info">
+              <h3>Case File 001</h3>
+              <p>
+                <span class="redacted">The</span> <span class="redacted">Mobile</span> <span class="redacted">App</span> <span class="redacted">Usability</span> <span class="redacted">Mystery.</span> <br>
+                Investigating and fixing a convoluted user onboarding process for a financial app.
+              </p>
+            </div>
+          </a>
+          <!-- Project Card 2 -->
+          <a href="#" class="project-card">
+            <div class="project-info">
+              <h3>Case File 002</h3>
+              <p>
+                <span class="redacted">The</span> <span class="redacted">E-commerce</span> <span class="redacted">Conversion</span> <span class="redacted">Crime.</span> <br>
+                Analyzing user behavior to boost sales and streamline the checkout flow.
+              </p>
+            </div>
+          </a>
+          <!-- Project Card 3 -->
+          <a href="#" class="project-card">
+            <div class="project-info">
+              <h3>Case File 003</h3>
+              <p>
+                <span class="redacted">The</span> <span class="redacted">Data</span> <span class="redacted">Visualization</span> <span class="redacted">Conundrum.</span> <br>
+                Turning complex datasets into a clear and actionable dashboard for senior leadership.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Witness Statements Section -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="testimonials-content">
+          <h2 class="section-title">Witness <span class="highlight">Statements</span></h2>
+          <p class="section-description">The testimony of clients and colleagues confirms the success of my methods. Wanna be the next to testify?</p>
+          <a href="#" class="contact-button">
+            Begin Briefing
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up-right">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      
+        <div class="testimonials-grid-container">
+          <div class="testimonials-scroller">
+            <div class="testimonials-grid vertical-scroll">
+              <div class="testimonial-card">
+                <p class="quote">“Agent Teja has great design sense. For our Japanese-focused app, he made culturally appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love to work with him again.”</p>
+                <div class="author-details">
+                  <img src="https://placehold.co/50x50/1a1e23/d1d5db?text=KS" alt="Kotone Sakashita">
+                  <div class="author-info">
+                    <p class="author-name">Kotone Sakashita</p>
+                    <p class="author-title">Product Owner – Toritora App</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <p class="quote">“What stood out about Teja was his design-to-dev handoff. The components were neatly structured, and documentation was clear — it saved our dev team hours. He was always available for edge cases and QA too. A very collaborative designer.”</p>
+                <div class="author-details">
+                  <img src="https://placehold.co/50x50/1a1e23/d1d5db?text=RP" alt="Ramesh Prabha">
+                  <div class="author-info">
+                    <p class="author-name">Ramesh Prabha</p>
+                    <p class="author-title">R & D Department – Agrihitha Tech</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <p class="quote">“JIGSAW – iTNT’s Innovation Platform – is close to my heart, and Teja played a pivotal role in building it. We worked round the clock to get it ready for launch by Hon’ble Minister Udhayanidhi Stalin at UmagineTN 2024. Super proud of the entire team!”</p>
+                <div class="author-details">
+                  <img src="https://placehold.co/50x50/1a1e23/d1d5db?text=RM" alt="Rithika M">
+                  <div class="author-info">
+                    <p class="author-name">Rithika M</p>
+                    <p class="author-title">Ex–Associate, Marketing Communications – iTNT Hub</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Secure Communications Section -->
+    <section id="contact" class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Secure Communications</h2>
+            <p class="section-description" style="max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem;">
+                Ready to initiate a new case file? For a confidential briefing on your next project, contact me via a secure channel.
+            </p>
+            <a href="mailto:youremail@example.com" class="contact-button">
+                Send Encrypted Message
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </a>
+        </div>
+    </section>
+    <script>
+        const titleText = "CASE FILE #1: UX DESIGN OPERATIONAL DOSSIER";
+        let i = 0;
+        const speed = 50;
+        
+        function typeWriter() {
+          if (i < titleText.length) {
+            document.getElementById("main-title-text").innerHTML += titleText.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+          }
+        }
+        
+        window.onload = function() {
+            typeWriter();
+        };
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dossier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e50914; /* Redacted Red */
+            --secondary-color: #fff;
+            --bg-color: #3d3e41;
+            --text-color: #d1d5db;
+            --text-secondary: #9ca3af;
+            --card-bg: #f8f8f8;
+            --border-color: #374151;
+            --pin-color: #555;
+            --paper-color: #fcfcfc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: url('data:image/svg+xml,%3Csvg width="10" height="10" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0 0h1v1H0zM2 0h1v1H2zM4 0h1v1H4zM6 0h1v1H6zM8 0h1v1H8zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM6 2h1v1H6zM8 2h1v1H8z" fill="%232c3340"/%3E%3C/svg%3E');
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            text-align: center;
+        }
+        
+        /* === Hero Section (Agent Dossier) === */
+        .agent-dossier-banner {
+            position: relative;
+            text-align: left;
+            overflow: hidden;
+            padding-top: 50px;
+        }
+
+        .police-line-tape {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 200%;
+            height: 50px;
+            background-color: yellow;
+            color: black;
+            text-transform: uppercase;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            white-space: nowrap;
+            animation: moveTape 20s linear infinite;
+        }
+
+        @keyframes moveTape {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .police-line-tape span {
+            padding: 0 20px;
+        }
+        
+        .dossier-content {
+            padding: 8rem 2rem 10rem;
+            max-width: 900px;
+            margin: 0 auto;
+            z-index: 2;
+            position: relative;
+            background: var(--paper-color);
+            color: #2c3340;
+            border: 2px solid #aaa;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+            padding: 4rem;
+        }
+
+        .dossier-content .pin {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: var(--pin-color);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 2px rgba(0,0,0,0.3);
+            transform: translateX(-50%);
+        }
+
+        .main-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #4b5563;
+            margin-top: 1.5rem;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .redacted-text {
+            background-color: #2c3340;
+            color: transparent;
+            text-shadow: 0 0 8px #000;
+        }
+        
+        /* === Briefing Document (Skills) === */
+        #skills-brief {
+            position: relative;
+            background-color: var(--paper-color);
+            color: #2c3340;
+            padding: 4rem;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            transform: rotate(1deg);
+            z-index: 10;
+            margin: 0 auto;
+            max-width: 900px;
+        }
+        #skills-brief .pin {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--pin-color);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 2px rgba(0,0,0,0.3);
+        }
+        #skills-brief h2 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 1rem;
+            margin-top: 0;
+        }
+        #skills-brief ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+        }
+        #skills-brief ul li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        #skills-brief ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-size: 2rem;
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+        }
+        #skills-brief .skill-title {
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        /* === Operational Workflow === */
+        #workflow .workflow-list {
+            position: relative;
+            padding-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .workflow-step {
+            position: relative;
+            background-color: var(--paper-color);
+            color: #2c3340;
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+            transform: rotate(-1deg);
+            z-index: 10;
+        }
+        .workflow-step:nth-child(2) { transform: rotate(2deg); }
+        .workflow-step:nth-child(3) { transform: rotate(-3deg); }
+        .workflow-step:nth-child(4) { transform: rotate(1deg); }
+
+        .workflow-step .pin {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--pin-color);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 2px rgba(0,0,0,0.3);
+        }
+
+        .string {
+            position: absolute;
+            z-index: 5;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        /* === Evidence Wall (Portfolio) === */
+        #evidence-wall {
+            position: relative;
+            padding: 6rem 0;
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .evidence-card {
+            background-color: var(--paper-color);
+            color: #333;
+            border: 2px solid #ccc;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transform: rotate(2deg);
+            padding: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .evidence-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .evidence-card .pin {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--pin-color);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 2px rgba(0,0,0,0.3);
+        }
+
+        .evidence-card .stamp {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Roboto Mono', monospace;
+            transform: rotate(10deg);
+            opacity: 0.8;
+        }
+        
+        .evidence-card h3 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f2937;
+            text-transform: uppercase;
+        }
+        
+        .evidence-card p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 0;
+            color: #4b5563;
+        }
+
+        /* === Witness Statements Section === */
+        #witness-statements {
+            position: relative;
+            padding: 6rem 0;
+        }
+        .statement-card {
+            background-color: var(--paper-color);
+            color: #2c3340;
+            padding: 3rem;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            max-width: 800px;
+            margin: 0 auto;
+            transform: rotate(-2deg);
+            position: relative;
+        }
+        .statement-card .pin {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--pin-color);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 2px rgba(0,0,0,0.3);
+        }
+        .statement-card .quote-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #4b5563;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        .statement-card .author-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .statement-card .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+        .statement-card .author-info {
+            font-weight: 600;
+            color: #2c3340;
+        }
+        
+        /* === Secure Channel (Contact) === */
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-button:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border-color: var(--primary-color);
+        }
+        
+        .contact-button svg {
+            width: 1.1em;
+            height: 1.1em;
+            stroke: currentColor;
+        }
+        
+        /* === Responsive Styles === */
+        @media (max-width: 1024px) {
+            .dossier-content, .statement-card {
+                padding: 4rem 1.5rem;
+            }
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .evidence-card, .statement-card {
+                transform: rotate(0deg) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Agent Dossier (Hero) Section -->
+    <section class="agent-dossier-banner">
+        <div class="police-line-tape">
+            <span>POLICE LINE DO NOT CROSS</span>
+            <span>POLICE LINE DO NOT CROSS</span>
+            <span>POLICE LINE DO NOT CROSS</span>
+            <span>POLICE LINE DO NOT CROSS</span>
+        </div>
+      <div class="dossier-content">
+        <div class="pin"></div>
+        <h1 class="main-title">
+            <span id="main-title-text"></span>
+        </h1>
+        <p class="subtitle">Agent ID: [Your Name] | Product Designer & UX Investigator</p>
+      </div>
+    </section>
+    
+    <!-- Briefing Document (Skills) -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div id="skills-brief">
+                <div class="pin"></div>
+                <h2>Briefing Document: Operational Skillset</h2>
+                <ul>
+                    <li><span class="skill-title">Forensic UX Research:</span> Uncovering hidden user needs through methodical investigation and data analysis.</li>
+                    <li><span class="skill-title">Strategic Information Architecture:</span> Mapping complex digital territories to create intuitive, logical user journeys.</li>
+                    <li><span class="skill-title">Advanced Prototyping:</span> Constructing high-fidelity simulations for rigorous testing and validation.</li>
+                    <li><span class="skill-title">Usability Testing & Interrogation:</span> Putting designs to the test to expose flaws and validate solutions with real users.</li>
+                    <li><span class="skill-title">Data Forensics:</span> Analyzing behavioral data to identify critical patterns and key opportunities.</li>
+                    <li><span class="skill-title">Visual Identity & Briefing:</span> Crafting a compelling visual narrative that supports the mission's objective.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operational Workflow Section -->
+    <section id="workflow" class="section">
+        <div class="container">
+            <h2 class="section-title">Operational Workflow</h2>
+            <p class="section-description" style="max-width: 800px; font-size: 1.1rem; color: var(--text-secondary); text-align: center;">
+                Every operation follows a methodical process, designed to eliminate guesswork and deliver precise, effective results.
+            </p>
+            <div class="workflow-list">
+                <div class="workflow-step" style="transform: rotate(2deg);">
+                    <div class="pin"></div>
+                    <span class="step-number">01</span>
+                    <div class="step-content">
+                        <h3>Briefing & Analysis</h3>
+                        <p>Receive mission objectives and conduct a preliminary threat assessment.</p>
+                    </div>
+                </div>
+                <div class="workflow-step" style="transform: rotate(-1deg);">
+                    <div class="pin"></div>
+                    <span class="step-number">02</span>
+                    <div class="step-content">
+                        <h3>Information Gathering</h3>
+                        <p>Deploy research techniques to collect all necessary evidence and intelligence.</p>
+                    </div>
+                </div>
+                <div class="workflow-step" style="transform: rotate(3deg);">
+                    <div class="pin"></div>
+                    <span class="step-number">03</span>
+                    <div class="step-content">
+                        <h3>Strategic Blueprinting</h3>
+                        <p>Analyze collected intelligence to formulate a strategic plan and create a solution blueprint.</p>
+                    </div>
+                </div>
+                <div class="workflow-step" style="transform: rotate(-2deg);">
+                    <div class="pin"></div>
+                    <span class="step-number">04</span>
+                    <div class="step-content">
+                        <h3>Design & Deployment</h3>
+                        <p>Construct the final solution. Monitor its performance and conduct a final analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evidence Wall (Portfolio) -->
+    <section id="evidence-wall" class="section">
+      <div class="container">
+        <h2 class="section-title">Evidence Wall</h2>
+        <p class="section-description" style="text-align: center;">
+          Each brief below documents a completed operation, from initial threat analysis to the final, evidence-backed design solution.
+        </p>
+        <div class="evidence-grid">
+          <!-- Evidence Card 1 -->
+          <a href="#" class="evidence-card" style="transform: rotate(-1.5deg);">
+            <div class="pin"></div>
+            <span class="stamp">CONFIDENTIAL</span>
+            <div class="project-info">
+              <h3>Case File 001</h3>
+              <p>
+                <span class="redacted-text">The</span> <span class="redacted-text">Mobile</span> <span class="redacted-text">App</span> <span class="redacted-text">Usability</span> <span class="redacted-text">Mystery.</span> <br>
+                Investigating and fixing a convoluted user onboarding process for a financial app.
+              </p>
+            </div>
+          </a>
+          <!-- Evidence Card 2 -->
+          <a href="#" class="evidence-card" style="transform: rotate(2.5deg);">
+            <div class="pin"></div>
+            <span class="stamp">CONFIDENTIAL</span>
+            <div class="project-info">
+              <h3>Case File 002</h3>
+              <p>
+                <span class="redacted-text">The</span> <span class="redacted-text">E-commerce</span> <span class="redacted-text">Conversion</span> <span class="redacted-text">Crime.</span> <br>
+                Analyzing user behavior to boost sales and streamline the checkout flow.
+              </p>
+            </div>
+          </a>
+          <!-- Evidence Card 3 -->
+          <a href="#" class="evidence-card" style="transform: rotate(-0.5deg);">
+            <div class="pin"></div>
+            <span class="stamp">CONFIDENTIAL</span>
+            <div class="project-info">
+              <h3>Case File 003</h3>
+              <p>
+                <span class="redacted-text">The</span> <span class="redacted-text">Data</span> <span class="redacted-text">Visualization</span> <span class="redacted-text">Conundrum.</span> <br>
+                Turning complex datasets into a clear and actionable dashboard for senior leadership.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Witness Statements Section -->
+    <section id="witness-statements" class="section">
+        <div class="container">
+            <h2 class="section-title">Witness Statements</h2>
+            <div class="statement-card">
+                <div class="pin"></div>
+                <p class="quote-text">“Agent Teja has great design sense. For our Japanese-focused app, he made culturally appropriate UX/UI and proposed several creative options that helped us progress smoothly. Would love to work with him again.”</p>
+                <div class="author-details">
+                    <img class="author-img" src="https://placehold.co/60x60/3d3e41/fcfcfc?text=KS" alt="Kotone Sakashita">
+                    <div class="author-info">
+                        Kotone Sakashita<br>
+                        Product Owner – Toritora App
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secure Communications Section -->
+    <section id="contact" class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Secure Communications</h2>
+            <p class="section-description" style="max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem;">
+                Ready to initiate a new case file? For a confidential briefing on your next project, contact me via a secure channel.
+            </p>
+            <a href="mailto:youremail@example.com" class="contact-button">
+                Send Encrypted Message
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </a>
+        </div>
+    </section>
+    <script>
+        const titleText = "CASE FILE #1: UX DESIGN OPERATIONAL DOSSIER";
+        let i = 0;
+        const speed = 50;
+        
+        function typeWriter() {
+          if (i < titleText.length) {
+            document.getElementById("main-title-text").innerHTML += titleText.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+          }
+        }
+        
+        window.onload = function() {
+            typeWriter();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frosted Glass Button</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a2a2a;
+            /* Dark background to showcase the effect */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            color: #f1f5f9;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button-container {
+            position: relative;
+            display: inline-block;
+            overflow: visible;
+            /* Crucial for not clipping the effect */
+        }
+
+        /* New container for the liquid button */
+        .liquidcontainer {
+            position: relative;
+            transform: translateX(99px);
+            top: 0;
+            left: 0;
+            z-index: 20;
+        }
+
+        /* The base color for the static button */
+        .global-button.static {
+            background-color: #ff7488;
+            color: #fff;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 10;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* The base color for the liquid effect button */
+        .global-button.liquid {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ff7488;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            /* Size of the circle */
+            height: 75px;
+            padding: 0;
+            /* Remove padding to make it a perfect circle */
+            border-radius: 50%;
+            /* Make it a circle */
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+
+             position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 75px;
+
+            height: 75px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 1;
+
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 20%, transparent 10%);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        /* The dynamic glass effect element */
+        /* .glass-effect {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 75px;
+
+            height: 75px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 1;
+
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 20%, transparent 10%);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(2px);
+
+        } */
+
+
+
+        /* Animation for moving gradient to simulate liquid */
+        @keyframes liquid-move {
+            0% {
+                transform: rotate(0deg) translate(0%, 0%);
+            }
+
+            50% {
+                transform: rotate(180deg) translate(5%, 5%);
+            }
+
+            100% {
+                transform: rotate(360deg) translate(0%, 0%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <!-- Liquid Effect Button -->
+        <div class="liquidcontainer">
+            <div class="button-container">
+                <button class="global-button liquid">
+                </button>
+            </div>
+        </div>
+
+        <!-- Static Button -->
+        <div class="button-container">
+            <button class="global-button static">
+                Static Button
+            </button>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    const buttonContainer = document.querySelector('.button-container');
+    const glassEffect = document.querySelector('.liquidcontainer');
+
+    buttonContainer.addEventListener('mouseenter', () => {
+        glassEffect.style.opacity = 1;
+    });
+
+    buttonContainer.addEventListener('mouseleave', () => {
+        glassEffect.style.opacity = 0;
+    });
+
+    buttonContainer.addEventListener('mousemove', (e) => {
+        const rect = buttonContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        glassEffect.style.left = `${x}px`;
+        glassEffect.style.top = `${y}px`;
+        glassEffect.style.transform = `translate(-50%, -50%)`;
+    });
+
+    // Touch events for mobile devices
+    buttonContainer.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        glassEffect.style.opacity = 1;
+        const touch = e.touches[0];
+        const rect = buttonContainer.getBoundingClientRect();
+        const x = touch.clientX - rect.left;
+        const y = touch.clientY - rect.top;
+        glassEffect.style.left = `${x}px`;
+        glassEffect.style.top = `${y}px`;
+        glassEffect.style.transform = `translate(-50%, -50%)`;
+    });
+
+    buttonContainer.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const rect = buttonContainer.getBoundingClientRect();
+        const x = touch.clientX - rect.left;
+        const y = touch.clientY - rect.top;
+        glassEffect.style.left = `${x}px`;
+        glassEffect.style.top = `${y}px`;
+        glassEffect.style.transform = `translate(-50%, -50%)`;
+    });
+
+    buttonContainer.addEventListener('touchend', () => {
+        glassEffect.style.opacity = 0;
+    });
+
+</script>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+    <!-- <section class="crime-scene-banner">
+  <div class="banner-content">
+    <div class="case-info">
+      <span class="case-number">Case No. 001</span>
+      <span class="case-date">Date: Oct 1, 2025</span>
+    </div>
+    <div class="statement-container">
+      <div class="statement-title">
+        <h1 class="main-title">Solving the case of a broken user experience.</h1>
+        <div class="underline"></div>
+      </div>
+      <p class="statement-description">
+        Through detailed investigation and data forensics, this project uncovers hidden user needs and presents a powerful design solution.
+      </p>
+    </div>
+    <div class="evidence-tape">
+      <span>EVIDENCE</span>
+      <span>DO NOT CROSS</span>
+      <span>PRODUCT DESIGN</span>
+    </div>
+  </div>
+</section> -->
+
+
+
+
+
+    <!-- Clients & Partners Section -->
+    <!-- <section class="client-logo-section">
+      <div class="client-logos-wrapper">
+        <img src="/assets/clients_logos/01.png" alt="Eztv logo" loading="lazy">
+        <img src="/assets/clients_logos/02.png" alt="Telangana Academy Skill logo" loading="lazy">
+        <img src="/assets/clients_logos/03.png" alt="Isuzu logo" loading="lazy">
+        <img src="/assets/clients_logos/04.png" alt="iTNT logo" loading="lazy">
+        <img src="/assets/clients_logos/05.png" alt="iTNT Jigsaw logo" loading="lazy">
+        <img src="/assets/clients_logos/06.png" alt="Naanmudhalvan logo" loading="lazy">
+        <img src="/assets/clients_logos/07.png" alt="Farmrobo logo" loading="lazy">
+        <img src="/assets/clients_logos/08.png" alt="Agrihitha logo" loading="lazy">
+        <img src="/assets/clients_logos/09.png" alt="Vitti Living logo" loading="lazy">
+        <img src="/assets/clients_logos/10.png" alt="Nutrifact logo" loading="lazy">
+        <img src="/assets/clients_logos/11.png" alt="Speedexam logo" loading="lazy">
+        <img src="/assets/clients_logos/12.png" alt="Orange logo" loading="lazy">
+        <img src="/assets/clients_logos/13.png" alt="Football 4 Football logo" loading="lazy">
+        <img src="/assets/clients_logos/14.png" alt="Marcopolo logo" loading="lazy">
+        <img src="/assets/clients_logos/15.png" alt="Sankofa logo" loading="lazy">
+        <img src="/assets/clients_logos/16.png" alt="Octameet logo" loading="lazy">
+        <img src="/assets/clients_logos/17.png" alt="Toritora logo" loading="lazy">
+        <img src="/assets/clients_logos/18.png" alt="Rife logo" loading="lazy">
+        <img src="/assets/clients_logos/19.png" alt="Paisl logo" loading="lazy">
+        <img src="/assets/clients_logos/20.png" alt="St Peters Law Academy logo" loading="lazy">
+        <img src="/assets/clients_logos/21.png" alt="Neengal Nalama logo" loading="lazy">
+
+        <img src="/assets/clients_logos/01.png" alt="Eztv logo" loading="lazy">
+        <img src="/assets/clients_logos/02.png" alt="Telangana Academy Skill logo" loading="lazy">
+        <img src="/assets/clients_logos/03.png" alt="Isuzu logo" loading="lazy">
+        <img src="/assets/clients_logos/04.png" alt="iTNT logo" loading="lazy">
+        <img src="/assets/clients_logos/05.png" alt="iTNT Jigsaw logo" loading="lazy">
+        <img src="/assets/clients_logos/06.png" alt="Naanmudhalvan logo" loading="lazy">
+        <img src="/assets/clients_logos/07.png" alt="Farmrobo logo" loading="lazy">
+        <img src="/assets/clients_logos/08.png" alt="Agrihitha logo" loading="lazy">
+        <img src="/assets/clients_logos/09.png" alt="Vitti Living logo" loading="lazy">
+        <img src="/assets/clients_logos/10.png" alt="Nutrifact logo" loading="lazy">
+        <img src="/assets/clients_logos/11.png" alt="Speedexam logo" loading="lazy">
+        <img src="/assets/clients_logos/12.png" alt="Orange logo" loading="lazy">
+        <img src="/assets/clients_logos/13.png" alt="Football 4 Football logo" loading="lazy">
+        <img src="/assets/clients_logos/14.png" alt="Marcopolo logo" loading="lazy">
+        <img src="/assets/clients_logos/15.png" alt="Sankofa logo" loading="lazy">
+        <img src="/assets/clients_logos/16.png" alt="Octameet logo" loading="lazy">
+        <img src="/assets/clients_logos/17.png" alt="Toritora logo" loading="lazy">
+        <img src="/assets/clients_logos/18.png" alt="Rife logo" loading="lazy">
+        <img src="/assets/clients_logos/19.png" alt="Paisl logo" loading="lazy">
+        <img src="/assets/clients_logos/20.png" alt="St Peters Law Academy logo" loading="lazy">
+        <img src="/assets/clients_logos/21.png" alt="Neengal Nalama logo" loading="lazy">
+      </div>
+    </section>
+ -->
+
+
+
+
+
+
+ 
+    <!-- logos vertical logo -->
+
+    <!-- <section class="client-grid-section">
+      <div class="container">
+        <div class="bar"></div>
+        <h2 class="trusted-by-title">I've Worked With</h2>
+
+        <p class="trusted-by-text">
+          I’ve contributed to and led the design of digital products within these organizations. During my time with
+          them,
+          I worked on projects that solved real challenges and delivered meaningful user experiences.
+        </p>
+      </div>
+
+
+      </div>
+      <div class="animated-logo-grid-container">
+
+
+        <div class="animated-logo-column scroll-up">
+          <div class="logo-track">
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/22.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/23.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/24.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/25.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/39.png" alt=""></div>
+            </div>
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/22.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/23.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/24.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/25.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/39.png" alt=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="animated-logo-column scroll-down">
+          <div class="logo-track">
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/26.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/27.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/28.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/29.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/41.png" alt=""></div>
+            </div>
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/26.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/27.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/28.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/29.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/41.png" alt=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="animated-logo-column scroll-up">
+          <div class="logo-track">
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/30.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/31.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/32.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/33.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/42.png" alt=""></div>
+            </div>
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/30.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/31.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/32.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/33.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/42.png" alt=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="animated-logo-column scroll-down">
+          <div class="logo-track">
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/35.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/36.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/37.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/38.png" alt=""></div>
+            </div>
+            <div class="logos">
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/35.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/36.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/37.png" alt=""></div>
+              <div class="logo-box"><img src="/assets/clients_logos/boxes/38.png" alt=""></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section> -->
+
+
+
+    <!-- ---------- I've Worked With ---------- -->
+
+    <!-- <section id="worked-with" class="section -work-bg">
+      <div class="container">
+        <div class=" align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">I've Worked With</h2>
+          <p class="trusted-by-text">
+            I’ve contributed to and led the design of digital products within these organizations. During my time with
+            them,
+            I worked on projects that solved real challenges and delivered meaningful user experiences.
+          </p>
+        </div>
+
+
+        <div class="animated-logo-grid-container">
+
+
+          <div class="animated-logo-column scroll-up">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/22.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/23.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/24.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/25.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/39.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/22.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/23.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/24.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/25.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/39.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animated-logo-column scroll-down">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/26.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/27.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/28.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/29.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/41.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/26.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/27.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/28.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/29.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/41.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animated-logo-column scroll-up">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/30.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/31.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/32.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/33.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/42.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/30.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/31.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/32.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/33.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/42.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animated-logo-column scroll-down">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/35.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/36.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/37.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/38.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/35.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/36.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/37.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/38.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+
+      </div>
+    </section> -->
+
+
+
+
+
+    <!-- dark bg -->
+
+    <!-- <section class="testimonials-section">
+      <div class="container">
+        
+         <div class="testimonials-content">
+          <span class="tag">Projects</span>
+            <div class="bar1"></div>
+          <h2 class="section-title">I've Worked With <span class="highlight" style="font-family: 'Poppins';">18</span> + </h2>
+          <p class="section-description"> I’ve contributed to and led the design of digital products within these organizations. During my time with
+            them,
+            I worked on projects that solved real challenges and delivered meaningful user experiences.</p>
+         
+        </div>
+
+
+        <div class="animated-logo-grid-container">
+
+
+          <div class="animated-logo-column scroll-up">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/22.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/23.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/24.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/25.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/39.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/22.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/23.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/24.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/25.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/39.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animated-logo-column scroll-down">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/26.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/27.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/28.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/29.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/41.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/26.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/27.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/28.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/29.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/41.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animated-logo-column scroll-up">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/30.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/31.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/32.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/33.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/42.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/30.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/31.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/32.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/33.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/42.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animated-logo-column scroll-down">
+            <div class="logo-track">
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/35.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/36.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/37.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/38.png" alt=""></div>
+              </div>
+              <div class="logos">
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/35.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/36.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/37.png" alt=""></div>
+                <div class="logo-box"><img src="/assets/clients_logos/boxes/38.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+
+      </div>
+    </section>
+
+ -->
+
