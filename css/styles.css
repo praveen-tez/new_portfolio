@@ -1444,6 +1444,7 @@ section.visible {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
+  text-align: center;
 }
 
 .testimonial-card .quote {
@@ -1451,6 +1452,7 @@ section.visible {
   line-height: 1.7;
   color: #f0f0f08d;
   margin-bottom: 2rem;
+  text-align: center;
 }
 
 .author-details {
@@ -1460,6 +1462,7 @@ section.visible {
   gap: 1rem;
   margin-top: auto;
   align-items: center;
+  text-align: center;
 }
 
 .author-details img {

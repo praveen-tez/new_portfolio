@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending Taxi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Replace 'YOUR_API_KEY' with your actual Google Maps API Key -->
+    <!-- The 'places' and 'geometry' libraries are required for this app to work -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main Application Card -->
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-2xl">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Trending Taxi</h1>
+            <p id="user-id" class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="from-location" class="block text-gray-700 font-semibold mb-2">From Location</label>
+            <input type="text" id="from-location" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter pickup location...">
+        </div>
+
+        <div class="mb-4">
+            <label for="to-location" class="block text-gray-700 font-semibold mb-2">To Location</label>
+            <input type="text" id="to-location" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter destination...">
+        </div>
+
+        <button id="calculate-btn" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition duration-200 mb-6">
+            Calculate Trip
+        </button>
+
+        <div id="trip-details" class="bg-gray-50 p-6 rounded-lg border border-gray-200 hidden">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Trip Details</h2>
+            <div class="space-y-3">
+                <p><span class="font-medium text-gray-600">Distance:</span> <span id="distance-text" class="font-bold text-gray-800"></span></p>
+                <p><span class="font-medium text-gray-600">Estimated Time:</span> <span id="duration-text" class="font-bold text-gray-800"></span></p>
+                <p><span class="font-medium text-gray-600">One-way Cost:</span> <span id="oneway-cost" class="font-bold text-gray-800"></span></p>
+                <p><span class="font-medium text-gray-600">Round-trip Cost:</span> <span id="roundtrip-cost" class="font-bold text-gray-800"></span></p>
+            </div>
+            <button id="checkout-btn" class="w-full mt-6 bg-green-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-green-700 transition duration-200">
+                Proceed to Checkout
+            </button>
+        </div>
+
+        <div id="error-message" class="mt-4 p-4 bg-red-100 text-red-600 rounded-lg hidden"></div>
+    </div>
+
+    <!-- Modal for Checkout -->
+    <div id="checkout-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full text-center">
+            <h3 class="text-3xl font-bold text-gray-800 mb-4">Trip Confirmed!</h3>
+            <p class="text-gray-600 mb-6">Your trip details have been saved to the database.</p>
+            <div id="modal-details" class="bg-gray-50 p-6 rounded-lg border border-gray-200 space-y-3 text-left"></div>
+            <button id="close-modal-btn" class="mt-6 w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition duration-200">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, doc, setDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // IMPORTANT: The following variables are provided by the canvas environment.
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth, userId;
+        setLogLevel('debug'); // Enable debug logging for Firestore
+
+        // Initialize Firebase
+        if (firebaseConfig) {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            // Listen for auth state changes and handle user sign-in
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    userId = user.uid;
+                } else {
+                    // Sign in anonymously if no auth token is provided
+                    try {
+                        const anonUser = await signInAnonymously(auth);
+                        userId = anonUser.user.uid;
+                    } catch (error) {
+                        console.error("Error signing in anonymously:", error);
+                        document.getElementById('error-message').innerText = 'Authentication error. Please refresh the page.';
+                        document.getElementById('error-message').classList.remove('hidden');
+                    }
+                }
+                document.getElementById('user-id').innerText = `User ID: ${userId}`;
+                console.log("Firebase initialized and user authenticated:", userId);
+            });
+
+            // Sign in with the provided custom token if available
+            if (initialAuthToken) {
+                signInWithCustomToken(auth, initialAuthToken).catch(error => {
+                    console.error("Error signing in with custom token:", error);
+                });
+            }
+        } else {
+            document.getElementById('error-message').innerText = 'Firebase configuration is missing. Please check your environment settings.';
+            document.getElementById('error-message').classList.remove('hidden');
+        }
+
+        // Global variables for Google Maps API and other data
+        let fromAutocomplete, toAutocomplete;
+        let fromPlace, toPlace;
+        const ratePerKm = 15; // Rs. per km
+        const baseFare = 50; // A base fare for any trip
+        const roundTripMultiplier = 2; // Simple multiplier for round trips
+        const roundTripExtraCost = 500; // Extra cost for driver return/wait time
+
+        // Get DOM elements
+        const fromInput = document.getElementById('from-location');
+        const toInput = document.getElementById('to-location');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const tripDetailsDiv = document.getElementById('trip-details');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalDetailsDiv = document.getElementById('modal-details');
+        const errorDiv = document.getElementById('error-message');
+
+        // Function to initialize Google Maps Autocomplete
+        function initMap() {
+            fromAutocomplete = new google.maps.places.Autocomplete(fromInput, { types: ['geocode'] });
+            toAutocomplete = new google.maps.places.Autocomplete(toInput, { types: ['geocode'] });
+
+            // Listen for place selections
+            fromAutocomplete.addListener('place_changed', () => {
+                fromPlace = fromAutocomplete.getPlace();
+            });
+
+            toAutocomplete.addListener('place_changed', () => {
+                toPlace = toAutocomplete.getPlace();
+            });
+
+            calculateBtn.addEventListener('click', calculateTrip);
+        }
+
+        // Add event listener for the Google Maps API load
+        window.initMap = initMap;
+
+        // Function to calculate the trip details
+        function calculateTrip() {
+            // Hide previous results and errors
+            tripDetailsDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+
+            if (!fromPlace || !toPlace) {
+                errorDiv.innerText = 'Please select a valid location from the suggestions.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const origin = fromPlace.geometry.location;
+            const destination = toPlace.geometry.location;
+
+            const service = new google.maps.DistanceMatrixService();
+            service.getDistanceMatrix({
+                origins: [origin],
+                destinations: [destination],
+                travelMode: 'DRIVING',
+            }, (response, status) => {
+                if (status === 'OK') {
+                    const element = response.rows[0].elements[0];
+                    if (element.status === 'OK') {
+                        const distanceInMeters = element.distance.value;
+                        const durationInSeconds = element.duration.value;
+                        const distanceInKm = distanceInMeters / 1000;
+                        
+                        const onewayCost = (distanceInKm * ratePerKm) + baseFare;
+                        const roundtripCost = (onewayCost * roundTripMultiplier) + roundTripExtraCost;
+
+                        document.getElementById('distance-text').innerText = `${distanceInKm.toFixed(2)} km`;
+                        document.getElementById('duration-text').innerText = element.duration.text;
+                        document.getElementById('oneway-cost').innerText = `Rs. ${onewayCost.toFixed(2)}`;
+                        document.getElementById('roundtrip-cost').innerText = `Rs. ${roundtripCost.toFixed(2)}`;
+                        
+                        // Store the calculated data for later use
+                        window.tripData = {
+                            from: fromPlace.formatted_address,
+                            to: toPlace.formatted_address,
+                            distance: distanceInKm.toFixed(2),
+                            duration: element.duration.text,
+                            oneWayCost: onewayCost.toFixed(2),
+                            roundTripCost: roundtripCost.toFixed(2),
+                            timestamp: new Date().toISOString()
+                        };
+
+                        tripDetailsDiv.classList.remove('hidden');
+                    } else {
+                        errorDiv.innerText = `Error calculating trip: ${element.status}`;
+                        errorDiv.classList.remove('hidden');
+                    }
+                } else {
+                    errorDiv.innerText = `Error with Distance Matrix Service: ${status}`;
+                    errorDiv.classList.remove('hidden');
+                }
+            });
+        }
+
+        // Function to handle the checkout process and save to Firestore
+        async function handleCheckout() {
+            if (!userId) {
+                errorDiv.innerText = 'Authentication not ready. Please wait and try again.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            if (!window.tripData) {
+                errorDiv.innerText = 'No trip data to save. Please calculate a trip first.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                // Save the trip data to Firestore
+                // This will create a new document in the user's private collection
+                const docRef = await addDoc(collection(db, `/artifacts/${appId}/users/${userId}/trips`), window.tripData);
+                console.log("Document written with ID: ", docRef.id);
+
+                // Populate modal with details
+                modalDetailsDiv.innerHTML = `
+                    <p><span class="font-medium text-gray-600">From:</span> ${window.tripData.from}</p>
+                    <p><span class="font-medium text-gray-600">To:</span> ${window.tripData.to}</p>
+                    <p><span class="font-medium text-gray-600">Distance:</span> ${window.tripData.distance} km</p>
+                    <p><span class="font-medium text-gray-600">Cost:</span> Rs. ${window.tripData.oneWayCost} (One-way)</p>
+                `;
+
+                // Show the modal
+                checkoutModal.classList.remove('hidden');
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                errorDiv.innerText = 'Error saving trip to database. Please try again.';
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        // Attach event listeners
+        checkoutBtn.addEventListener('click', handleCheckout);
+        closeModalBtn.addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+        });
+
+        // This is a requirement for Google Maps API to load properly
+        window.onload = function() {
+            initMap();
+        }
+
+    </script>
+
+</body>
+</html>
