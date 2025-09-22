@@ -615,3 +615,493 @@
 
  -->
 
+
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Case Studies</title>
+    <style>
+      /* General styles for the body */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        margin: 0;
+        background-color: #f8f9fa;
+      }
+
+      /* Section Container */
+      .section {
+        padding: 6rem 4rem;
+        background-color: #f8f9fa;
+        color: #212529;
+      }
+
+      /* New styling for the main container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Heading and text alignment */
+      .align-left {
+        text-align: left;
+        margin-bottom: 3rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .section-description {
+        max-width: 800px;
+      }
+
+      .bar {
+        width: 60px;
+        height: 4px;
+        background-color: #FF7448;
+        margin-bottom: 1rem;
+      }
+
+      /* Grid for cards */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* Individual Portfolio Card */
+      .portfolio-card {
+        display: block;
+        height: 380px;
+        border-radius: 12px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Hover effects */
+      .portfolio-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .portfolio-card:hover .card-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Background Overlay for Colors */
+      .card-bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      /* Unique background colors for each card */
+      .color-one {
+        background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+      }
+
+      .color-two {
+        background-image: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+      }
+
+      .color-three {
+        background-image: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%);
+      }
+
+      .color-four {
+        background-image: radial-gradient(73% 147%, #EADFDF 59%, #ECE2DF 100%), radial-gradient(91% 146%, rgba(255, 255, 255, 0.50) 47%, rgba(0, 0, 0, 0.50) 100%);
+        background-blend-mode: screen;
+      }
+
+      .color-five {
+        background-image: radial-gradient(73% 147%, #EADFDF 59%, #ECE2DF 100%), radial-gradient(91% 146%, rgba(255, 255, 255, 0.50) 47%, rgba(0, 0, 0, 0.50) 100%);
+        background-blend-mode: screen;
+      }
+
+      .color-six {
+        background-image: linear-gradient(to top, #c4c5c7 0%, #dcdddf 52%, #ebebeb 100%);
+      }
+
+      /* Image Wrapper */
+      .card-image-wrapper {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 80%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card-image-wrapper img {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+        border-radius: 8px;
+      }
+
+      .portfolio-card:hover .card-image-wrapper img {
+        transform: scale(1.03);
+      }
+
+      /* Title and Arrow Container */
+      .card-title-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #fff;
+        border-top: 1px solid #f0f0f0;
+        z-index: 3;
+      }
+
+      .card-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #333;
+        margin: 0;
+      }
+
+      .card-title:hover {
+        font-size: 20px;
+        font-weight: 700;
+        color: #FF7448;
+        margin: 0;
+      }
+
+      /* Arrow Icon */
+      .card-arrow {
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card-arrow svg {
+        color: #333;
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Responsive Rule */
+      @media (max-width: 768px) {
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+          margin: 0;
+        }
+      }
+    </style>
+</head>
+<body>
+
+    <section id="featured-case-studies" class="section -work-bg">
+      <div class="container">
+        <div class=" align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">Featured Case Studies</h2>
+          <p class="section-description">
+            I’ve contributed to and led the design of digital products within these organizations. During my time with
+            them,
+            I worked on projects that solved real challenges and delivered meaningful user experiences.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <a href="#" class="portfolio-card">
+            <div class="card-bg-overlay color-two"></div>
+            <div class="card-image-wrapper">
+              <img src="/assets/projects/case_studies/naanmudhalvan/naanmudhalvan_cover.png"
+                alt="Naan Mudhalvan project image" loading="lazy">
+            </div>
+            <div class="card-title-container">
+              <h3 class="card-title">Naan Mudhalvan</h3>
+              <span class="card-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-arrow-right">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="#" class="portfolio-card">
+            <div class="card-bg-overlay color-one"></div>
+            <div class="card-image-wrapper">
+              <img src="/assets/projects/case_studies/itnt/cover1.png"
+                alt="iTamilnadu Technology (iTNT) Hub project image" loading="lazy">
+            </div>
+            <div class="card-title-container">
+              <h3 class="card-title">iTamilnadu Technology (iTNT) Hub</h3>
+              <span class="card-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-arrow-right">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="#" class="portfolio-card">
+            <div class="card-bg-overlay color-six"></div>
+            <div class="card-image-wrapper">
+              <img src="/assets/projects/speedexam.png" alt="Speed Exam project image" loading="lazy">
+            </div>
+            <div class="card-title-container">
+              <h3 class="card-title">Speed Exam </h3>
+              <span class="card-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-arrow-right">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="#" class="portfolio-card">
+            <div class="card-bg-overlay color-four"></div>
+            <div class="card-image-wrapper">
+              <img src="/assets/projects/case_studies/agrihitha/farmrobo_drone_cover.png" alt="FarmRobo project image"
+                loading="lazy">
+            </div>
+            <div class="card-title-container">
+              <h3 class="card-title">FarmRobo Drone App</h3>
+              <span class="card-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-arrow-right">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+
+          <a href="#" class="portfolio-card">
+            <div class="card-bg-overlay color-three"></div>
+            <div class="card-image-wrapper">
+              <img src="/assets/projects/agrihitha-mobile.png" alt="Agrihitha project image" loading="lazy">
+            </div>
+            <div class="card-title-container">
+              <h3 class="card-title">Agrihitha</h3>
+              <span class="card-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-arrow-right">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="#" class="portfolio-card">
+            <div class="card-bg-overlay color-five"></div>
+            <div class="card-image-wrapper">
+              <img src="/assets/projects/nutrifact.png" alt="Nutrifact project image" loading="lazy">
+            </div>
+            <div class="card-title-container">
+              <h3 class="card-title">Nutrifact</h3>
+              <span class="card-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-arrow-right">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+</body>
+</html>
+
+
+<script>
+
+// SECTION 2: Recent project carousel
+window.addEventListener('load', () => {
+  const track = document.querySelector('.carousel-track');
+  const cards = document.querySelectorAll('.modern-project-card');
+  const leftBtn = document.querySelector('.carousel-btn.left');
+  const rightBtn = document.querySelector('.carousel-btn.right');
+
+  let cardWidth = cards[0].offsetWidth + 24; // 24px = 1.5rem gap
+  let direction = 1; // 1 for right, -1 for left
+
+  function moveBy(offset) {
+    track.scrollBy({
+      left: offset,
+      behavior: 'smooth'
+    });
+  }
+
+  function isAtEnd() {
+    return track.scrollLeft + track.offsetWidth >= track.scrollWidth - 1;
+  }
+
+  function isAtStart() {
+    return track.scrollLeft <= 0;
+  }
+
+  let autoSlide = setInterval(() => {
+    if (isAtEnd()) direction = -1;
+    else if (isAtStart()) direction = 1;
+
+    moveBy(direction * cardWidth);
+  }, 2000);
+
+  // Manual navigation
+  leftBtn.addEventListener('click', () => {
+    moveBy(-cardWidth);
+    resetInterval();
+  });
+
+  rightBtn.addEventListener('click', () => {
+    moveBy(cardWidth);
+    resetInterval();
+  });
+
+  // Pause on hover
+  track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  track.addEventListener('mouseleave', resetInterval);
+
+  function resetInterval() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => {
+      if (isAtEnd()) direction = -1;
+      else if (isAtStart()) direction = 1;
+
+      moveBy(direction * cardWidth);
+    }, 2000);
+  }
+});
+</script>
+
+
+
+<script>
+    // SECTION 3: Testimonials auto-scroll
+
+document.addEventListener('DOMContentLoaded', () => {
+  const track = document.querySelector('.testimonial-track');
+  const cards = document.querySelectorAll('.testimonial-card');
+  const maxScrollLeft = () => track.scrollWidth - track.clientWidth;
+  const buffer = 10;
+  let direction = 1;
+
+  function scrollAuto() {
+    const current = track.scrollLeft;
+    if (current >= maxScrollLeft() - buffer) direction = -1;
+    else if (current <= buffer) direction = 1;
+
+    const next = current + direction * (cards[0].offsetWidth + 16);
+    track.scrollTo({ left: next, behavior: 'smooth' });
+  }
+
+  let autoSlide = setInterval(scrollAuto, 3000);
+
+  track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  track.addEventListener('mouseleave', () => {
+    autoSlide = setInterval(scrollAuto, 3000);
+  });
+});
+
+
+</script>
+
+
+
+<script>
+
+
+// SECTION 4: Skills tab switching
+const tabs = document.querySelectorAll('.skill-tab');
+const panels = document.querySelectorAll('.skill-panel');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    panels.forEach(panel => {
+      panel.classList.remove('active');
+      if (panel.id === tab.dataset.target) {
+        panel.classList.add('active');
+      }
+    });
+  });
+});
+
+
+// Load items as soon as the DOM is ready (faster than window.onload)
+window.addEventListener("load", () => {
+  const items = document.querySelectorAll(".collection-item");
+  items.forEach(item => item.classList.add("loaded"));
+
+  // Force layout recalculation (fallback)
+  setTimeout(() => {
+    document.getElementById("featured-work").style.minHeight = "auto";
+  }, 500);
+});
+
+
+</script>
+
+
+<script>
+
+
+//  Show More Projects Button Toggle
+
+document.querySelectorAll('[data-toggle]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const tgt = document.querySelector(btn.dataset.toggle);
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    tgt.hidden = expanded;
+    btn.setAttribute('aria-expanded', !expanded);
+    btn.textContent = expanded ? 'Show Projects' : 'Hide Projects';
+  });
+});
+
+
+</script>
