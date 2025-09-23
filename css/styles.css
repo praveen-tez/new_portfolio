@@ -1309,7 +1309,7 @@ section.visible {
 .testimonials-section {
   background-color: #1a1a1a;
   color: #ffffffca;
-  padding: 4rem 0;
+  padding: 3rem 0;
 }
 
 
@@ -1367,7 +1367,7 @@ section.visible {
 .section-description1 {
   font-size: 18px;
   line-height: 1.6;
-  color: #ffffff;
+  color: #ffffffd7;
   margin-bottom: 30px;
 }
 
@@ -1914,6 +1914,7 @@ section.visible {
 .cta-text {
   flex: 1 1 60%;
   min-width: 280px;
+  max-width: 600px;
 }
 
 .cta-heading {
@@ -1936,7 +1937,7 @@ section.visible {
 }
 
 .cta-btn {
- color: #fff;
+  color: #fff;
   transform: scale(0.98);
   background-color: #FF7448;
   font-weight: 700;
@@ -2099,6 +2100,16 @@ select {
 
 
 /* Responsive */
+
+@media (max-width: 1024px) {
+
+  .cta-text {
+    max-width: 500px;
+  }
+
+}
+
+
 @media (max-width: 768px) {
   .cta-content {
     flex-direction: column;
@@ -2118,6 +2129,7 @@ select {
     justify-content: center;
   }
 
+
   .modal-content {
     width: 90%;
   }
@@ -2127,7 +2139,7 @@ select {
   }
 
   .cta-section {
-    padding: 60px 4px;
+    /* padding: 60px 4px; */
     margin: 11%;
   }
 
@@ -2172,7 +2184,7 @@ select {
   }
 
   .cta-section {
-    padding: 60px 4px;
+    /* padding: 60px 4px; */
     margin: 6%;
   }
 
@@ -2295,3 +2307,6 @@ select {
     background-position: -200% center;
   }
 }
+
+
+
