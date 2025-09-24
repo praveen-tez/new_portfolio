@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Teja Praveen Alamanda – Product Designer</title>
+  <meta name="description"
+    content="I am a senior product designer with a focus on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while creating measurable value for the end user.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+
+
+</head>
+
+
+
+
+<body class="body">
+
+
+  <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
+    <div class="container-full-width middle-align w-container">
+      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
+          loading="lazy" height="56"></a>
+      <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
+        <a href="/works" class="nav-link w-nav-link">Works</a>
+        <a href="/about" class="nav-link w-nav-link">Why Me ?</a>
+        <a href="/resources" class="nav-link w-nav-link">My Resources</a>
+        <a href="#contact" class="nav-link w-nav-link">Say hi !</a>
+      </nav>
+      <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+  <script>
+    const menuButton = document.getElementById("menu-button");
+    const navMenu = document.getElementById("nav-menu");
+
+    menuButton.addEventListener("click", () => {
+      menuButton.classList.toggle("open"); // for hamburger animation
+      navMenu.classList.toggle("open");    // for showing nav links
+    });
+
+  </script>
+
+
+  <main class="smoothscroll-wrapper">
+
+
+
+
+
+    <section id="hero-section" class="new-hero project-hero-section" style="background-color: #fcd469;">
+      <div class="hero_container w-container">
+        <div class="hero-flex-container" style="align-items: center; gap: 2rem; flex-wrap: wrap;">
+
+          <!-- Text Block -->
+          <div class="vertical-flex hero-text-block" style="max-width: 600px;">
+            <h1 class="h1" style="font-size:3rem; line-height:1.2; margin-bottom: 1rem;">
+              Why Choose Me?
+            </h1>
+            <p style="font-size:1.25rem; color:#1a1a1a; margin-bottom: 1rem; line-height:1.6;">
+              I design digital experiences that are <strong>human, intuitive, and impactful</strong>.
+              With <strong>18+ products shipped</strong> across Gov, B2B, and B2C platforms, I bring a mix of
+              <strong>strategy, empathy, and craft</strong> to every project.
+            </p>
+            <p style="font-size:1.1rem; color:#1a1a1a;">
+              My approach is collaborative, curious, and always focused on <strong>real-world results</strong>.
+              I help turn complex problems into simple, elegant solutions that users love.
+            </p>
+          </div>
+
+          <!-- Image Block -->
+          <div class="relative-container" style="flex-shrink: 0;">
+            <img class="bg-gradient-shape" src="/assets/mine/bg_shape 1.webp" alt="Background Shape" loading="lazy">
+            <img class="meditation-memoji" src="/assets/mine/raw.webp" alt="Teja Praveen Alamanda" loading="lazy"
+              style="max-width:300px; border-radius:12px; ">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="who-am-i" class="section -work-bg">
+      <div class="container">
+        <div class=" align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">Who Am I</h2>
+          <p class="section-description">
+            I’m a curious problem-solver and designer at heart, with a deep belief in empathy, collaboration, and
+            continuous learning.
+            My journey began with a fascination for how people interact with technology, and grew into a career
+            designing
+            products
+            that simplify complexity and bring genuine value to users.
+          </p>
+          <p>
+            Beyond pixels and wireframes, I’m driven by the challenge of creating digital experiences that truly make a
+            difference.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 
+    <section id="skills" class="section -work-bg" style="background-color: #f7f7f7;">
+      <div class="container">
+        <div class=" align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-description">
+            I’m a curious problem-solver and designer at heart, with a deep belief in empathy, collaboration, and
+            continuous learning.
+            My journey began with a fascination for how people interact with technology, and grew into a career
+            designing
+            products
+            that simplify complexity and bring genuine value to users.
+          </p>
+          <p>
+            Beyond pixels and wireframes, I’m driven by the challenge of creating digital experiences that truly make a
+            difference.
+          </p>
+        </div>
+        <div class="skills-v2-grid">
+          <div class="skills-v2-card" data-color="1">User Research</div>
+          <div class="skills-v2-card" data-color="2">Wireframing</div>
+          <div class="skills-v2-card" data-color="3">Prototyping</div>
+          <div class="skills-v2-card" data-color="4">User Testing</div>
+          <div class="skills-v2-card" data-color="5">Information Architecture</div>
+          <div class="skills-v2-card" data-color="6">UI Design</div>
+          <div class="skills-v2-card" data-color="7">Visual Design</div>
+          <div class="skills-v2-card" data-color="8">Interaction Design</div>
+          <div class="skills-v2-card" data-color="9">Accessibility</div>
+          <div class="skills-v2-card" data-color="10">Design Systems</div>
+          <div class="skills-v2-card" data-color="11">Figma</div>
+          <div class="skills-v2-card" data-color="12">Sketch</div>
+          <div class="skills-v2-card" data-color="13">Adobe XD</div>
+          <div class="skills-v2-card" data-color="14">Framer</div>
+          <div class="skills-v2-card" data-color="15">Webflow</div>
+          <div class="skills-v2-card" data-color="16">Collaboration</div>
+          <div class="skills-v2-card" data-color="17">Design Thinking</div>
+          <div class="skills-v2-card" data-color="18">Problem Solving</div>
+          <div class="skills-v2-card" data-color="19">Product Strategy</div>
+          <div class="skills-v2-card" data-color="20">Agile & Scrum</div>
+        </div>
+
+      </div>
+    </section>
+
+ -->
+
+
+
+    <!-- Skills Section with Filters -->
+
+
+    <section class="projects-section" style="background-color: #f7f7f7;">
+      <div class="container">
+
+
+        <div class="align-left">
+          <div class="bar"></div>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-description">
+            As a Product Designer, I combine user research, design systems, and visual craft
+            to create scalable products that balance business goals with user needs.
+            My skill set spans UX, UI, strategy, and tools enabling me to take ideas
+            from concept to polished experiences that make real-world impact.
+          </p>
+
+        </div>
+
+
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="ux">UX Skills</button>
+          <button class="tab" data-filter="ui">UI & Visual</button>
+          <button class="tab" data-filter="tools">Tools</button>
+          <button class="tab" data-filter="process">Process</button>
+          <button class="tab" data-filter="strategy">Strategy</button>
+          <button class="tab" data-filter="others">Others</button>
+
+        </div>
+
+
+
+        <div class="skills-v2-grid">
+
+          <div class="skills-v2-card" data-category="ux" data-color="1">User Research</div>
+          <div class="skills-v2-card" data-category="ux" data-color="2">Wireframing</div>
+          <div class="skills-v2-card" data-category="ux" data-color="3">Prototyping</div>
+          <div class="skills-v2-card" data-category="ux" data-color="4">User Testing</div>
+          <div class="skills-v2-card" data-category="ux" data-color="5">Information Architecture</div>
+          <div class="skills-v2-card" data-category="ux" data-color="9">Accessibility</div>
+
+
+          <div class="skills-v2-card" data-category="ui" data-color="6">UI Design</div>
+          <div class="skills-v2-card" data-category="ui" data-color="7">Visual Design</div>
+          <div class="skills-v2-card" data-category="ui" data-color="8">Interaction Design</div>
+          <div class="skills-v2-card" data-category="ui" data-color="10">Design Systems</div>
+
+
+          <div class="skills-v2-card" data-category="tools" data-color="11">Figma</div>
+          <div class="skills-v2-card" data-category="tools" data-color="12">Sketch</div>
+          <div class="skills-v2-card" data-category="tools" data-color="13">Adobe XD</div>
+          <div class="skills-v2-card" data-category="tools" data-color="14">Framer</div>
+          <div class="skills-v2-card" data-category="tools" data-color="15">Webflow</div>
+
+
+          <div class="skills-v2-card" data-category="process" data-color="16">Collaboration</div>
+          <div class="skills-v2-card" data-category="process" data-color="17">Design Thinking</div>
+          <div class="skills-v2-card" data-category="process" data-color="18">Problem Solving</div>
+          <div class="skills-v2-card" data-category="process" data-color="19">Agile & Scrum</div>
+          <div class="skills-v2-card" data-category="process" data-color="26">End-to-End Ownership</div>
+          <div class="skills-v2-card" data-category="process" data-color="27">Stakeholder Management</div>
+
+
+          <div class="skills-v2-card" data-category="strategy" data-color="20">Product Strategy</div>
+
+
+          <div class="skills-v2-card" data-category="others" data-color="21">Notion</div>
+          <div class="skills-v2-card" data-category="others" data-color="22">ClickUp</div>
+          <div class="skills-v2-card" data-category="others" data-color="23">FigJam</div>
+          <div class="skills-v2-card" data-category="others" data-color="24">ClickUp</div>
+          <div class="skills-v2-card" data-category="others" data-color="25">Adobe Tools</div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section id="awards" class="section -work-bg">
+      <div class="container">
+        <div class=" align-left">
+          <div class="bar">
+          </div>
+          <h2 class="section-title">Achievements & Awards</h2>
+          <p class="section-description">
+            I’m a curious problem-solver and designer at heart, with a deep belief in empathy, collaboration, and
+            continuous learning.
+          </p>
+
+        </div>
+
+        <div class="awards-v2-grid">
+          <div class="awards-v2-card">
+            <img src="/assets/projects/awards.svg" alt="Award Icon" class="award-icon" />
+            <p class="award-title">Best UX Designer 2023</p>
+            <p class="award-org">iTNT - Govt. of Tamil Nadu</p>
+          </div>
+
+          <div class="awards-v2-card">
+            <img src="/assets/projects/awards.svg" alt="Award Icon" class="award-icon" />
+            <p class="award-title">Appreciation for Naan Mudhalvan Project</p>
+            <p class="award-org">Government of Tamil Nadu</p>
+          </div>
+
+          <div class="awards-v2-card">
+            <img src="/assets/projects/awards.svg" alt="Award Icon" class="award-icon" />
+            <p class="award-title">End-to-End Ownership Recognition</p>
+            <p class="award-org">Agrihitha (AgriTech Platform)</p>
+          </div>
+
+        </div>
+
+
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- 
+    <section class="cta-v2">
+      <div class="cta-v2-container">
+        <h2 class="cta-v2-title">Work With Me</h2>
+        <p class="cta-v2-description">Let’s create experiences that users love and businesses succeed.</p>
+        <a href="mailto:youremail@example.com" class="cta-v2-btn">Get in Touch</a>
+      </div>
+    </section>
+
+
+ -->
+
+
+
+
+
+
+
+    <!-- <section class="agent-dossier-banner" aria-label="Skill showcase">
+
+
+      <div class="police-line-tape primary">
+        <span>
+          CRAFTING SEAMLESS EXPERIENCES | SOLVING COMPLEX PROBLEMS | DATA-DRIVEN DESIGN DECISIONS | DELIVERING PRODUCTS
+          USERS LOVE
+        </span>
+        <span>
+          CRAFTING SEAMLESS EXPERIENCES | SOLVING COMPLEX PROBLEMS | DATA-DRIVEN DESIGN DECISIONS | DELIVERING PRODUCTS
+          USERS LOVE
+        </span>
+      </div>
+
+
+      <div class="police-line-tape secondary">
+        <span>
+          UX DESIGN | PRODUCT DESIGN | PROTOTYPING | INTERACTION DESIGN | VISUAL DESIGN | USER RESEARCH | DATA-DRIVEN
+          DECISIONS | USABILITY TESTING | DESIGN SYSTEMS | ACCESSIBLE DESIGN
+        </span>
+        <span>
+          UX DESIGN | PRODUCT DESIGN | PROTOTYPING | INTERACTION DESIGN | VISUAL DESIGN | USER RESEARCH | DATA-DRIVEN
+          DECISIONS | USABILITY TESTING | DESIGN SYSTEMS | ACCESSIBLE DESIGN
+        </span>
+      </div>
+    </section> -->
+
+
+
+
+
+
+
+    <script>
+      const button = document.querySelector('.global-button');
+
+      button.addEventListener('mousemove', (e) => {
+        const rect = button.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        button.style.setProperty('--x', `${x}px`);
+        button.style.setProperty('--y', `${y}px`);
+      });
+    </script>
+
+
+    <!-- ---------- Footer ---------- -->
+    <footer class="section">
+      <div class="container section">
+        <div class="footer-holder footer">
+          <div class="footer-div">
+            <div class="social-wrapper">
+              <a class="social-link w-inline-block" target="_blank"
+                href="https://www.linkedin.com/in/tejaalamanda/"><img class="social-icon" height="32"
+                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
+                  alt="LinkedIn"></a>
+
+              <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
+                  class="social-icon" height="32"
+                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
+                  alt="Instagram"></a>
+
+              <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
+                  class="social-icon" height="32"
+                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
+                  alt="Behance"></a>
+
+            </div>
+            <div class="reserved-rights">© Teja Praveen Alamanda. All rights reserved.</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+  </main>
+
+
+
+
+
+  <!-- ▸ Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
+  <script src="/js/script.js"></script>
+
+
+
+
+  <script>
+    // Intersection Observer for Stat Numbers Animation
+    document.addEventListener('DOMContentLoaded', function () {
+      const statElements = document.querySelectorAll('.stat-number');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            const fullText = target.dataset.final; // We'll store the desired final value like "100K+"
+            const numberPart = parseInt(fullText.replace(/[^\d]/g, '')); // Extract just the number
+            const suffix = fullText.replace(/\d+/g, ''); // Get the suffix like 'K+', '+', etc.
+
+            const duration = 2000;
+            const startTime = Date.now();
+
+            const animate = () => {
+              const elapsed = Date.now() - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const value = Math.floor(progress * numberPart);
+
+              target.textContent = value + suffix;
+
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              }
+            };
+
+            animate();
+            observer.unobserve(target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      statElements.forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+
+  <script>
+    const chips = document.querySelectorAll('.filter-tabs .tab');
+    const cards = document.querySelectorAll('.skills-v2-card');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Remove active from all
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        const filter = chip.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+
+
+</body>
+
+</html>

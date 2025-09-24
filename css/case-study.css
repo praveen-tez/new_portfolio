@@ -25,10 +25,10 @@
 
 :root {
   --gradient-primary: linear-gradient(90deg, #9845FF 0%, #FF31D9 100%);
-  --gradient-secondary: linear-gradient(90deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+  --gradient-secondary: linear-gradient(90deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
   --color-primary: #9845FF;
   --color-secondary: #FF31D9;
-  --color-accent: #FF7448;
+  --color-accent: #fcd469;
 }
 
 *,

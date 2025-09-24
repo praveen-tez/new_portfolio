@@ -88,7 +88,7 @@ body {
 }
 
 .breadcrumb-list li a:hover {
-    color: #FF7448;
+    color: #fcd469;
     /* iTNT orange accent or your brand color */
 }
 
@@ -103,9 +103,9 @@ body {
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background-color: #FF7448;
+    background-color: #fcd469;
     /* iTNT orange accent */
-    color: white;
+    color: #1a1a1a;
     font-size: 24px;
     width: 48px;
     height: 48px;
@@ -316,7 +316,7 @@ body {
     bottom: -4px;
     height: 2px;
     width: 0;
-    background: linear-gradient(90deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+    background: linear-gradient(90deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
     transition: width .3s;
 }
 
@@ -532,7 +532,7 @@ body {
     margin-bottom: 2rem;
     color: #222;
     animation: shimmer-text 2s infinite linear;
-    background: linear-gradient(58deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+    background: linear-gradient(58deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

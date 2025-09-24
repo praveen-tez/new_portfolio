@@ -86,14 +86,28 @@ a {
 .gradient {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background: linear-gradient(90deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%) text;
+  background: linear-gradient(90deg, #ff7448 0%, #FF31D9 50%, #9845FF 100%) text;
+}
+
+.gradient-black {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* background: linear-gradient(90deg, #4175ff 0%, #0040FF 100%) text; */
+
+  background: linear-gradient(90deg, #ffbb00 0%, #FF31D9 100%) text;
 }
 
 
 
 
-
 /* ---------- 3. Hero Section ---------- */
+
+#hero-particles {
+  
+}
+
+
+
 #hero-section {
   position: relative;
   min-height: 100%;
@@ -273,7 +287,7 @@ a {
   font-weight: 700;
   padding-bottom: 10px;
   letter-spacing: -0.5px;
-  color: #FF7448;
+  color: #fcd469;
   text-align: left;
 }
 
@@ -339,6 +353,23 @@ a {
 
 
 /* logo image styling */
+
+
+ .logo-box {
+    color: #1a1a1a;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    text-align: center;
+    font-size: small;
+  }
+  .logo-box:hover {
+    color: #fcd469; /* change this color as you like */
+    cursor: default;
+  }
+
+
+
+
 .logo-box img {
   max-width: 70%;
   max-height: 70%;
@@ -532,7 +563,9 @@ a {
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  background: linear-gradient(60deg, #ff31d9, #FF7448);
+  /* background: linear-gradient(60deg, #ff31d9, #fcd469); */
+
+  background: linear-gradient(160deg, #fcd469, #e90013);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -581,7 +614,10 @@ a {
 .bar {
   width: 25px;
   height: 2px;
-  background: linear-gradient(90deg, #FF31D9 50%, #9845FF 100%);
+  /* background: linear-gradient(90deg, #FF31D9 50%, #9845FF 100%); */
+
+   background: linear-gradient(160deg, #fcd469, #e90013);
+
   margin-right: 15px;
   margin-bottom: 20px;
 }
@@ -929,7 +965,7 @@ section.visible {
   bottom: -4px;
   height: 2px;
   width: 0;
-  background: linear-gradient(90deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+  background: linear-gradient(90deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
   transition: width .3s;
 }
 
@@ -1123,6 +1159,9 @@ section.visible {
 
 
 
+
+
+ 
 /* featured cards */
 
 
@@ -1268,7 +1307,7 @@ section.visible {
 .card-title:hover {
   font-size: 20px;
   font-weight: 700;
-  color: #FF7448;
+  color: #e90013;
   margin: 0;
 }
 
@@ -1355,7 +1394,7 @@ section.visible {
 }
 
 .highlight {
-  color: #FF7448;
+  color: #fcd469;
 }
 
 .section-description {
@@ -1579,108 +1618,104 @@ section.visible {
 
 
 
-/* The main button style */
-.global-button {
+
+.global-button,
+.global-button2 {
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 32px;
   border-radius: 50px;
-  color: #f1f5f9;
-  text-decoration: none;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform: scale(0.9);
+}
 
+.global-button svg,
+.global-button2 svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.global-button {
+  color: #f1f5f9;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   border-right: 1px solid rgba(255, 255, 255, 0.1);
-
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1),
-    inset 0 1px 1px rgba(255, 255, 255, 0.2);
-
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-
-  transform: scale(1);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.1), inset 0 2px 2px rgba(255,255,255,0.2);
+  border: 1px solid #1a1a1a;
 }
 
-
-
-/* The button hover state */
 .global-button:hover {
-  color: #fff;
-  transform: scale(0.98);
-  background-color: #FF7448;
+  color: #1a1a1a;
+  background-color: #fcd469;
   font-weight: 700;
+  transform: scale(1);
+  box-shadow: 0 32px 100px rgba(0,0,0,0.2);
+  border: none;
 }
-
-
-
-
-.global-button svg {
-  width: 1.1em;
-  height: 1.1em;
-  stroke: currentColor;
-}
-
-
-
-
 
 .global-button2 {
-  color: #fff;
-  transform: scale(0.98);
-  background-color: #FF7448;
-  font-weight: 700;
-
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
-  border-radius: 50px;
-  color: #f1f5f9;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-
-
-/* The button hover state */
-.global-button2:hover {
-
   color: #1a1a1a;
+  background-color: #fcd469;
+ 
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  border: 1px solid #fcd469;
+}
 
-  background: #ffffff;
-
-  border: 1px solid #1a1a1a50;
-
-
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-
-  transform: scale(1);
+.global-button2:hover {
+  color: #fff;
+  background: #e63946;
   font-weight: 700;
+  transform: scale(1);
+  box-shadow: 0 32px 100px rgba(0,0,0,0.25);
+  border: none;
+}
 
+@media (max-width: 600px) {
+  .global-button,
+  .global-button2 {
+    padding: 14px 30px;
+    font-size: 14px;
+    border-radius: 40px;
+    gap: 8px;
+  }
 
+  .global-button svg,
+  .global-button2 svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .global-button,
+  .global-button2 {
+    padding: 16px 34px;
+    font-size: 16px;
+    border-radius: 48px;
+    gap: 8px;
+  }
+
+  .global-button svg,
+  .global-button2 svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 
 
-
-.global-button2 svg {
-  width: 1.1em;
-  height: 1.1em;
-  stroke: currentColor;
-}
 
 
 
@@ -1939,7 +1974,7 @@ section.visible {
 .cta-btn {
   color: #fff;
   transform: scale(0.98);
-  background-color: #FF7448;
+  background-color: #fcd469;
   font-weight: 700;
   position: relative;
   overflow: hidden;
@@ -2080,9 +2115,9 @@ select {
 }
 
 .submit-btn {
-  /* background: linear-gradient(58deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%); */
-  background: #ff704e;
-  color: white;
+  /* background: linear-gradient(58deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%); */
+  background: #fcd469;
+  color: #1a1a1a;
   padding: 12px 24px;
   font-size: 1rem;
   border: none;
@@ -2274,7 +2309,7 @@ select {
   margin-bottom: 1rem;
   color: #222;
   animation: shimmer-text 2s infinite linear;
-  background: linear-gradient(58deg, #FF7448 0%, #FF31D9 50%, #9845FF 100%);
+  background: linear-gradient(58deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

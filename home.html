@@ -1,0 +1,173 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Teja Praveen Alamanda – Product Designer</title>
+  <meta name="description"
+    content="A motivated designer who loves crafting ambient digital experiences that improve people's daily lives by bridging the gap between design, business, and technology.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="body">
+
+  <!-- ---------- 5. Navbar ---------- -->
+  <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
+    <div class="container-full-width middle-align w-container">
+      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
+          loading="lazy" height="56"></a>
+      <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
+        <a href="/works" class="nav-link w-nav-link">Works</a>
+        <a href="/about" class="nav-link w-nav-link">Why Me ?</a>
+        <a href="/resources" class="nav-link w-nav-link">My Resources</a>
+        <a href="#contact" class="nav-link w-nav-link">Say hi !</a>
+      </nav>
+      <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+  <script>
+    const menuButton = document.getElementById("menu-button");
+    const navMenu = document.getElementById("nav-menu");
+
+    menuButton.addEventListener("click", () => {
+      menuButton.classList.toggle("open"); // for hamburger animation
+      navMenu.classList.toggle("open");    // for showing nav links
+    });
+
+  </script>
+
+
+  <main class="smoothscroll-wrapper">
+
+    <!-- ---------- About Me Section ---------- -->
+  <section class="aboutme section">
+    <div class="container">
+      
+      <!-- Hero / Intro -->
+      <div class="hero-intro" style="text-align:center; margin-bottom:4rem;">
+        <h1 style="font-family:'Syne',sans-serif; font-weight:700; font-size:3rem;">Hi, I’m Praveen Tej</h1>
+        <p style="font-size:1.2rem; color:#555; max-width:650px; margin:1rem auto 0;">
+          Senior Product & UX Designer passionate about creating meaningful digital experiences that are simple, human, and impactful.
+        </p>
+      </div>
+
+      <!-- Who I Am -->
+      <div class="whoami" style="background:#fff; padding:2rem; border-radius:12px; box-shadow:0 6px 12px rgba(0,0,0,0.05); margin-bottom:3rem;">
+        <h2 style="text-align:center; font-size:2rem; margin-bottom:1rem;">Who I Am</h2>
+        <p style="color:#555; font-size:1.05rem; text-align:center;">
+          I’m a curious problem-solver and designer at heart. I believe in empathy, collaboration, and continuous learning. My journey in design started with understanding users, crafting intuitive experiences, and building products that truly make a difference.
+        </p>
+      </div>
+
+      <!-- Skills -->
+      <div class="skills" style="margin-bottom:3rem;">
+        <h2 style="text-align:center; font-size:2rem; margin-bottom:1.5rem;">My Skills</h2>
+        <div class="skills-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem;">
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">User Research</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">Wireframing</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">Prototyping</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">UI Design</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">Interaction Design</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">Design Systems</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">Figma</div>
+          <div class="skill-card" style="background:#fff; padding:1rem; border-radius:12px; text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.05);">Sketch</div>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="values" style="background:#fff; padding:2rem; border-radius:12px; box-shadow:0 6px 12px rgba(0,0,0,0.05); margin-bottom:3rem;">
+        <h2 style="text-align:center; font-size:2rem; margin-bottom:1rem;">My Values</h2>
+        <ul style="list-style-type:disc; margin-left:1.5rem; color:#555; font-size:1.05rem;">
+          <li>Design is about impact, not decoration</li>
+          <li>Empathy and understanding users is key</li>
+          <li>Collaboration and mentoring others matters</li>
+          <li>Accessibility and inclusivity are non-negotiable</li>
+          <li>Continuous learning drives growth</li>
+        </ul>
+      </div>
+
+      <!-- Behind the Work / Life -->
+      <div class="behindwork" style="background:#fff; padding:2rem; border-radius:12px; box-shadow:0 6px 12px rgba(0,0,0,0.05); margin-bottom:3rem;">
+        <h2 style="text-align:center; font-size:2rem; margin-bottom:1rem;">Life Beyond Work</h2>
+        <p style="color:#555; font-size:1.05rem; text-align:center;">
+          When I’m not designing, you’ll find me sketching, exploring new tools, traveling for inspiration, or mentoring junior designers. I believe a well-rounded life fuels creativity and better design.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+
+
+
+    <!-- ---------- 12. Footer ---------- -->
+    <footer class="section">
+      <div class="container section">
+        <div class="footer-holder footer">
+          <div class="footer-div">
+            <div class="social-wrapper">
+              <a class="social-link w-inline-block" target="_blank"
+                href="https://www.linkedin.com/in/tejaalamanda/"><img class="social-icon" height="32"
+                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
+                  alt="LinkedIn"></a>
+
+              <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
+                  class="social-icon" height="32"
+                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
+                  alt="Instagram"></a>
+
+              <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
+                  class="social-icon" height="32"
+                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
+                  alt="Behance"></a>
+
+            </div>
+            <div class="reserved-rights">© Teja Praveen Alamanda. All rights reserved.</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ▸ Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
+  <script src="/js/script.js"></script>
+  <script src="/js/blocker.js"></script>
+
+
+
+</body>
+
+</html>

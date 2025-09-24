@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OrgLens — Collaboration (Prototype)</title>
+  <style>
+    /* Design tokens */
+    :root{
+      --bg:#F8FAFC; --card:#FFFFFF; --text:#0F172A; --muted:#475569; --accent1:#5EEAD4; --accent2:#60A5FA; --success:#10B981; --warning:#F59E0B; --danger:#EF4444; --glass: rgba(15,23,42,0.04);
+      --radius:12px; --gap:16px; --shadow: 0 10px 30px rgba(2,6,23,0.06);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.3}
+    header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:transparent}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .title{font-weight:700;font-size:16px}
+    .top-controls{display:flex;align-items:center;gap:12px}
+    .container{max-width:1200px;margin:18px auto;padding:0 20px}
+    .layout{display:grid;grid-template-columns:220px 1fr;gap:20px}
+    nav.side{background:transparent}
+    .nav-list{position:sticky;top:84px;display:flex;flex-direction:column;gap:10px}
+    .nav-item{background:var(--card);padding:12px;border-radius:10px;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+    .nav-item.active{outline:2px solid rgba(96,165,250,0.16)}
+    main.canvas{min-height:640px}
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .row{display:flex;gap:16px}
+    .col{flex:1}
+    .w-40{width:40%}
+    .w-60{width:60%}
+    .metric-large{font-size:56px;font-weight:800}
+    .metric-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+    .insights{display:flex;flex-direction:column;gap:10px}
+    .chip{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px}
+    .chip .dot{width:10px;height:10px;border-radius:50%}
+    .chip.good{background:linear-gradient(90deg, rgba(16,185,129,0.06), transparent)}
+    .chip.warn{background:linear-gradient(90deg, rgba(245,158,11,0.06), transparent)}
+    .chip.bad{background:linear-gradient(90deg, rgba(239,68,68,0.06), transparent)}
+    .cta-row{display:flex;gap:10px;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:white}
+    .btn.ghost{background:transparent;border:1px solid #E6EEF6}
+    .muted{color:var(--muted)}
+
+    /* Departments chart */
+    .chart-wrap{height:340px;padding:10px}
+    .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .bar-label{width:160px;font-weight:600}
+    .bar-track{flex:1;height:14px;background:#F1F8FF;border-radius:10px;position:relative}
+    .bar-inner{height:100%;border-radius:10px;position:absolute;left:0;top:0}
+    .bar-next{height:100%;border-radius:10px;position:absolute;left:0;top:0;opacity:0.85}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* network */
+    .network-canvas{height:420px;background:linear-gradient(180deg, rgba(96,165,250,0.03), transparent);border-radius:10px;padding:12px}
+    .pairs-list{display:flex;flex-direction:column;gap:8px}
+    .pair-item{display:flex;align-items:center;justify-content:space-between;padding:10px;background:#fff;border-radius:8px;box-shadow:0 6px 16px rgba(2,6,23,0.04)}
+
+    /* levels */
+    .flows{display:flex;gap:12px;align-items:center}
+    .flow-card{flex:1;padding:12px;border-radius:10px;background:#fff;box-shadow:var(--shadow);text-align:center}
+    .flow-pct{font-size:28px;font-weight:800}
+
+    /* actions */
+    .actions{display:flex;gap:12px}
+    .action-card{flex:1;padding:16px;border-radius:10px;background:linear-gradient(180deg, rgba(250,250,255,1), #fff);box-shadow:var(--shadow)}
+    .timeline{display:flex;gap:8px;align-items:center}
+
+    footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media(max-width:980px){.layout{grid-template-columns:1fr}.nav-list{position:relative;display:flex;flex-direction:row;overflow:auto;padding-bottom:6px}.nav-item{min-width:180px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><div class="mark">OL</div><div>
+      <div class="title">OrgLens</div>
+      <div class="muted">Collaboration</div>
+    </div></div>
+    <div class="top-controls muted">Prototype • Demo</div>
+  </header>
+
+  <div class="container">
+    <div class="layout">
+      <nav class="side">
+        <div class="nav-list">
+          <div class="nav-item active" data-screen="summary">Overview</div>
+          <div class="nav-item" data-screen="departments">Departments</div>
+          <div class="nav-item" data-screen="links">Cross-links</div>
+          <div class="nav-item" data-screen="levels">Levels</div>
+          <div class="nav-item" data-screen="network">Network & Actions</div>
+        </div>
+      </nav>
+
+      <main class="canvas">
+        <!-- Screen: Summary -->
+        <section class="screen" id="summary">
+          <div class="row">
+            <div class="card w-60">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="metric-label">OrgLens Collaboration Score</div>
+                  <div class="metric-large" id="score">--</div>
+                  <div class="small muted" id="score-interpret">Loading interpretation...</div>
+                </div>
+                <div style="width:240px;height:160px;display:flex;align-items:center;justify-content:center">
+                  <!-- Gauge SVG -->
+                  <svg id="gauge" width="220" height="120" viewBox="0 0 220 120"></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="card w-40">
+              <div style="font-weight:700;margin-bottom:10px">Quick insights</div>
+              <div class="insights">
+                <div class="chip good"><div class="dot" style="background:var(--success)"></div><div><strong>Strength:</strong> Assembly Tech Dev, Sales & Quality high cohesion.</div></div>
+                <div class="chip bad"><div class="dot" style="background:var(--danger)"></div><div><strong>Risk:</strong> Manufacturing cross-collab only 33% — possible silo.</div></div>
+                <div class="chip warn"><div class="dot" style="background:var(--warning)"></div><div><strong>Opportunity:</strong> Improve downward coaching flows.</div></div>
+              </div>
+              <div class="cta-row" style="margin-top:14px">
+                <button class="btn primary" data-goto="departments">View by Department</button>
+                <button class="btn ghost" onclick="exportPDF()">Export PDF</button>
+              </div>
+
+              <div style="margin-top:14px" class="small muted">Top Risk: Finance, HR — low cross-collab</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen: Departments -->
+        <section class="screen" id="departments" style="display:none">
+          <div class="row" style="margin-bottom:12px">
+            <div style="flex:1"><div class="muted">Overview / Departments</div><h2 style="margin:6px 0">Department collaboration</h2></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="small muted">Filter:</div>
+              <select id="sizeFilter" onchange="renderDepartments()">
+                <option value="0">All sizes</option>
+                <option value="50">> 50</option>
+                <option value="100">> 100</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="card w-60">
+              <div class="chart-wrap" id="departments-chart"></div>
+            </div>
+            <div class="card w-40">
+              <div style="font-weight:700;margin-bottom:10px">Highlights</div>
+              <div style="margin-bottom:8px"><strong>Top performers</strong></div>
+              <div id="top-performers" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+              <div style="margin:10px 0"><strong>Concerns</strong></div>
+              <div id="bottom-performers" style="display:flex;flex-direction:column;gap:8px"></div>
+              <div style="margin-top:14px"><button class="btn ghost" onclick="exportCSV()">Export CSV</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen: Links -->
+        <section class="screen" id="links" style="display:none">
+          <div class="row" style="margin-bottom:12px">
+            <div style="flex:1"><div class="muted">Overview / Cross-links</div><h2 style="margin:6px 0">Top partnerships & gaps</h2></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button class="btn ghost" onclick="playNetwork()">Play network animation</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="card w-60 network-canvas" id="network-svg-wrap">
+              <!-- SVG network will be injected here -->
+            </div>
+            <div class="card w-40">
+              <div style="font-weight:700;margin-bottom:8px">Top 5 Pairs</div>
+              <div class="pairs-list" id="pairs-list"></div>
+              <div style="margin-top:12px;font-weight:700">No collaboration</div>
+              <ul id="no-collab" class="small muted"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen: Levels -->
+        <section class="screen" id="levels" style="display:none">
+          <div class="row" style="margin-bottom:12px">
+            <div style="flex:1"><div class="muted">Overview / Levels</div><h2 style="margin:6px 0">Collaboration by hierarchy</h2></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="flex:1">
+                <div style="font-weight:700">Upward & lateral strong; downward weak</div>
+                <div class="small muted" id="levels-note">Loading note...</div>
+                <div style="margin-top:12px" class="flows">
+                  <div class="flow-card"><div class="small muted">Upward</div><div class="flow-pct" id="up-pct">--</div><div class="small muted">Recommend: mentoring</div></div>
+                  <div class="flow-card"><div class="small muted">Lateral</div><div class="flow-pct" id="lat-pct">--</div><div class="small muted">Recommend: cross-team projects</div></div>
+                  <div class="flow-card"><div class="small muted">Downward</div><div class="flow-pct" id="down-pct">--</div><div class="small muted">Recommend: coaching programs</div></div>
+                </div>
+                <div style="margin-top:12px"><button class="btn primary" onclick="openSlideOver()">View affected teams</button></div>
+              </div>
+              <div style="width:320px;text-align:center">
+                <div class="muted">Measurement</div>
+                <div class="card" style="margin-top:10px">How we measure flows<br><div class="small muted">(interactions parsed from collaboration graph)</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen: Network & Actions -->
+        <section class="screen" id="network" style="display:none">
+          <div class="row" style="margin-bottom:12px">
+            <div style="flex:1"><div class="muted">Overview / Network</div><h2 style="margin:6px 0">Network snapshot & next steps</h2></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button class="btn ghost" onclick="exportPDF()">Export insight</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="flex:1">
+                <div class="network-canvas" id="network-small"></div>
+              </div>
+              <div style="width:420px">
+                <div style="display:flex;gap:12px;margin-bottom:12px" class="actions">
+                  <div class="action-card"><strong>Keep</strong><div class="small muted" style="margin-top:6px">Replicate Assembly Tech Dev cross-practices across SCM & Test Tech Dev.</div><div style="margin-top:10px"><button class="btn primary">Assign owner</button></div></div>
+                  <div class="action-card"><strong>Improve</strong><div class="small muted" style="margin-top:6px">Launch downward coaching program for senior → junior; target Manufacturing & Finance.</div><div style="margin-top:10px"><button class="btn primary">Schedule review</button></div></div>
+                </div>
+                <div style="margin-top:12px" class="small muted">Watch: Business Dev ↔ Manufacturing gap — risk to product handoffs.</div>
+                <div style="margin-top:12px"><input placeholder="Quick add action (eg. assign owner)" style="width:100%;padding:10px;border-radius:8px;border:1px solid #E6EEF6"/></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>Prototype • OrgLens — Collaboration • Demo data</footer>
+  </div>
+
+  <!-- Slide over modal (simple) -->
+  <div id="slideover" style="position:fixed;right:0;top:0;bottom:0;width:420px;background:#fff;box-shadow:-10px 0 30px rgba(2,6,23,0.08);transform:translateX(100%);transition:transform .28s;z-index:50;padding:18px;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>Affected teams</strong><button class="btn ghost" onclick="closeSlideOver()">Close</button></div>
+    <div id="affected-list" style="margin-top:12px"></div>
+  </div>
+
+  <script>
+    // Sample data (from PDF)
+    const data = {
+      collaborationScore:67,
+      interpretation: "Balanced internal and cross-functional collaboration — room to improve (esp. downward coaching flows).",
+      departments:[
+        {name:"Assembly Tech Dev",internal:86,cross:78,size:120},
+        {name:"Test Tech Dev",internal:70,cross:60,size:90},
+        {name:"Quality & Reliability",internal:80,cross:75,size:60},
+        {name:"Sales & Marketing",internal:72,cross:68,size:140},
+        {name:"Manufacturing & Operation",internal:88,cross:33,size:200},
+        {name:"Finance",internal:30,cross:25,size:40},
+        {name:"Human Resources",internal:35,cross:30,size:50},
+        {name:"Business Development",internal:28,cross:20,size:45},
+        {name:"SCM",internal:55,cross:45,size:75},
+        {name:"SHE",internal:40,cross:35,size:30}
+      ],
+      topPairs:[
+        {a:"Assembly Tech Dev",b:"Test Tech Dev",score:92},
+        {a:"Assembly Tech Dev",b:"Sales & Marketing",score:82},
+        {a:"Office of Acme business head",b:"SHE",score:78},
+        {a:"Business Dev",b:"Projects & Utilities",score:74},
+        {a:"Assembly Tech Dev",b:"SCM",score:70}
+      ],
+      noCollab:[
+        "Business Dev ↔ Manufacturing & Operation",
+        "Finance ↔ Test Tech Dev",
+        "Projects & Utilities ↔ Sales & Marketing",
+        "Office of Acme business ↔ Test Tech Dev"
+      ],
+      levels:{upwardPct:40,lateralPct:47,downwardPct:13,note:"Downward flow is low — coaching/knowledge transfer gap."}
+    }
+
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(it=>it.addEventListener('click',e=>{
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      it.classList.add('active');
+      showScreen(it.dataset.screen);
+    }));
+    document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',e=>{showScreen(b.dataset.goto);document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));document.querySelector(`[data-screen="${b.dataset.goto}"]`).classList.add('active');}));
+
+    function showScreen(id){
+      document.querySelectorAll('.screen').forEach(s=>s.style.display='none');
+      const el = document.getElementById(id);
+      if(el) el.style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // Render summary
+    function renderSummary(){
+      document.getElementById('score').textContent = data.collaborationScore;
+      document.getElementById('score-interpret').textContent = data.interpretation;
+      renderGauge('gauge', data.collaborationScore);
+    }
+
+    // Gauge render (semi-circle)
+    function renderGauge(id, value){
+      const svg = document.getElementById(id);
+      const w=220,h=120; svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+      svg.innerHTML = '';
+      const cx = w/2, cy = h, r = 80;
+      const start = Math.PI, end = 0; // semicircle
+      // background arc
+      const bg = document.createElementNS('http://www.w3.org/2000/svg','path');
+      const bgd = describeArc(cx,cy,r,180,0);
+      bg.setAttribute('d',bgd); bg.setAttribute('stroke','#E6EEF6'); bg.setAttribute('stroke-width','18'); bg.setAttribute('fill','none'); svg.appendChild(bg);
+      // colored gradient arc according to value
+      const pct = Math.max(0,Math.min(100,value))/100;
+      const angle = 180 - (180 * pct);
+      const arc = document.createElementNS('http://www.w3.org/2000/svg','path');
+      arc.setAttribute('d',describeArc(cx,cy,r,180,angle));
+      arc.setAttribute('stroke','url(#ggrad)'); arc.setAttribute('stroke-width','18'); arc.setAttribute('fill','none'); arc.setAttribute('stroke-linecap','round');
+      // defs
+      const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+      defs.innerHTML = `<linearGradient id="ggrad" x1="0" x2="1"><stop offset="0%" stop-color="${getComputedStyle(document.documentElement).getPropertyValue('--accent1').trim()}" /><stop offset="100%" stop-color="${getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim()}" /></linearGradient>`;
+      svg.appendChild(defs);
+      svg.appendChild(arc);
+      // needle
+      const needle = document.createElementNS('http://www.w3.org/2000/svg','line');
+      const needleAngle = 180 - (180 * pct);
+      const rad = (needleAngle)*Math.PI/180;
+      const nx = cx + Math.cos(rad)* (r-10);
+      const ny = cy + Math.sin(rad)* (r-10);
+      needle.setAttribute('x1',cx); needle.setAttribute('y1',cy);
+      needle.setAttribute('x2',nx); needle.setAttribute('y2',ny);
+      needle.setAttribute('stroke','#0F172A'); needle.setAttribute('stroke-width','3'); needle.setAttribute('stroke-linecap','round'); needle.setAttribute('opacity','0');
+      svg.appendChild(needle);
+      // center circle
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('r',6); c.setAttribute('fill','#0F172A'); svg.appendChild(c);
+      // animate needle
+      setTimeout(()=>{needle.setAttribute('opacity','1')},200);
+    }
+    // SVG arc helper
+    function polarToCartesian(cx, cy, r, angleDeg){
+      const angleRad = (angleDeg-90) * Math.PI / 180.0;
+      return {x: cx + (r * Math.cos(angleRad)), y: cy + (r * Math.sin(angleRad))};
+    }
+    function describeArc(cx, cy, r, startAngle, endAngle){
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
+      const d = [`M ${start.x} ${start.y}`, `A ${r} ${r} 0 ${largeArcFlag} 0 ${end.x} ${end.y}`].join(' ');
+      return d;
+    }
+
+    // Departments render
+    function renderDepartments(){
+      const wrap = document.getElementById('departments-chart'); wrap.innerHTML='';
+      const filter = +document.getElementById('sizeFilter').value;
+      const list = data.departments.filter(d=>d.size>=filter).sort((a,b)=>b.cross-a.cross);
+      list.forEach(d=>{
+        const row = document.createElement('div'); row.className='bar-row';
+        const lbl = document.createElement('div'); lbl.className='bar-label'; lbl.textContent=d.name;
+        const track = document.createElement('div'); track.className='bar-track';
+        const inner = document.createElement('div'); inner.className='bar-inner'; inner.style.width=d.internal+'%'; inner.style.background='linear-gradient(90deg,var(--accent1),var(--accent2))';
+        inner.style.transition='width .8s';
+        const next = document.createElement('div'); next.className='bar-next'; next.style.width=d.cross+'%'; next.style.background='rgba(96,165,250,0.85)'; next.style.left='0'; next.style.transform=`translateY(0)`; next.style.transition='width .8s';
+        track.appendChild(inner); track.appendChild(next);
+        const meta = document.createElement('div'); meta.style.width='78px'; meta.className='small muted'; meta.textContent=`Int ${d.internal}% / Cr ${d.cross}%`;
+        row.appendChild(lbl); row.appendChild(track); row.appendChild(meta);
+        wrap.appendChild(row);
+      });
+
+      // top & bottom
+      const sortedByCombined = [...data.departments].sort((a,b)=> (b.internal+b.cross)-(a.internal+a.cross));
+      const top2 = sortedByCombined.slice(0,2); const bot2 = sortedByCombined.slice(-2);
+      const topWrap = document.getElementById('top-performers'); topWrap.innerHTML=''; top2.forEach(t=>{const el=document.createElement('div');el.className='chip good';el.innerHTML=`<div style="width:10px;height:10px;border-radius:50%;background:${getColorByValue((t.internal+t.cross)/2)}"></div><div><strong>${t.name}</strong><div class='small muted'>Int ${t.internal}% / Cr ${t.cross}%</div></div>`;topWrap.appendChild(el)});
+      const botWrap = document.getElementById('bottom-performers'); botWrap.innerHTML=''; bot2.forEach(t=>{const el=document.createElement('div');el.className='chip bad';el.innerHTML=`<div style="width:10px;height:10px;border-radius:50%;background:${getColorByValue((t.internal+t.cross)/2)}"></div><div><strong>${t.name}</strong><div class='small muted'>Int ${t.internal}% / Cr ${t.cross}%</div></div>`;botWrap.appendChild(el)});
+    }
+
+    function getColorByValue(v){ if(v>=70) return 'var(--success)'; if(v>=45) return 'var(--warning)'; return 'var(--danger)'; }
+
+    // Network render
+    function renderNetwork(){
+      const wrap = document.getElementById('network-svg-wrap'); wrap.innerHTML='';
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS,'svg'); svg.setAttribute('width','100%'); svg.setAttribute('height','100%'); svg.setAttribute('viewBox','0 0 800 420');
+      // place nodes along a circle
+      const nodes = data.departments.map((d,i)=>({id:i,label:d.name,size:d.size,x:120+Math.cos(i/data.departments.length*2*Math.PI)*240,y:200+Math.sin(i/data.departments.length*2*Math.PI)*120}));
+      // draw edges for topPairs
+      data.topPairs.forEach(pair=>{
+        const aIdx = nodes.findIndex(n=>n.label===pair.a); const bIdx = nodes.findIndex(n=>n.label===pair.b);
+        if(aIdx>=0 && bIdx>=0){ const a=nodes[aIdx], b=nodes[bIdx]; const line = document.createElementNS(svgNS,'line'); line.setAttribute('x1',a.x); line.setAttribute('y1',a.y); line.setAttribute('x2',b.x); line.setAttribute('y2',b.y); line.setAttribute('stroke',getEdgeColor(pair.score)); line.setAttribute('stroke-width',Math.max(2, pair.score/30)); line.setAttribute('opacity','0.95'); svg.appendChild(line); }
+      });
+      // nodes
+      nodes.forEach(n=>{
+        const g = document.createElementNS(svgNS,'g');
+        const circ = document.createElementNS(svgNS,'circle'); circ.setAttribute('cx',n.x); circ.setAttribute('cy',n.y); circ.setAttribute('r',10+Math.log(n.size)); circ.setAttribute('fill','#fff'); circ.setAttribute('stroke','#CBD5E1'); circ.setAttribute('stroke-width','1.5');
+        const txt = document.createElementNS(svgNS,'text'); txt.setAttribute('x',n.x+ (n.x>400? -80: 18)); txt.setAttribute('y',n.y+6); txt.setAttribute('font-size','12'); txt.setAttribute('fill','#0F172A'); txt.textContent = n.label;
+        g.appendChild(circ); g.appendChild(txt); svg.appendChild(g);
+      });
+
+      wrap.appendChild(svg);
+
+      // pairs list
+      const pairsList = document.getElementById('pairs-list'); pairsList.innerHTML=''; data.topPairs.forEach(p=>{
+        const item = document.createElement('div'); item.className='pair-item'; item.innerHTML = `<div><strong>${p.a} ↔ ${p.b}</strong><div class='small muted'>Score ${p.score}</div></div><div style='width:120px'><div style='height:8px;background:#F1F8FF;border-radius:8px;overflow:hidden'><div style='width:${p.score}%;height:100%;background:${getEdgeColor(p.score)}'></div></div></div>`; pairsList.appendChild(item);
+      });
+
+      // no collab
+      const noWrap = document.getElementById('no-collab'); noWrap.innerHTML=''; data.noCollab.forEach(n=>{const li=document.createElement('li');li.textContent=n;noWrap.appendChild(li)});
+    }
+
+    function getEdgeColor(s){ if(s>80) return 'var(--success)'; if(s>=60) return 'var(--warning)'; return 'var(--danger)'; }
+    function playNetwork(){ const svg = document.querySelector('#network-svg-wrap svg'); if(!svg) return; svg.style.opacity=0; svg.animate([{opacity:0},{opacity:1}],{duration:800,fill:'forwards'}); }
+
+    // Pairs/Network small
+    function renderNetworkSmall(){ const wrap = document.getElementById('network-small'); wrap.innerHTML=''; const el=document.createElement('div'); el.style.height='220px'; el.style.display='flex'; el.style.alignItems='center'; el.style.justifyContent='center'; el.style.color='var(--muted)'; el.textContent='Network preview'; wrap.appendChild(el); }
+
+    // levels
+    function renderLevels(){ document.getElementById('levels-note').textContent = data.levels.note; document.getElementById('up-pct').textContent = data.levels.upwardPct + '%'; document.getElementById('lat-pct').textContent = data.levels.lateralPct + '%'; document.getElementById('down-pct').textContent = data.levels.downwardPct + '%'; }
+
+    // slide over
+    function openSlideOver(){ const s = document.getElementById('slideover'); s.style.transform='translateX(0)'; const list = document.getElementById('affected-list'); list.innerHTML=''; // fake mapping
+      const affected = data.departments.filter(d=>d.cross<40).slice(0,6);
+      affected.forEach(a=>{const el=document.createElement('div'); el.style.padding='10px 0'; el.innerHTML=`<strong>${a.name}</strong><div class='small muted'>Cross ${a.cross}% • Int ${a.internal}%</div>`; list.appendChild(el)});
+    }
+    function closeSlideOver(){ document.getElementById('slideover').style.transform='translateX(100%)'; }
+
+    // export stubs
+    function exportPDF(){ alert('Export PDF (stub) — use browser Print / Save as PDF'); }
+    function exportCSV(){ const csvRows=[]; csvRows.push(['Department','Internal','Cross','Size'].join(',')); data.departments.forEach(d=>csvRows.push([d.name,d.internal,d.cross,d.size].join(','))); const csv = csvRows.join('\n'); const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='departments.csv'; a.click(); URL.revokeObjectURL(url); }
+
+    // init
+    renderSummary(); renderDepartments(); renderNetwork(); renderLevels(); renderNetworkSmall();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
