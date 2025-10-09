@@ -1,444 +1,228 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8" />
-  <title>Case Study - Naan Mudhalvan</title>
-
-  <!-- Basic SEO -->
-  <!-- <title>Teja Praveen Alamanda – Senior Product Designer | UX/UI Case Studies</title> -->
-  <meta name="description"
-    content="Teja Praveen Alamanda's portfolio showcasing UX/UI case studies including Naan Mudhalvan, iTNT Hub, and Vitti Living. 4+ years experience designing B2B, B2C, and government platforms.">
-  <meta name="keywords"
-    content="Teja Praveen Alamanda, UX Designer, UI Designer, Product Designer, UX/UI Portfolio, Design Systems, Prototyping, Naan Mudhalvan, iTNT Hub, Vitti Living">
-
-  
-  <meta property="og:title" content="Teja Praveen Alamanda – Senior Product Designer | UX/UI Portfolio">
-  <meta property="og:description"
-    content="Explore Teja Praveen Alamanda's UX/UI case studies: Naan Mudhalvan (Govt. of Tamil Nadu), iTNT Hub, and Vitti Living. 4+ years of design expertise across B2B, B2C, and government platforms.">
-  <meta property="og:image" content="https://tejaalamanda.netlify.app/assets/projects/naan-mudhalvan.webp">
-  <meta property="og:url" content="https://tejaalamanda.netlify.app">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Teja Praveen Alamanda – Senior Product Designer">
-  
-  <!-- Favicon -->
-  <!-- <link rel="icon" href="/favicon.ico" type="image/x-icon"> -->
-
-
-
-
-
-
-
-  <meta name="description"
-    content="A motivated designer who loves crafting ambient digital experiences that improve people's daily lives by bridging the gap between design, business, and technology.">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <title>Naan Mudhalvan Platform</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta property="og:title" content="Naan Mudhalvan Platform" />
+  <meta property="og:image" content="/assets/mine/agrihitha_cover.webp" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/case-study.css">
-
-
+  <link rel="stylesheet" href="/css/case2.css">
+  <meta name="description" content="Naan Mudhalvan Platform Case Study" />
 </head>
 
+
 <body>
-  <header class="hero">
-    <a href="/index.html" class="back-button">
-      ← Back
-    </a>
-    <h1>Naan Mudhalvan</h1>
-    <span class="subtitle">FULL 18‑SECTION CASE STUDY</span>
+
+
+  <a href="#top" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+
+
+
+  <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
+    <div class="container-full-width middle-align w-container">
+      <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
+          loading="lazy" height="56"></a>
+      <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
+        <a href="/works" class="nav-link w-nav-link">Works</a>
+        <a href="/about" class="nav-link w-nav-link">Why Me ?</a>
+        <a href="/resources" class="nav-link w-nav-link">My Resources</a>
+        <a href="#contact" class="nav-link w-nav-link">Say hi !</a>
+      </nav>
+      <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
+    </div>
   </header>
 
-  <button class="mobile-nav-toggle" onclick="document.querySelector('.mobile-nav-modal').classList.toggle('show')">☰
-    Sections</button>
-  <div class="mobile-nav-modal">
-    <a href="#overview">1. Overview</a>
-    <a href="#context">2. Business Context</a>
-    <a href="#problem">3. Problem</a>
-    <a href="#role">4. Role</a>
-    <a href="#process">5. Process</a>
-    <a href="#research">6. Research Insights</a>
-    <a href="#persona">7. Persona</a>
-    <a href="#flows">8. User Flows</a>
-    <a href="#wireframes">9. Wireframes</a>
-    <a href="#decisions">10. Key Decisions</a>
-    <a href="#challenges">11. Challenges</a>
-    <a href="#impact">12. Impact</a>
-    <a href="#prototype">13. Prototype</a>
-    <a href="#gallery">14. Visual Gallery</a>
-    <a href="#learn">15. Learnings</a>
-    <a href="#journey">16. Journey Map</a>
-    <a href="#testing">17. Usability Testing</a>
-    <a href="#designsys">18. Design System</a>
-  </div>
 
-  <div class="layout">
-    <nav class="sidebar">
-      <a href="#overview" class="card-link"><span>Overview</span><img class="icon" src="/assets/18_sections/1.webp"
-          alt="" /></a>
-      <a href="#context" class="card-link"><span>Business Context</span><img class="icon"
-          src="https://placehold.co/80/0EA5E9/FFFFFF?text=2" alt="" /></a>
-      <a href="#problem" class="card-link"><span>Problem</span><img class="icon" src="/assets/18_sections/3.webp"
-          alt="" /></a>
-      <a href="#role" class="card-link"><span>Role</span><img class="icon" src="/assets/18_sections/4.webp" alt="" /></a>
-      <a href="#process" class="card-link"><span>Process</span><img class="icon"
-          src="https://placehold.co/80/10B981/FFFFFF?text=5" alt="" /></a>
-      <a href="#research" class="card-link"><span>Research Insights</span><img class="icon"
-          src="/assets/18_sections/6.webp" alt="" /></a>
-      <a href="#persona" class="card-link"><span>Persona</span><img class="icon" src="/assets/18_sections/7.webp"
-          alt="" /></a>
-      <a href="#flows" class="card-link"><span>User Flows</span><img class="icon" src="/assets/18_sections/8.webp"
-          alt="" /></a>
-      <a href="#wireframes" class="card-link"><span>Wireframes</span><img class="icon" src="/assets/18_sections/9.webp"
-          alt="" /></a>
-      <a href="#decisions" class="card-link"><span>Key Decisions</span><img class="icon"
-          src="/assets/18_sections/10.webp" alt="" /></a>
-      <a href="#challenges" class="card-link"><span>Challenges</span><img class="icon"
-          src="https://placehold.co/80/EC4899/FFFFFF?text=11" alt="" /></a>
-      <a href="#impact" class="card-link"><span>Impact & Results</span><img class="icon"
-          src="/assets/18_sections/12.webp" alt="" /></a>
-      <a href="#prototype" class="card-link"><span>Prototype</span><img class="icon" src="/assets/18_sections/13.webp"
-          alt="" /></a>
-      <a href="#gallery" class="card-link"><span>Visual Gallery</span><img class="icon" src="/assets/18_sections/14.webp"
-          alt="" /></a>
-      <a href="#learn" class="card-link"><span>Learnings</span><img class="icon" src="/assets/18_sections/15.webp"
-          alt="" /></a>
-      <a href="#journey" class="card-link"><span>Journey Map</span><img class="icon" src="/assets/18_sections/16.webp"
-          alt="" /></a>
-      <a href="#testing" class="card-link"><span>Usability Testing</span><img class="icon"
-          src="https://placehold.co/80/0EA5E9/FFFFFF?text=17" alt="" /></a>
-      <a href="#designsys" class="card-link"><span>Design System</span><img class="icon"
-          src="/assets/18_sections/18.webp" alt="" /></a>
-    </nav>
-    <main>
-
-
-
-      <section id="overview">
-        <h2 class="section-title">1· Project Overview</h2>
-
-        <div class="project-summary-grid">
-          <div><strong>Client:</strong><br> Tamil Nadu Skill Development Corporation (TNSDC)</div>
-          <div><strong>Role:</strong><br> Lead Product & UX Designer (End-to-End)</div>
-          <div><strong>Timeline:</strong><br> 3 months</div>
-          <div><strong>Team:</strong><br> Me (Lead Product Designer), 1 PM, 2 Devs, 1 QA, Govt Stakeholders</div>
-          <div><strong>Tools:</strong><br> Figma, Material Design, ClickUp</div>
-          <div><strong>Target Audience:</strong><br>18–30-year-old youth (urban + rural)</div>
-          <div><strong>Platform:</strong><br> Web + Mobile + Admin</div>
-          <div><strong>Languages:</strong><br> Tamil & English</div>
-          <div>
-            <p><strong>Project URL:</strong><br> <a href="https://www.naanmudhalvan.tn.gov.in/" target="_blank">View
-                Website</a></p>
-
-          </div>
-        </div>
-
-        <br>
-
-
-        <div class="project-insights">
-          <div>
-            <div class="insight-number pink">13.14+ lakh</div>
-            <div class="insight-label">students trained</div>
-          </div>
-          <div>
-            <div class="insight-number indigo">700+</div>
-            <div class="insight-label">colleges onboarded</div>
-          </div>
-          <div>
-            <div class="insight-number sky">200+</div>
-            <div class="insight-label">industry courses</div>
-          </div>
-          <div>
-            <div class="insight-number green">20,417+</div>
-            <div class="insight-label">faculty certified</div>
-          </div>
-        </div>
-
-
-      </section>
-
-
-      <section id="context">
-        <h2 class="section-title">2· Business Context & KPIs</h2>
-        <p>Tamil Nadu launched Naan Mudhalvan to upskill youth and increase employability.</p>
-        <br>
-        <ul class="bullets">
-
-          <li>✔ Skill 10+ lakh students per year</li>
-          <li>✔ Onboard 700+ colleges & 20,000 faculty</li>
-          <li>✔ Improve course completion rate: 37% → 60%+</li>
-          <li>✔ Increase student engagement: 20% → 50%</li>
-          <li>✔ Enable offline access for rural students</li>
-          <li>✔ Support multiple languages (Tamil, English)</li>
-        </ul>
-      </section>
-
-      <section id="problem">
-        <h2 class="section-title">3· Problem Statement</h2>
-        <p>Before Naan Mudhalvan, there was no single platform that helped Tamil Nadu’s youth explore careers, access
-          training, apply for internships, or get mentorship in one place. Students had to rely on scattered sources —
-          word-of-mouth, offline announcements, or third-party portals.</p>
-        <br>
-        <p><strong>Solution:</strong> <br>
-          A Unified skill development platform with career paths, 200+ courses, mentorship,
-          internships, and placement support.
-        </p>
-      </section>
-
-      <section id="role">
-        <h2 class="section-title">4· My Role & Responsibilities</h2>
-        <p>I was the only product designer on this large-scale public platform. I handled:</p>
-        <br>
-
-        <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size:16px;">
-          <thead>
-            <tr style="background:#f8f8f8;">
-              <th style="text-align:left; padding:10px; border-bottom:2px solid #ccc;">Detail</th>
-              <th style="text-align:left; padding:10px; border-bottom:2px solid #ccc;">My Role</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding:10px; border-bottom:1px solid #eee;">End-to-end Design</td>
-              <td style="padding:10px; border-bottom:1px solid #eee;">Mobile, web, admin & category panels</td>
-            </tr>
-            <tr>
-              <td style="padding:10px; border-bottom:1px solid #eee;">User Research</td>
-              <td style="padding:10px; border-bottom:1px solid #eee;">18 interviews, 210 survey responses</td>
-            </tr>
-            <tr>
-              <td style="padding:10px; border-bottom:1px solid #eee;">UX Architecture</td>
-              <td style="padding:10px; border-bottom:1px solid #eee;">IA, user flows, wireframes</td>
-            </tr>
-            <tr>
-              <td style="padding:10px; border-bottom:1px solid #eee;">UI Design</td>
-              <td style="padding:10px; border-bottom:1px solid #eee;">120+ high‑fidelity responsive screens</td>
-            </tr>
-            <tr>
-              <td style="padding:10px; border-bottom:1px solid #eee;">Prototyping</td>
-              <td style="padding:10px; border-bottom:1px solid #eee;">Interactive Figma prototypes across key flows</td>
-            </tr>
-            <tr>
-              <td style="padding:10px; border-bottom:1px solid #eee;">Design System</td>
-              <td style="padding:10px; border-bottom:1px solid #eee;">Tokenized components + reusable UI patterns</td>
-            </tr>
-            <tr>
-              <td style="padding:10px;">Testing & Sign‑off</td>
-              <td style="padding:10px;">Manual usability + accessibility; final design approvals</td>
-            </tr>
-          </tbody>
-        </table>
-
-
-
-
-        <br>
-        <p>Worked closely with developers, PM, API/backend teams, and government officials. We collaborated like a
-          family to deliver the platform under a tight deadline.</p>
-      </section>
-
-      <section id="process">
-        <h2 class="section-title">5· Design Process</h2><img src="https://placehold.co/800x350/png?text=Double+Diamond"
-          alt="Process diagram" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
-        <br>
-        <p>We followed an adaptive sprint model, aligned with backend and stakeholder cycles.</p>
-      </section>
-
-      <section id="research">
-        <h2 class="section-title">6· Research Insights</h2>
-        <blockquote>“I enrolled but couldn't tell which course mattered – the portal felt like a maze.”</blockquote>
-        <blockquote>“Videos buffer forever in my village hotspot … I just quit.”</blockquote>
-        <br>
-        <p><strong>Key Insights:</strong></p>
-        <ul class="bullets">
-          <br>
-          <li>Need for clear course pathways and recommendations</li>
-          <li>Importance of offline access and low-bandwidth solutions</li>
-          <li>Value of community support and peer learning</li>
-        </ul>
-      </section>
-
-      <section id="persona">
-        <h2 class="section-title">7· Proto‑Persona</h2><img src="https://placehold.co/600x400/png?text=Persona"
-          alt="Persona" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
-      </section>
-
-      <section id="flows">
-        <h2 class="section-title">8· User Flows</h2><img src="https://placehold.co/700x350/png?text=User+Flow"
-          alt="User flow" style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
-      </section>
-
-      <section id="wireframes">
-        <h2 class="section-title">9· Wireframes</h2>
-        <div class="gallery"><img src="https://placehold.co/400x300/png?text=Dashboard+Wire" alt="Wire 1" /><img
-            src="https://placehold.co/400x300/png?text=Course+Wire" alt="Wire 2" /></div>
-      </section>
-
-      <section id="decisions">
-        <h2 class="section-title">10· Key Design Decisions</h2>
-        <ul class="bullets">
-          <li>Progressive onboarding split KYC into micro‑steps</li>
-          <li>Adaptive dashboard recommends next‑step courses via skill‑gap algo</li>
-          <li>Employer verification badge surfaces trusted companies</li>
-          <li>Bandwidth‑aware player auto‑switches to 360p & PDF fallback</li>
-        </ul>
-      </section>
-
-      <section id="challenges">
-        <h2 class="section-title">11· Challenges & Solutions</h2>
-        <ul class="bullets">
-          <li>Huge scope, tight deadlines – <strong>120+ screens</strong> in under 6 weeks</li>
-          <li>Changing requirements from 4+ departments</li>
-          <li>Low bandwidth – used lazy loading and fallback assets</li>
-          <li>No dark mode – focused entirely on an accessible, light UI</li>
-          <li>Govt coordination – weekly reviews with Joint Director & IAS officers</li>
-          <li>Burnout risk – balanced quality with fast turnaround using team support</li>
-        </ul>
-      </section>
-
-      <section id="impact">
-        <h2 class="section-title">12· Impact & Results</h2>
-        <ul class="bullets">
-          <li>+42% increase in enrollments in first 90 days</li>
-          <li>Completion rate improved from 37% → 65%</li>
-          <li>315+ UPSC prelims cleared via the CSAT module</li>
-          <li>23 lakh+ users onboarded by 2024</li>
-          <li>₹8 Cr grant unlocked post-launch for scaling</li>
-        </ul>
-      </section>
-
-      <section id="prototype">
-        <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #ec4899;">13· Interactive
-          Prototype</h2>
-        <div style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px;">
-          <iframe title="Interactive Prototype" loading="lazy" allowfullscreen
-            style="width: 100%; height: 600px; border: none; border-radius: 12px;"
-            src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/cAMaoWzH1PoiFPcpEbScJb/Naan-Mudhalvan?page-id=98%3A9977&node-id=98-9984&p=f&viewport=399%2C239%2C0.03&t=BHX5mC1mFAU47e37-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=98%3A9984">
-          </iframe>
-        </div>
-      </section>
-
-
-      <section id="gallery">
-        <h2 class="section-title">14· Visual Gallery</h2>
-        <div class="gallery"><img src="https://placehold.co/400x300/png?text=Dashboard+HiFi" alt="Hi‑fi 1" /><img
-            src="https://placehold.co/400x300/png?text=Course+HiFi" alt="Hi‑fi 2" /><img
-            src="https://placehold.co/400x300/png?text=Mobile+Onboarding" alt="Hi‑fi 3" /></div>
-      </section>
-
-      <section id="learn">
-        <h2 class="section-title">15· What I Learned & Next Steps</h2>
-        <p>The project pushed me hard — and taught me even more. Here are my biggest takeaways from this journey.</p>
-        <br>
-
-        <ul class="bullets">
-          <li>Worked late nights and weekends to meet high-stakes deadlines</li>
-          <li>Improved time management, communication, and documentation</li>
-          <li>First time collaborating with IAS and top-level government officers</li>
-          <li>Learned to balance design quality with political, tech, and operational constraints</li>
-
-        </ul>
-      </section>
-
-      <section id="journey">
-        <h2 class="section-title">16· Empathy / Journey Map</h2><img
-          src="https://placehold.co/800x400/png?text=Journey+Map" alt="Journey map"
-          style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
-      </section>
-
-      <section id="testing">
-        <h2 class="section-title">17· Usability‑Test Findings</h2>
-        <p>Real feedback helped us improve clarity, reduce task time, and guide users more confidently across the
-          platform.</p>
-        <br>
-        <ul class="bullets">
-          <li>Progress bar redesign → task success ↑ 31 %</li>
-          <li>Filter moved to top tab → discoverability ↑ 48 %</li>
-          <li>Certificate download CTA → time on task ↓ 18 s</li>
-        </ul>
-      </section>
-
-      <section id="designsys">
-        <h2 class="section-title">18· Design‑System Tokens / Storybook</h2><img
-          src="https://placehold.co/800x400/png?text=Storybook" alt="Storybook"
-          style="width:100%;border-radius:1rem;box-shadow:var(--shadow)" />
-      </section>
-    </main>
-  </div>
-
-  
-  <footer>© <span id="year"></span> Teja Alamanda · Built with HTML/CSS</footer>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const sections = document.querySelectorAll('main section');
-      const sidebarLinks = document.querySelectorAll('.sidebar .card-link');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-modal a');
-      const mobileNav = document.querySelector('.mobile-nav-modal');
+    const menuButton = document.getElementById("menu-button");
+    const navMenu = document.getElementById("nav-menu");
 
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
+    menuButton.addEventListener("click", () => {
+      menuButton.classList.toggle("open"); // for hamburger animation
+      navMenu.classList.toggle("open");    // for showing nav links
+    });
 
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+  </script>
 
-            sidebarLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
 
-            mobileLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
-          }
-        });
-      }, {
-        threshold: 0.3,
-        rootMargin: '0px 0px -30% 0px'
-      });
 
-      sections.forEach(section => observer.observe(section));
+  <section class="breadcrumb-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/index.html">Home</a></li>
+        <li>&#8250;</li>
+        <li class="current-page">Naan Mudhalvan Platform Case Study</li>
+      </ol>
+    </nav>
+  </section>
 
-      // Force scroll to hash on load
-      if (window.location.hash) {
-        const target = document.querySelector(window.location.hash);
-        if (target) {
-          requestAnimationFrame(() => {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        }
+
+  <br>
+
+
+  <!-- HERO -->
+  <main>
+    <section class="hero section pt-80 pb-0">
+      <div class="container">
+        <img class="cs-cover-image" src="/assets/projects/case_studies/naanmudhalvan/naanmudhalvan_cover.webp"
+          alt="Naan Mudhalvan Platform" loading="lazy" />
+        <div class="mw-760">
+          <h1 class="cs-title" style="text-align: center;">Naan Mudhalvan Platform</h1>
+          <div class="divider"></div>
+        </div>
+      </div>
+    </section>
+
+   <section class="cta-section">
+  <div class="cta-banner">
+
+    <!-- CONTENT -->
+    <div class="case-study-content">
+
+      <h3>Project Overview</h3>
+      <p>
+        Naan Mudhalvan is a government-supported education initiative aimed at empowering students with career guidance, learning resources, and skill development programs. 
+        I designed the entire ecosystem from scratch, including the website, admin dashboards, internal panels, registration forms, and mobile app, creating a seamless experience for students, educators, and administrators.
+      </p>
+
+      <h3>Challenges / Pain Points</h3>
+      <ul>
+        <li>No unified platform; students and admins relied on multiple fragmented systems</li>
+        <li>Complex registration and data management workflows</li>
+        <li>Need for a responsive design across web and mobile</li>
+        <li>Admin and internal panels required scalability and intuitive navigation</li>
+      </ul>
+
+      <h3>Solution Summary</h3>
+      <p>
+        I developed an end-to-end solution from scratch, including:
+        a modern website for students, scalable admin and internal dashboards, and a mobile application for easy access to learning resources and career guidance. 
+        The interface is intuitive, responsive, and aligned with real operational workflows for students and educators.
+      </p>
+
+      <div class="case-study-footer">
+        <p>
+          <strong>Full Case Study:</strong> A detailed walkthrough of design research, workflows, and system improvements will be shared soon.
+        </p>
+        <button class="coming-soon-btn" disabled>Full Case Study Coming Soon</button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.coming-soon-btn {
+  margin-top: 1rem;
+  background: #e5e7eb;
+  color: #6b7280;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.8rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  cursor: not-allowed;
+  transition: background 0.3s ease;
+}
+
+.coming-soon-btn:hover {
+  background: #d1d5db;
+}
+</style>
+
+
+
+
+
+  </main>
+
+
+
+  <br>
+  <br>
+
+
+  <style>
+    .coming-soon-btn {
+      margin-top: 1rem;
+      background: #e5e7eb;
+      color: #6b7280;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1.8rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      cursor: not-allowed;
+      transition: background 0.3s ease;
+    }
+
+    .coming-soon-btn:hover {
+      background: #d1d5db;
+    }
+  </style>
+
+
+
+  <!-- ---------- 12. Footer ---------- -->
+
+  <footer class="section">
+    <div class="container section">
+      <div class="footer-holder footer">
+        <div class="footer-div">
+          <div class="social-wrapper">
+            <a class="social-link w-inline-block" target="_blank" href="https://www.linkedin.com/in/tejaalamanda/"><img
+                class="social-icon" height="32"
+                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
+                alt="LinkedIn"></a>
+
+            <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
+                class="social-icon" height="32"
+                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
+                alt="Instagram"></a>
+
+            <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
+                class="social-icon" height="32"
+                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
+                alt="Behance"></a>
+
+          </div>
+          <div class="reserved-rights">© Teja Praveen Alamanda. All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/casestudy.js"></script>
+
+
+  <script>
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+
+    // Show button after scrolling down 300px
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add('show');
+      } else {
+        scrollToTopBtn.classList.remove('show');
       }
+    });
 
-      // Handle link clicks with better timing
-      [...sidebarLinks, ...mobileLinks].forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetId = link.getAttribute('href');
-          const targetSection = document.querySelector(targetId);
-          if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
+    // Smooth scroll to top on click
+    scrollToTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
       });
-
-      // Initial visible section
-      if (sections.length > 0) {
-        sections[0].classList.add('visible');
-      }
-
-      // Auto-close mobile nav
-      mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          mobileNav.classList.remove('show');
-        });
-      });
-
-      document.getElementById('year').textContent = new Date().getFullYear();
     });
   </script>
 

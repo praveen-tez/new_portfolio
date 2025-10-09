@@ -10,7 +10,7 @@
             <h2 class="section-title">Past Projects</h2>
           </div>
 
-          <a href="/pages/works.html" class="view-all">
+          <a href="/pages/common/works.html" class="view-all">
             <h2 class="section-title">View All</h2>
             <i class='bx  bx-arrow-up-right-stroke' style="color: ff7448;"></i>
           </a>
