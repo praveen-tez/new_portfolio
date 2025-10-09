@@ -310,7 +310,20 @@
   align-items: center;
   height: 120px;
   /* fixed height for equal size */
+
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+
+
+.skills-v2-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #e639471d;
+}
+
+
+
 
 /* Hover effect with unique gradient per card */
 .skills-v2-card[data-color="1"]:hover {
@@ -412,6 +425,7 @@
   background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
  color: #1a1a1a;
 }
+
 
 
 

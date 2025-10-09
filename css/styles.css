@@ -2345,3 +2345,29 @@ select {
 
 
 
+
+
+
+
+
+/* Why Me Page */
+
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+
+.glow-img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glow-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(230,57,70,0.6);
+}
+
