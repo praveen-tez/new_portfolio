@@ -154,3 +154,15 @@ document.addEventListener('DOMContentLoaded', function () {
   }, 120));
 
 });
+
+
+
+
+// Too Tip Hover
+
+    const tooltip = document.querySelector('.cursor-tooltip');
+    document.addEventListener('mousemove', e => {
+      tooltip.style.top = e.clientY + 'px';
+      tooltip.style.left = e.clientX + 'px';
+    });
+

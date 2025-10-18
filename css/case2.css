@@ -32,6 +32,27 @@ body {
 
 
 
+
+
+
+/* Import OVO font (if using Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Ovo&display=swap');
+
+
+/* Apply OVO font only to numbers globally */
+@font-face {
+  font-family: "OVO-Numbers";
+  src: local("Ovo"), local("OVO"), url("https://fonts.googleapis.com/css2?family=Ovo&display=swap") format("woff2");
+  unicode-range: U+0030-0039; /* digits 0-9 */
+}
+
+/* Use OVO for digits while keeping normal text font */
+body {
+  font-family: "Syne", "OVO-Numbers", sans-serif;
+}
+
+
+
 /* layout helpers */
 .container {
     max-width: var(--max-width);
@@ -1802,3 +1823,55 @@ a {
     font-size: .875rem;
     color: #666;
 }
+
+
+
+
+
+
+/* case study pages */
+
+
+    .global-button3 {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: not-allowed;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      background: #e5e7eb;
+      color: #6b7280;
+      border: none;
+    }
+
+    .global-button3:hover {
+      background: #d1d5db;
+
+    }
+
+    .cursor-tooltip {
+      position: fixed;
+      top: 0;
+      left: 20;
+      transform: translate(10%, -30%);
+      padding: 5px 12px;
+      background: #11111128;
+      color: #1a1a1a;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+
+    .global-button3:hover~.cursor-tooltip {
+      opacity: 1;
+    }
