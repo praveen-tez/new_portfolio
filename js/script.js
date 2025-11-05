@@ -164,3 +164,25 @@ document.getElementById('contactForm').addEventListener('submit', function(event
     event.preventDefault();
   }
 });
+
+
+
+
+// Flip a card
+
+document.querySelectorAll('.card').forEach(card => {
+  const tooltip = document.createElement('div');
+  tooltip.className = 'cursor-tooltip';
+  tooltip.textContent = 'Click to flip';
+  card.appendChild(tooltip);
+
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    tooltip.style.left = e.clientX - rect.left + 15 + 'px';
+    tooltip.style.top = e.clientY - rect.top - 20 + 'px';
+  });
+
+  card.addEventListener('mouseenter', () => tooltip.style.opacity = 1);
+  card.addEventListener('mouseleave', () => tooltip.style.opacity = 0);
+});
+
