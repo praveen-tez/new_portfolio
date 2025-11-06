@@ -3116,6 +3116,11 @@ select {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
+.image-grid:has(img:nth-child(3):last-child) img:first-child {
+  grid-row: span 2;
+  object-fit: cover;
+}
+
 .text-block {
   flex: 1;
   min-width: 260px;
@@ -3138,6 +3143,7 @@ select {
 @media (max-width: 900px) {
   .text-content h1 {
     font-size: 1.9rem;
+    text-align: left;
   }
 }
 
@@ -3157,15 +3163,18 @@ select {
 
   .text-content h1 {
     font-size: 1.7rem;
+    text-align: left;
   }
 
   .text-block h3 {
     font-size: 1.2rem;
+    text-align: left;
   }
 
   .text-content,
   .text-block {
     max-width: 95%;
+    text-align: left;
   }
 
   .quote p {
