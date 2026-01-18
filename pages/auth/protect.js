@@ -17,7 +17,10 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 onAuthStateChanged(auth, (user) => {
-    if (!user) {
-        window.location.replace("/login.html");
-    }
+  if (!user) {
+    const currentPage = window.location.pathname;
+    window.location.replace(`/login.html?redirect=${currentPage}`);
+  }
 });
+
+

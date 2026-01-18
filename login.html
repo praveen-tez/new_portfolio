@@ -2,214 +2,217 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO -->
-  <title>Private Case Study Access | Teja Praveen Alamanda</title>
-  <meta name="description"
-    content="Private access for selected case studies by Teja Praveen Alamanda." />
+    <!-- SEO -->
+    <title>Private Case Study Access | Teja Praveen Alamanda</title>
+    <meta name="description" content="Private access for selected case studies by Teja Praveen Alamanda." />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Poppins', system-ui, sans-serif;
-    }
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, sans-serif;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #f8fafc, #eef2f7);
-      color: #0f172a;
-    }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8fafc, #eef2f7);
+            color: #0f172a;
+        }
 
-    /* Liquid background blobs */
-    body::before,
-    body::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle at 30% 30%, #ffbb0056, #e0f2fe);
-      filter: blur(80px);
-      opacity: 0.45;
-      z-index: 0;
-    }
+        /* Liquid background blobs */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle at 30% 30%, #ffbb0056, #e0f2fe);
+            filter: blur(80px);
+            opacity: 0.45;
+            z-index: 0;
+        }
 
-    body::after {
-      right: -120px;
-      bottom: -120px;
-      background: radial-gradient(circle at 70% 70%, #fbcfe8, #fdf2f8);
-    }
+        body::after {
+            right: -120px;
+            bottom: -120px;
+            background: radial-gradient(circle at 70% 70%, #fbcfe8, #fdf2f8);
+        }
 
-    .login-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 420px;
-      padding: 32px;
-    }
+        .login-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+        }
 
-    .login-card {
-      background: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border-radius: 24px;
-      padding: 40px 36px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow:
-        0 30px 60px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    }
+        .login-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-radius: 24px;
+            padding: 40px 36px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow:
+                0 30px 60px rgba(15, 23, 42, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
 
-    .lock {
-      font-size: 44px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
+        .lock {
+            font-size: 44px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
 
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 26px;
-      text-align: center;
-      margin-bottom: 6px;
-    }
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
 
-    p {
-      font-size: 14px;
-      color: #475569;
-      text-align: center;
-      margin-bottom: 28px;
-    }
+        p {
+            font-size: 14px;
+            color: #475569;
+            text-align: center;
+            margin-bottom: 28px;
+        }
 
-    label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #334155;
-      display: block;
-      margin-bottom: 6px;
-    }
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            display: block;
+            margin-bottom: 6px;
+        }
 
-    input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      background: rgba(255, 255, 255, 0.85);
-      color: #0f172a;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 20px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.85);
+            color: #0f172a;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 20px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
 
-    input::placeholder {
-      color: #94a3b8;
-    }
+        input::placeholder {
+            color: #94a3b8;
+        }
 
-    input:focus {
-      border-color: #ffbb00;
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
-    }
+        input:focus {
+            border-color: #ffbb00;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
 
-    button {
-      width: 100%;
-      padding: 14px;
-      border-radius: 16px;
-      border: none;
-      background-color: #e63946;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: none;
+            background-color: #e63946;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
 
-    button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 28px #ffbb0026;
-    }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px #ffbb0026;
+        }
 
-    .hint {
-      margin-top: 18px;
-      font-size: 12px;
-      color: #64748b;
-      text-align: center;
-    }
+        .hint {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+        }
 
-    @media (max-width: 480px) {
-      .login-card {
-        padding: 32px 24px;
-      }
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 24px;
+            }
 
-      h1 {
-        font-size: 22px;
-      }
-    }
-  </style>
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <div class="login-wrapper">
-    <div class="login-card">
-      <div class="lock">🔒</div>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="lock">🔒</div>
 
-      <h1>Private Case Study</h1>
-      <p>This content is protected. Access is provided on request.</p>
+            <h1>Private Case Study</h1>
+            <p>This content is protected. Access is provided on request.</p>
 
-      <label for="email">Email</label>
-      <input id="email" type="email" placeholder="you@example.com" />
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="your@example.com" />
 
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Enter password" />
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter password" />
 
-      <button onclick="login()">Access Case Study</button>
+            <button onclick="login()">Access Case Study</button>
 
-      <div class="hint">
-        Don’t have access? 
-        <a href="/pages/common/contact.html">Please request it.</a>
-      </div>
+            <div class="hint">
+                Don’t have access?
+                <a href="/pages/common/contact.html">Please request it.</a>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- Firebase Login -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    <!-- Firebase Login -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyC8-PpoQaeRw9MeHcJcnYGkh7AkQk8jEeg",
-    authDomain: "uxi-portfolio.firebaseapp.com",
-    projectId: "uxi-portfolio",
-    storageBucket: "uxi-portfolio.firebasestorage.app",
-    messagingSenderId: "824788318524",
-    appId: "1:824788318524:web:f230f1c0cc073c1095c639",
-    measurementId: "G-VPN4HTEK3Z"
-    };
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8-PpoQaeRw9MeHcJcnYGkh7AkQk8jEeg",
+            authDomain: "uxi-portfolio.firebaseapp.com",
+            projectId: "uxi-portfolio",
+            storageBucket: "uxi-portfolio.firebasestorage.app",
+            messagingSenderId: "824788318524",
+            appId: "1:824788318524:web:f230f1c0cc073c1095c639",
+            measurementId: "G-VPN4HTEK3Z"
+        };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
 
-    window.login = function () {
-      signInWithEmailAndPassword(auth, email.value, password.value)
-        .then(() => {
-          window.location.href = "/case-studies/";
-        })
-        .catch(() => {
-          alert("Invalid email or password");
-        });
-    };
-  </script>
+        window.login = function () {
+            signInWithEmailAndPassword(auth, email.value, password.value)
+                .then(() => {
+                    const params = new URLSearchParams(window.location.search);
+                    const redirectUrl = params.get("redirect") || "/";
+                    window.location.href = redirectUrl;
+                })
+                .catch(() => {
+                    alert("Invalid email or password");
+                });
+        };
+
+    </script>
 
 </body>
+
 </html>
