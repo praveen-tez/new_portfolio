@@ -19,7 +19,7 @@ const auth = getAuth(app);
 onAuthStateChanged(auth, (user) => {
   if (!user) {
     const currentPage = window.location.pathname;
-    window.location.replace(`/pages/login.html?redirect=${currentPage}`);
+    window.location.replace(`/login.html?redirect=${currentPage}`);
   }
 });
 
