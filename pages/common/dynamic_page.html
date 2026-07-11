@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/css/pages.css" />
+{% endblock %}
+
+{% block content %}
+<section class="">
+      <div class="container section">
+
+        <div class="aboutcontainer">
+          
+          {% if page.profile_image_url %}
+          <div class="image-card">
+            <div class="relative-container" style="flex-shrink: 10; position: relative;">
+              <img class="meditation-memoji floating" src="{{ page.profile_image_url }}" alt="{{ page.title }}"
+                style="max-width:300px; border-radius:12px;">
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="text-content">
+            {% if page.heading %}
+            <h1>{{ page.heading|safe }}</h1>
+            {% endif %}
+            
+            <div class="body-text">
+              {{ page.content|linebreaks }}
+            </div>
+          </div>
+        </div>
+
+        {% if page.quote %}
+        <div class="quote">
+          <p>{{ page.quote|safe }}</p>
+        </div>
+        {% endif %}
+
+        <br>
+        <br>
+
+      </div>
+    </section>
+
+{% endblock %}

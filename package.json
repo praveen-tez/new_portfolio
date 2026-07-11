@@ -1,0 +1,30 @@
+{
+  "name": "new_portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./css/input.css -o ./css/tailwind.css",
+    "watch:css": "npx @tailwindcss/cli -i ./css/input.css -o ./css/tailwind.css --watch",
+    "dev": "echo \"\n🚀 SUCCESS! Your site is live at: http://localhost:8000/\n\" && concurrently \"npm run watch:css\" \"source venv/bin/activate && python manage.py runserver\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/praveen-tez/new_portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/praveen-tez/new_portfolio/issues"
+  },
+  "homepage": "https://github.com/praveen-tez/new_portfolio#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.2",
+    "autoprefixer": "^10.5.2",
+    "concurrently": "^10.0.3",
+    "postcss": "^8.5.16",
+    "tailwindcss": "^4.3.2"
+  }
+}

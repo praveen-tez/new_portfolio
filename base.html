@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>{% block title %}Teja Praveen Alamanda | Senior UX/UI & Product Designer Portfolio{% endblock %}</title>
+    <meta name="description"
+        content="I am a Senior UX/UI & Product Designer focused on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while delivering measurable value to users." />
+    
+    <meta name="keywords"
+        content="Teja Praveen Alamanda, Teja Alamanda, Praveen Tej, Praveen Tez, UX Designer, UI UX Designer, Product Designer, Teja Alamanda Portfolio, Teja Praveen Alamanda Portfolio, UX Design Case Studies">
+    <meta name="author" content="Teja Praveen Alamanda">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Teja Praveen Portfolio" />
+    <meta property="og:description" content="UI/UX & Product Designer | 18+ Products Shipped | Gov, B2B, B2C" />
+    <meta property="og:image" content="/assets/logos/TA Logo_Black.webp" />
+    <meta property="og:url" content="https://tejaalamanda.netlify.app" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.boxicons.com/fonts/basic/boxicons.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Phone input -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.min.css" />
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="/css/styles.css?v=10" />
+
+    <!-- Google tag (gtag.js) - single instance -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WPHQTTNLNE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-WPHQTTNLNE');
+    </script>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="body">
+    <!-- ========== Navbar ========== -->
+    <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
+        <div class="container-full-width middle-align w-container">
+            <a href="/" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
+                    loading="lazy" height="56"></a>
+            <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
+                <a href="/works/" class="nav-link w-nav-link">Works</a>
+                <a href="/about/" class="nav-link w-nav-link">About</a>
+                <a href="/assets/Teja_Alamanda_Product_Designer_Resume.pdf" target="_blank"
+                    class="nav-link w-nav-link">Resume</a>
+                <a href="/coming-soon/" class="nav-link w-nav-link">Hackathons</a>
+                <a href="/resources/" class="nav-link w-nav-link">Resources</a>
+                <a href="/contact/" class="nav-link w-nav-link">Say hi !</a>
+            </nav>
+            <a href="/about/" class="mobile-avatar-link" id="mobile-avatar">
+                <img src="/assets/mine/raw.webp" alt="Avatar" class="avatar-img">
+            </a>
+            <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
+        </div>
+    </header>
+
+    <!-- Mobile menu toggle -->
+    <script>
+        const menuButton = document.getElementById('menu-button');
+        const navMenu = document.getElementById('nav-menu');
+        if (menuButton && navMenu) {
+            menuButton.addEventListener('click', () => {
+                menuButton.classList.toggle('open');
+                navMenu.classList.toggle('open');
+            });
+        }
+    </script>
+
+    <main class="smoothscroll-wrapper">
+        {% block content %}
+        {% endblock %}
+        
+        <!-- ========== Footer ========== -->
+        <footer class="section">
+            <div class="container section">
+                <div class="footer-holder footer">
+                    <div class="footer-div">
+                        <div class="social-wrapper">
+                            <a class="social-link w-inline-block" target="_blank"
+                                href="https://www.linkedin.com/in/tejaalamanda/">
+                                <img class="social-icon" height="32"
+                                    src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
+                                    alt="LinkedIn Profile" />
+                            </a>
+                            <a class="social-link w-inline-block" target="_blank"
+                                href="https://www.instagram.com/praveen_tezz/">
+                                <img class="social-icon" height="32"
+                                    src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
+                                    alt="Instagram Profile" />
+                            </a>
+                            <a class="social-link w-inline-block" target="_blank"
+                                href="https://www.behance.net/mister_tej">
+                                <img class="social-icon" height="32"
+                                    src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
+                                    alt="Behance Portfolio" />
+                            </a>
+                        </div>
+                        <div class="reserved-rights">© Teja Praveen Alamanda — Designed with passion, built with
+                            purpose.</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="legal-links-container" style="text-align: center; padding: 0 0 20px 0;">
+            <div class="legal-links" style="display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                <a href="/blogs/" style="color: rgba(26, 26, 26, 0.7); text-decoration: none; font-size: 14px; transition: color 0.2s ease;">Blogs</a>
+                <span style="color: rgba(26, 26, 26, 0.3); font-size: 12px;">•</span>
+                <a href="/privacy-policy/" style="color: rgba(26, 26, 26, 0.7); text-decoration: none; font-size: 14px; transition: color 0.2s ease;">Privacy Policy</a>
+                <span style="color: rgba(26, 26, 26, 0.3); font-size: 12px;">•</span>
+                <a href="/terms/" style="color: rgba(26, 26, 26, 0.7); text-decoration: none; font-size: 14px; transition: color 0.2s ease;">Terms & Conditions</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== Mobile Bottom Navigation ========== -->
+    <nav class="mobile-bottom-nav">
+        {% for link in mobile_nav_links|slice:":4" %}
+        <a href="{{ link.url }}" class="bottom-nav-item">
+            <i class="{{ link.icon_class }}"></i>
+            <span>{{ link.name }}</span>
+        </a>
+        {% endfor %}
+        
+        {% if mobile_nav_links|length > 4 %}
+        <div class="bottom-nav-item" id="more-nav-button" onclick="document.getElementById('mobile-more-menu').classList.add('active')">
+            <i class="bx bx-menu"></i>
+            <span>More</span>
+        </div>
+        {% endif %}
+    </nav>
+
+    <!-- Mobile More Menu (Bottom Sheet) -->
+    <div id="mobile-more-menu" class="mobile-more-sheet">
+        <div class="more-sheet-overlay" onclick="document.getElementById('mobile-more-menu').classList.remove('active')"></div>
+        <div class="more-sheet-content">
+            <div class="more-sheet-header">
+                <h3>More Links</h3>
+                <i class="bx bx-x close-more" onclick="document.getElementById('mobile-more-menu').classList.remove('active')"></i>
+            </div>
+            <div class="more-sheet-links">
+                {% for link in mobile_nav_links|slice:"4:" %}
+                <a href="{{ link.url }}" class="more-sheet-item">
+                    <i class="{{ link.icon_class }}"></i>
+                    <span>{{ link.name }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Scripts ========== -->
+
+    <!-- Vendor libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
+    <script src="https://unpkg.com/lottie-web@latest/build/player/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
+
+    <!-- Site JS -->
+    <script src="/js/script.js?v=3"></script>
+    <script src="/js/ux-enhancements.js?v=3"></script>
+
+    {% block extra_scripts %}
+    {% endblock %}
+</body>
+</html>

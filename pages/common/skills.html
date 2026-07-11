@@ -1,85 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- SEO Title -->
-  <title>Teja Praveen Alamanda | Senior UX/UI & Product Designer Portfolio</title>
-
-  <!-- SEO Meta Description -->
-  <meta name="description"
-    content="I am a Senior UX/UI & Product Designer focused on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while delivering measurable value to users.">
-
-
-
-
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/utils.js"></script>
-
-
-  <link rel="stylesheet" href="/css/styles.css">
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WPHQTTNLNE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-WPHQTTNLNE');
-  </script>
-
-
-</head>
-
-
-<body class="body">
-
-  <!-- ---------- 5. Navbar ---------- -->
-  <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
-        <div class="container-full-width middle-align w-container">
-            <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
-                    loading="lazy" height="56"></a>
-            <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
-                <a href="/works" class="nav-link w-nav-link">Works</a>
-                <a href="/about" class="nav-link w-nav-link">About</a>
-                <a href="/assets/Teja_Alamanda_Product_Designer_Resume.pdf" target="_blank"
-                    class="nav-link w-nav-link">Resume</a>
-                <a href="/resources" class="nav-link w-nav-link">My Resources</a>
-                  <a href="/contact" class="nav-link w-nav-link">Say hi !</a>
-            </nav>
-            <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
-        </div>
-    </header>
-
-
-
-  <script>
-    const menuButton = document.getElementById("menu-button");
-    const navMenu = document.getElementById("nav-menu");
-
-    menuButton.addEventListener("click", () => {
-      menuButton.classList.toggle("open"); // for hamburger animation
-      navMenu.classList.toggle("open");    // for showing nav links
-    });
-
-  </script>
-
-
-  <main class="smoothscroll-wrapper">
-
-    <header class="hero"
+{% block content %}
+<header class="hero"
       style="background-image: linear-gradient(216deg, rgba(77, 77, 77, 0.05) 0%, rgba(77, 77, 77, 0.05) 25%, rgba(42, 42, 42, 0.05) 25%, rgba(42, 42, 42, 0.05) 38%, rgba(223, 223, 223, 0.05) 38%, rgba(223, 223, 223, 0.05) 75%, rgba(36, 36, 36, 0.05) 75%, rgba(36, 36, 36, 0.05) 100%), linear-gradient(44deg, rgba(128, 128, 128, 0.05) 0%, rgba(128, 128, 128, 0.05) 34%, rgba(212, 212, 212, 0.05) 34%, rgba(212, 212, 212, 0.05) 57%, rgba(25, 25, 25, 0.05) 57%, rgba(25, 25, 25, 0.05) 89%, rgba(135, 135, 135, 0.05) 89%, rgba(135, 135, 135, 0.05) 100%), linear-gradient(241deg, rgba(55, 55, 55, 0.05) 0%, rgba(55, 55, 55, 0.05) 14%, rgba(209, 209, 209, 0.05) 14%, rgba(209, 209, 209, 0.05) 60%, rgba(245, 245, 245, 0.05) 60%, rgba(245, 245, 245, 0.05) 69%, rgba(164, 164, 164, 0.05) 69%, rgba(164, 164, 164, 0.05) 100%), linear-gradient(249deg, rgba(248, 248, 248, 0.05) 0%, rgba(248, 248, 248, 0.05) 32%, rgba(148, 148, 148, 0.05) 32%, rgba(148, 148, 148, 0.05) 35%, rgba(202, 202, 202, 0.05) 35%, rgba(202, 202, 202, 0.05) 51%, rgba(181, 181, 181, 0.05) 51%, rgba(181, 181, 181, 0.05) 100%), linear-gradient(92deg, hsl(214, 0%, 11%), hsl(214, 0%, 11%));">
       <!-- <a href="/index.html" class="back-button">← Back</a> -->
       <h1 style="color: #fff;">Skills & Tools</h1>
@@ -389,42 +311,8 @@
 
 
     <!-- ---------- 12. Footer ---------- -->
-    <footer class="section">
-      <div class="container section">
-        <div class="footer-holder footer">
-          <div class="footer-div">
-            <div class="social-wrapper">
-              <a class="social-link w-inline-block" target="_blank"
-                href="https://www.linkedin.com/in/tejaalamanda/"><img class="social-icon" height="32"
-                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
-                  alt="LinkedIn"></a>
+{% endblock %}
 
-              <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
-                  class="social-icon" height="32"
-                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
-                  alt="Instagram"></a>
-
-              <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
-                  class="social-icon" height="32"
-                  src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
-                  alt="Behance"></a>
-
-            </div>
-            <div class="reserved-rights">© Teja Praveen Alamanda. With passion & purpose.</div>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-  </main>
-
-  <!-- ▸ Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
-  <script src="/js/script.js"></script>
-  <script src="/js/blocker.js"></script>
-
-
-
-</body>
-
-</html>
+{% block extra_scripts %}
+<script src="/js/blocker.js"></script>
+{% endblock %}

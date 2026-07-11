@@ -1,82 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- SEO -->
-    <title>Teja Praveen Alamanda | Senior UX/UI & Product Designer Portfolio</title>
-    <meta name="description"
-        content="I am a Senior UX/UI & Product Designer focused on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while delivering measurable value to users." />
-
-    <!-- Open Graph / Twitter -->
-    <meta property="og:title" content="Teja Praveen Portfolio" />
-    <meta property="og:description" content="UI/UX & Product Designer | 18+ Products Shipped | Gov, B2B, B2C" />
-    <meta property="og:image" content="/assets/logos/TA Logo_Black.webp" />
-    <meta property="og:url" content="https://tejaalamanda.netlify.app" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet" />
-    <link href="https://cdn.boxicons.com/fonts/basic/boxicons.min.css" rel="stylesheet" />
-
-    <!-- Phone input -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.min.css" />
-
-    <!-- Site CSS -->
-    <link rel="stylesheet" href="/css/styles.css" />
-
-    <!-- Google tag (gtag.js) - single instance -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WPHQTTNLNE"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-WPHQTTNLNE');
-    </script>
-</head>
-
-<body class="body">
-    <!-- ========== Navbar ========== -->
-
-    <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
-        <div class="container-full-width middle-align w-container">
-            <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
-                    loading="lazy" height="56"></a>
-            <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
-                <a href="/works" class="nav-link w-nav-link">Works</a>
-                <a href="/about" class="nav-link w-nav-link">About</a>
-                <a href="/assets/Teja_Alamanda_Product_Designer_Resume.pdf" target="_blank"
-                    class="nav-link w-nav-link">Resume</a>
-                <a href="/resources" class="nav-link w-nav-link">My Resources</a>
-                <a href="/contact" class="nav-link w-nav-link">Say hi !</a>
-            </nav>
-            <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
-        </div>
-    </header>
-
-
-    <!-- Mobile menu toggle -->
-    <script>
-        const menuButton = document.getElementById('menu-button');
-        const navMenu = document.getElementById('nav-menu');
-        if (menuButton && navMenu) {
-            menuButton.addEventListener('click', () => {
-                menuButton.classList.toggle('open');
-                navMenu.classList.toggle('open');
-            });
-        }
-    </script>
-
-    <main class="smoothscroll-wrapper">
-
-        <section class="contact-page"
+{% block content %}
+<section class="contact-page"
             style="background-image: url('/assets/mine/gridbg.png'); background-size: cover; background-position: center;">
             <div class="contact-wrapper">
 
@@ -101,8 +26,8 @@
                     <p style="margin-bottom: 20px;">Have a project in mind or just want to say hi? I’d love to hear from
                         you.</p>
 
-                    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"
-                        action="/pages/common/thank-you.html" id="contactForm" novalidate>
+                    <form method="POST" action="{% url 'contact' %}" id="contactForm" novalidate>
+                        {% csrf_token %}
                         <input type="hidden" name="form-name" value="contact" />
                         <input type="hidden" name="bot-field" />
 
@@ -111,12 +36,14 @@
                                 <label for="name">Full Name</label>
                                 <input type="text" name="name" id="name" class="input-field" placeholder="Your Name"
                                     required />
+                                <span class="error-message" id="nameError" style="color: red; font-size: 12px; margin-top: 5px; display: block;"></span>
                             </div>
 
                             <div class="input-group">
                                 <label for="email">Email</label>
                                 <input type="email" name="email" id="email" class="input-field"
                                     placeholder="you@example.com" required />
+                                <span class="error-message" id="emailError" style="color: red; font-size: 12px; margin-top: 5px; display: block;"></span>
                             </div>
                         </div>
 
@@ -124,6 +51,7 @@
                             <label for="phone">Phone Number</label>
                             <input type="tel" name="phone" id="phone" class="input-field" placeholder="9876543210"
                                 required pattern="^[0-9]{7,15}$" />
+                            <span class="error-message" id="phoneError" style="color: red; font-size: 12px; margin-top: 5px; display: block;"></span>
                         </div>
 
                         <br>
@@ -131,6 +59,7 @@
                             <label for="message">Message</label>
                             <textarea name="message" id="message" class="input-field"
                                 placeholder="Tell me a bit about your idea or project..." required></textarea>
+                            <span class="error-message" id="messageError" style="color: red; font-size: 12px; margin-top: 5px; display: block;"></span>
                         </div>
 
                         <button type="submit" class="global-button2" style="margin-top: 20px; border: none;">
@@ -378,57 +307,10 @@
                 }
             }
         </style>
+{% endblock %}
 
-
-
-
-
-        <!-- ========== Footer ========== -->
-        <footer class="section">
-            <div class="container section">
-                <div class="footer-holder footer">
-                    <div class="footer-div">
-                        <div class="social-wrapper">
-                            <a class="social-link w-inline-block" target="_blank"
-                                href="https://www.linkedin.com/in/tejaalamanda/">
-                                <img class="social-icon" height="32"
-                                    src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
-                                    alt="LinkedIn Profile" />
-                            </a>
-                            <a class="social-link w-inline-block" target="_blank"
-                                href="https://www.instagram.com/praveen_tezz/">
-                                <img class="social-icon" height="32"
-                                    src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
-                                    alt="Instagram Profile" />
-                            </a>
-                            <a class="social-link w-inline-block" target="_blank"
-                                href="https://www.behance.net/mister_tej">
-                                <img class="social-icon" height="32"
-                                    src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
-                                    alt="Behance Portfolio" />
-                            </a>
-                        </div>
-                        <div class="reserved-rights">© Teja Praveen Alamanda — Designed with passion, built with
-                            purpose.</div>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-
-    </main>
-
-    <!-- ========== Scripts ========== -->
-
-    <!-- Vendor libs -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
-    <script src="https://unpkg.com/lottie-web@latest/build/player/lottie.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
-
-    <!-- Site JS -->
-    <script src="/js/script.js"></script>
-
-    <!-- Button hover (null-safe) -->
+{% block extra_scripts %}
+<!-- Button hover (null-safe) -->
     <script>
         const hoverBtn = document.querySelector('.global-button');
         if (hoverBtn) {
@@ -441,7 +323,6 @@
             });
         }
     </script>
-
     <!-- Stats Intersection Counter -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -454,10 +335,8 @@
                             const fullText = target.dataset.final || target.textContent;
                             const numberPart = parseInt(fullText.replace(/[^\d]/g, ''), 10) || 0;
                             const suffix = fullText.replace(/\d+/g, '');
-
                             const duration = 2000;
                             const startTime = Date.now();
-
                             const animate = () => {
                                 const elapsed = Date.now() - startTime;
                                 const progress = Math.min(elapsed / duration, 1);
@@ -465,7 +344,6 @@
                                 target.textContent = value + suffix;
                                 if (progress < 1) requestAnimationFrame(animate);
                             };
-
                             animate();
                             observer.unobserve(target);
                         }
@@ -476,12 +354,10 @@
             statElements.forEach((el) => observer.observe(el));
         });
     </script>
-
     <!-- Hero Canvas Particles -->
     <script>
         const canvas = document.getElementById('hero-particles');
         const ctx = canvas.getContext('2d');
-
         // Config
         const particleCount = 12;
         const particleOpacity = 0.15;
@@ -491,14 +367,12 @@
             `rgba(255,255,255,${particleOpacity})`,
         ];
         const shapes = ['circle', 'square', 'triangle', 'line', 'hexagon', 'pentagon', 'star'];
-
         function resizeCanvas() {
             canvas.width = canvas.offsetWidth;
             canvas.height = canvas.offsetHeight;
         }
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
-
         const particles = [];
         for (let i = 0; i < particleCount; i++) {
             particles.push({
@@ -513,7 +387,6 @@
                 rotationSpeed: (Math.random() - 0.5) * 0.02,
             });
         }
-
         function drawShape(p) {
             ctx.save();
             ctx.translate(p.x, p.y);
@@ -521,7 +394,6 @@
             ctx.fillStyle = p.color;
             ctx.strokeStyle = p.color;
             ctx.lineWidth = 1.2;
-
             switch (p.shape) {
                 case 'circle':
                     ctx.beginPath();
@@ -573,10 +445,8 @@
                     ctx.fill();
                     break;
             }
-
             ctx.restore();
         }
-
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (const p of particles) {
@@ -584,7 +454,6 @@
                 p.x += p.dx;
                 p.y += p.dy;
                 p.rotation += p.rotationSpeed;
-
                 if (p.x < 0) p.x = canvas.width;
                 if (p.x > canvas.width) p.x = 0;
                 if (p.y < 0) p.y = canvas.height;
@@ -594,7 +463,6 @@
         }
         animate();
     </script>
-
     <!-- Lottie crossfade player (JSON preloading + loop) -->
     <script>
         (async () => {
@@ -604,12 +472,9 @@
                 'assets/videos/3_web_screens.json',
                 'assets/videos/4_Cascading-mobile.json',
             ];
-
             const layers = [document.getElementById('layer0'), document.getElementById('layer1')].filter(Boolean);
             const loader = document.getElementById('loader');
-
             if (!layers.length) return; // No layers present on this page build
-
             const jsons = await Promise.all(
                 files.map(async (url) => {
                     const res = await fetch(url);
@@ -617,7 +482,6 @@
                     return res.json();
                 })
             );
-
             function createAnim(container, animationData) {
                 const anim = lottie.loadAnimation({
                     container,
@@ -634,17 +498,13 @@
                     });
                 });
             }
-
             let currentIndex = 0;
             let activeLayer = 0;
             let anims = [null, null];
-
             anims[0] = await createAnim(layers[0], jsons[0]);
             anims[1] = await createAnim(layers[1], jsons[1]);
-
             if (loader) loader.style.display = 'none';
             layers[0].classList.add('active');
-
             function playActive() {
                 const anim = anims[activeLayer];
                 anim.play();
@@ -654,33 +514,25 @@
                 };
                 anim.addEventListener('complete', completed);
             }
-
             async function goToNext() {
                 const nextIndex = (currentIndex + 1) % jsons.length;
                 const nextLayer = 1 - activeLayer;
-
                 if (anims[nextLayer]) {
                     try { anims[nextLayer].destroy(); } catch (_) { }
                     layers[nextLayer].innerHTML = '';
                     anims[nextLayer] = null;
                 }
-
                 anims[nextLayer] = await createAnim(layers[nextLayer], jsons[nextIndex]);
-
                 layers[nextLayer].classList.add('active');
                 layers[activeLayer].classList.remove('active');
-
                 currentIndex = nextIndex;
                 activeLayer = nextLayer;
-
                 playActive();
-
                 const preloadIndex = (currentIndex + 1) * 1 % jsons.length;
                 const preloadLayer = 1 - activeLayer;
                 if (anims[preloadLayer]) { try { anims[preloadLayer].destroy(); } catch (_) { } layers[preloadLayer].innerHTML = ''; anims[preloadLayer] = null; }
                 anims[preloadLayer] = await createAnim(layers[preloadLayer], jsons[preloadIndex]);
             }
-
             playActive();
         })().catch((err) => {
             console.error(err);
@@ -688,7 +540,6 @@
             if (loader) loader.textContent = 'Error loading animations: ' + (err.message || err);
         });
     </script>
-
     <!-- Stacked Cards scroll behavior -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -698,40 +549,30 @@
             const SCALE_DECREMENT = 0.04;
             const SCROLL_TRANSITION_DISTANCE = 320;
             const NUM_CARDS = cards.length;
-
             cards.forEach((card, index) => { card.style.zIndex = index + 1; });
-
             const handleScroll = () => {
                 if (window.innerWidth < 992) return;
-
                 const section = document.querySelector('.stacked-card-section');
                 if (!section) return;
-
                 const sectionTop = section.offsetTop;
                 const currentScrollY = window.scrollY;
-
                 cards.forEach((card, index) => {
                     const reverseIndex = NUM_CARDS - 1 - index;
                     const cardScrollStart = sectionTop + reverseIndex * SCROLL_TRANSITION_DISTANCE;
-
                     let translateY = 0;
                     let scale = 1;
-
                     if (currentScrollY > cardScrollStart - STICKY_TOP) {
                         const progress = Math.min(1, (currentScrollY - (cardScrollStart - STICKY_TOP)) / SCROLL_TRANSITION_DISTANCE);
                         translateY = -progress * STACK_HEIGHT * reverseIndex;
                         scale = 1 - progress * SCALE_DECREMENT * reverseIndex;
                     }
-
                     card.style.transform = `translateY(${translateY}px) scale(${scale})`;
                 });
             };
-
             window.addEventListener('scroll', handleScroll, { passive: true });
             handleScroll();
         });
     </script>
-
     <!-- Expertise hover (kept in case cards exist in CSS/DOM) -->
     <script>
         document.querySelectorAll('.expertise-card, .expertise-cta').forEach((card) => {
@@ -742,13 +583,11 @@
             });
         });
     </script>
-
     <!-- Flip Cards tilt + flip -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const cards = document.querySelectorAll('.card');
             const MAX_ROTATION = 8;
-
             cards.forEach((card) => {
                 card.addEventListener('mousemove', (e) => {
                     const rect = card.getBoundingClientRect();
@@ -761,12 +600,10 @@
                     card.style.setProperty('--rotateX', `${rotateX}deg`);
                     card.style.setProperty('--rotateY', `${rotateY}deg`);
                 });
-
                 card.addEventListener('mouseleave', () => {
                     card.style.setProperty('--rotateX', '0deg');
                     card.style.setProperty('--rotateY', '0deg');
                 });
-
                 if (card.classList.contains('card-flippable')) {
                     card.addEventListener('click', () => {
                         card.classList.toggle('flipped');
@@ -775,14 +612,12 @@
             });
         });
     </script>
-
     <!-- Contact modal open/close + phone intl init -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const openBtn = document.getElementById('openContact');
             const modal = document.getElementById('contactModal');
             const closeBtn = document.getElementById('closeModal');
-
             if (openBtn && modal) {
                 openBtn.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -797,7 +632,6 @@
                     modal.classList.remove('is-open');
                 }
             });
-
             // intl-tel-input (optional graceful init)
             const phoneInput = document.getElementById('phone');
             if (phoneInput && window.intlTelInput) {
@@ -808,6 +642,4 @@
             }
         });
     </script>
-</body>
-
-</html>
+{% endblock %}

@@ -1,146 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block extra_head %}
+<link rel="stylesheet" href="/css/case-study.css">
+{% endblock %}
 
-  <!-- SEO Title -->
-  <title>Teja Praveen Alamanda | Senior UX/UI & Product Designer Portfolio</title>
-
-  <!-- SEO Meta Description -->
-  <meta name="description"
-    content="I am a Senior UX/UI & Product Designer focused on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while delivering measurable value to users.">
-  <title>Case Study - Naan Mudhalvan</title>
-
-  <!-- Basic SEO -->
-  <!-- <title>Teja Praveen Alamanda – Senior Product Designer | UX/UI Case Studies</title> -->
-  <meta name="description"
-    content="Teja Praveen Alamanda's portfolio showcasing UX/UI case studies including Naan Mudhalvan, iTNT Hub, and Vitti Living. 4+ years experience designing B2B, B2C, and government platforms.">
-  <meta name="keywords"
-    content="Teja Praveen Alamanda, UX Designer, UI Designer, Product Designer, UX/UI Portfolio, Design Systems, Prototyping, Naan Mudhalvan, iTNT Hub, Vitti Living">
-
-
-  <meta property="og:title" content="Teja Praveen Alamanda – Senior Product Designer | UX/UI Portfolio">
-  <meta property="og:description"
-    content="Explore Teja Praveen Alamanda's UX/UI case studies: Naan Mudhalvan (Govt. of Tamil Nadu), iTNT Hub, and Vitti Living. 4+ years of design expertise across B2B, B2C, and government platforms.">
-  <meta property="og:image" content="https://tejaalamanda.netlify.app/assets/projects/naan-mudhalvan.webp">
-  <meta property="og:url" content="https://tejaalamanda.netlify.app">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Teja Praveen Alamanda – Senior Product Designer">
-
-  <!-- Favicon -->
-  <!-- <link rel="icon" href="/favicon.ico" type="image/x-icon"> -->
-
-
-
-
-
-
-
-
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/case-study.css">
-
-
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WPHQTTNLNE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-WPHQTTNLNE');
-  </script>
-
-
-</head>
-
-
-<body>
-  <header class="hero">
-    <a href="/index.html" class="back-button">
-      ← Back
-    </a>
-    <h1>Naan Mudhalvan</h1>
-    <span class="subtitle">FULL 18‑SECTION CASE STUDY</span>
-  </header>
-
-  <button class="mobile-nav-toggle" onclick="document.querySelector('.mobile-nav-modal').classList.toggle('show')">☰
-    Sections</button>
-  <div class="mobile-nav-modal">
-    <a href="#overview">1. Overview</a>
-    <a href="#context">2. Business Context</a>
-    <a href="#problem">3. Problem</a>
-    <a href="#role">4. Role</a>
-    <a href="#process">5. Process</a>
-    <a href="#research">6. Research Insights</a>
-    <a href="#persona">7. Persona</a>
-    <a href="#flows">8. User Flows</a>
-    <a href="#wireframes">9. Wireframes</a>
-    <a href="#decisions">10. Key Decisions</a>
-    <a href="#challenges">11. Challenges</a>
-    <a href="#impact">12. Impact</a>
-    <a href="#prototype">13. Prototype</a>
-    <a href="#gallery">14. Visual Gallery</a>
-    <a href="#learn">15. Learnings</a>
-    <a href="#journey">16. Journey Map</a>
-    <a href="#testing">17. Usability Testing</a>
-    <a href="#designsys">18. Design System</a>
-  </div>
-
-  <div class="layout">
-    <nav class="sidebar">
-      <a href="#overview" class="card-link"><span>Overview</span><img class="icon" src="/assets/18_sections/1.webp"
-          alt="" /></a>
-      <a href="#context" class="card-link"><span>Business Context</span><img class="icon"
-          src="https://placehold.co/80/0EA5E9/FFFFFF?text=2" alt="" /></a>
-      <a href="#problem" class="card-link"><span>Problem</span><img class="icon" src="/assets/18_sections/3.webp"
-          alt="" /></a>
-      <a href="#role" class="card-link"><span>Role</span><img class="icon" src="/assets/18_sections/4.webp"
-          alt="" /></a>
-      <a href="#process" class="card-link"><span>Process</span><img class="icon"
-          src="https://placehold.co/80/10B981/FFFFFF?text=5" alt="" /></a>
-      <a href="#research" class="card-link"><span>Research Insights</span><img class="icon"
-          src="/assets/18_sections/6.webp" alt="" /></a>
-      <a href="#persona" class="card-link"><span>Persona</span><img class="icon" src="/assets/18_sections/7.webp"
-          alt="" /></a>
-      <a href="#flows" class="card-link"><span>User Flows</span><img class="icon" src="/assets/18_sections/8.webp"
-          alt="" /></a>
-      <a href="#wireframes" class="card-link"><span>Wireframes</span><img class="icon" src="/assets/18_sections/9.webp"
-          alt="" /></a>
-      <a href="#decisions" class="card-link"><span>Key Decisions</span><img class="icon"
-          src="/assets/18_sections/10.webp" alt="" /></a>
-      <a href="#challenges" class="card-link"><span>Challenges</span><img class="icon"
-          src="https://placehold.co/80/EC4899/FFFFFF?text=11" alt="" /></a>
-      <a href="#impact" class="card-link"><span>Impact & Results</span><img class="icon"
-          src="/assets/18_sections/12.webp" alt="" /></a>
-      <a href="#prototype" class="card-link"><span>Prototype</span><img class="icon" src="/assets/18_sections/13.webp"
-          alt="" /></a>
-      <a href="#gallery" class="card-link"><span>Visual Gallery</span><img class="icon"
-          src="/assets/18_sections/14.webp" alt="" /></a>
-      <a href="#learn" class="card-link"><span>Learnings</span><img class="icon" src="/assets/18_sections/15.webp"
-          alt="" /></a>
-      <a href="#journey" class="card-link"><span>Journey Map</span><img class="icon" src="/assets/18_sections/16.webp"
-          alt="" /></a>
-      <a href="#testing" class="card-link"><span>Usability Testing</span><img class="icon"
-          src="https://placehold.co/80/0EA5E9/FFFFFF?text=17" alt="" /></a>
-      <a href="#designsys" class="card-link"><span>Design System</span><img class="icon"
-          src="/assets/18_sections/18.webp" alt="" /></a>
-    </nav>
-    <main>
-
-
-
-      <section id="overview">
+{% block content %}
+<section id="overview">
         <h2 class="section-title">1· Project Overview</h2>
 
         <div class="project-summary-grid">
@@ -392,27 +257,23 @@
       </section>
     </main>
   </div>
+{% endblock %}
 
-
-  <footer>© <span id="year"></span> Teja Alamanda · Built with HTML/CSS</footer>
-  <script>
+{% block extra_scripts %}
+<script>
     document.addEventListener('DOMContentLoaded', () => {
       const sections = document.querySelectorAll('main section');
       const sidebarLinks = document.querySelectorAll('.sidebar .card-link');
       const mobileLinks = document.querySelectorAll('.mobile-nav-modal a');
       const mobileNav = document.querySelector('.mobile-nav-modal');
-
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           const id = entry.target.getAttribute('id');
-
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-
             sidebarLinks.forEach(link => {
               link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
             });
-
             mobileLinks.forEach(link => {
               link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
             });
@@ -422,9 +283,7 @@
         threshold: 0.3,
         rootMargin: '0px 0px -30% 0px'
       });
-
       sections.forEach(section => observer.observe(section));
-
       // Force scroll to hash on load
       if (window.location.hash) {
         const target = document.querySelector(window.location.hash);
@@ -434,7 +293,6 @@
           });
         }
       }
-
       // Handle link clicks with better timing
       [...sidebarLinks, ...mobileLinks].forEach(link => {
         link.addEventListener('click', (e) => {
@@ -446,24 +304,17 @@
           }
         });
       });
-
       // Initial visible section
       if (sections.length > 0) {
         sections[0].classList.add('visible');
       }
-
       // Auto-close mobile nav
       mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
           mobileNav.classList.remove('show');
         });
       });
-
       document.getElementById('year').textContent = new Date().getFullYear();
     });
   </script>
-
-
-</body>
-
-</html>
+{% endblock %}
