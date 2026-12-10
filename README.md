@@ -82,3 +82,15 @@ source venv/bin/activate
 python3 manage.py runserver
 ```
 Then visit **`http://127.0.0.1:8000/`** in your browser.
+
+## Site content export
+
+`portfolio/fixtures/site_content.json` holds the site content (case studies, pages, logos, testimonials and settings). It has no contact messages or user accounts. Load it into a new, empty database:
+
+```
+python manage.py migrate
+python manage.py loaddata site_content
+python manage.py createsuperuser
+```
+
+Loading it into an existing database overwrites matching rows, including edits made in admin.
