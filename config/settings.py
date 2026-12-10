@@ -10,27 +10,39 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-v3*uos$x-gkjffpp!#04t#wov-+svfu&&g^87ab!#bc7oig=t+'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Defaults to True for local development. Set DJANGO_DEBUG=False in production.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 't')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()]
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'simpleui',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -64,6 +76,8 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'portfolio.context_processors.mobile_navigation',
+                'portfolio.context_processors.site_settings',
+                'portfolio.context_processors.site_content',
             ],
         },
     },
@@ -129,5 +143,95 @@ STATICFILES_DIRS = [
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+X_FRAME_OPTIONS = "SAMEORIGIN"
+SILENCED_SYSTEM_CHECKS = ["security.W019"]
+
+SIMPLEUI_HOME_INFO = False
+SIMPLEUI_ANALYSIS = False
+SIMPLEUI_HOME_QUICK = False
+SIMPLEUI_HOME_ACTION = False
+SIMPLEUI_LOGO = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
+SIMPLEUI_CONFIG = {
+    'system_keep': False,
+    'dynamic': True,
+    'menus': [
+        {
+            'name': 'Content',
+            'icon': 'fas fa-pen-nib',
+            'models': [
+                {
+                    'name': 'Projects',
+                    'icon': 'fas fa-briefcase',
+                    'url': 'portfolio/casestudy/'
+                },
+                {
+                    'name': 'Static Pages',
+                    'icon': 'fas fa-file-alt',
+                    'url': 'portfolio/page/'
+                },
+                {
+                    'name': 'Mobile Menus',
+                    'icon': 'fas fa-bars',
+                    'url': 'portfolio/mobilenavigationlink/'
+                },
+                {
+                    'name': 'Settings',
+                    'icon': 'fas fa-sliders-h',
+                    'url': 'portfolio/sitesettings/'
+                },
+                {
+                    'name': 'Inquiries',
+                    'icon': 'fas fa-envelope',
+                    'url': 'portfolio/contactmessage/'
+                }
+            ]
+        },
+        {
+            'name': 'Reports & Analytics',
+            'icon': 'fas fa-chart-line',
+            'models': [
+                {
+                    'name': 'Google Analytics',
+                    'icon': 'fas fa-chart-pie',
+                    'url': 'https://analytics.google.com/'
+                }
+            ]
+        },
+        {
+            'name': 'Access',
+            'icon': 'fas fa-shield-alt',
+            'models': [
+                {
+                    'name': 'Users',
+                    'icon': 'fas fa-user-circle',
+                    'url': 'auth/user/'
+                }
+            ]
+        }
+    ]
+}
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Email Configuration
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', 'tejaalamanda331@gmail.com')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ('true', '1', 't')
+
+if EMAIL_HOST_PASSWORD:
+    EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+else:
+    # If no SMTP password configured yet, fallback to console backend so submissions never fail
+    EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
+CONTACT_NOTIFICATION_EMAIL = os.environ.get('CONTACT_NOTIFICATION_EMAIL', 'tejaalamanda331@gmail.com')
+WHATSAPP_NUMBER = os.environ.get('WHATSAPP_NUMBER', '')
+WHATSAPP_API_KEY = os.environ.get('WHATSAPP_API_KEY', '')
+
+
+

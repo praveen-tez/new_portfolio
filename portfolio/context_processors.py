@@ -1,7 +1,39 @@
-from .models import MobileNavigationLink
+from django.conf import settings as django_settings
+from .models import SiteText, MobileNavigationLink, SiteSettings, SiteSection, NavItem, SocialLink
 
 def mobile_navigation(request):
     links = MobileNavigationLink.objects.filter(is_active=True).order_by('order')
     return {
         'mobile_nav_links': links
+    }
+
+def site_settings(request):
+    settings_obj, created = SiteSettings.objects.get_or_create(pk=1)
+    return {
+        'site_settings': settings_obj
+    }
+
+
+
+class _Sec:
+    """Fallback used when a homepage section row does not exist yet."""
+    enabled = True
+    order = 0
+    heading = description = button_label = button_url = ""
+
+
+def site_content(request):
+    sections = {k: _Sec() for k, _ in SiteSection.KEYS}
+    for i, (k, _) in enumerate(SiteSection.KEYS):
+        sections[k].order = i
+    for sec in SiteSection.objects.all():
+        sections[sec.key] = sec
+    nav = list(NavItem.objects.filter(enabled=True))
+    return {
+        'texts': dict(SiteText.objects.values_list('key', 'value')),
+        'hs': sections,
+        'nav_header': [n for n in nav if n.location == 'header'],
+        'nav_footer': [n for n in nav if n.location == 'footer'],
+        'nav_legal': [n for n in nav if n.location == 'legal'],
+        'social_links': SocialLink.objects.filter(enabled=True),
     }

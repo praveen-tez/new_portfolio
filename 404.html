@@ -1,51 +1,15 @@
-<!DOCTYPE html>
-<html>
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- SEO Title -->
-  <title>Teja Praveen Alamanda | Senior UX/UI & Product Designer Portfolio</title>
-  
- <!-- SEO Meta Description -->
-  <meta name="description"
-    content="I am a Senior UX/UI & Product Designer focused on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while delivering measurable value to users.">
-    <title>Redirecting…</title>
-    <script>
-      const routes = {
-        "/": "/index.html",
-        "/about": "/pages/common/whyme.html",
-        "/works": "/pages/common/works.html",
-        "/skills": "/pages/common/skills.html",
-        "/resources": "/pages/common/resources.html",
-        "/recent-projects": "/pages/recent_projects.html",
-        "/project_1": "/pages/case_studies/project_1.html",
-        "/project_2": "/pages/case_studies/project_2.html",
-        "/thank-you": "/thank-you.html"
-      };
-
-      const path = window.location.pathname;
-      const target = routes[path];
-
-      if (target) {
-        window.location.replace(target);
-      } else {
-        document.write("<h1>404 – Page Not Found</h1>");
-      }
-    </script>
-  
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WPHQTTNLNE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-WPHQTTNLNE');
-  </script>
-
-
-</head>
-
-  <body></body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Page not found · Teja Alamanda{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
+{% block content %}
+<section class="b-wrap util">
+  <p class="b-eyebrow">Error 404 · Missing file</p>
+  <h1>This page is <em>not in the archive.</em></h1>
+  <p class="b-lead">The link may be old or mistyped. Start from headquarters and work back, or pick a drawer below.</p>
+  <div class="util-act">
+    <a href="/" class="b-btn b-btn--primary">Investigation Headquarters</a>
+    <a href="/works/" class="b-btn">Case Archives</a>
+    <a href="/contact/" class="b-btn">Report a broken link</a>
+  </div>
+</section>
+{% endblock %}

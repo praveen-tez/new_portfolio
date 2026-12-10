@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Experimental Lab · Teja Alamanda{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/css/bureau/lab.css?v=1">
+<link rel="stylesheet" href="/css/bureau/hero.css?v=21">
+<link rel="stylesheet" href="/css/bureau/pages.css?v=1">{% endblock %}
+
+{% block content %}
+{% load portfolio_tags %}{% t "products.heading" "Products I built, tested and shipped" as hero_title %}{% t "products.intro" "Each specimen below started as a question. Here is the objective, the build, and where you can try it." as hero_lead %}
+{% include "pages/partials/_page_hero.html" with hero_status="Experimental lab" hero_href="#lab" hero_button="See the products" hero_scan="Lab access granted" %}
+
+<div class="b-wrap" id="lab">
+  {% if products|length > 1 %}
+  <div class="lab-filters" role="group" aria-label="Filter specimens">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="live" aria-pressed="false">Live</button>
+    <button type="button" data-f="beta" aria-pressed="false">Beta</button>
+    <button type="button" data-f="building" aria-pressed="false">In build</button>
+  </div>
+  {% endif %}
+
+  <div class="lab-list">
+    {% for p in products %}
+    <article class="lab-spec" data-status="{{ p.status }}">
+      <div>
+        <div class="lab-shot"><i class="pp-clip" aria-hidden="true"></i>
+          {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }} screenshot" loading="lazy">{% else %}<div class="lab-blank" aria-hidden="true">{{ p.name|slice:":1" }}</div>{% endif %}
+        </div>
+        <div class="lab-meta"><span>SPEC-{{ forloop.counter|stringformat:"02d" }}</span><span>{{ p.get_kind_display }}</span></div>
+      </div>
+      <div>
+        <p class="lab-id"><span>Specimen {{ forloop.counter|stringformat:"02d" }}</span><span class="b-tag {% if p.status == 'live' %}b-tag--ok{% elif p.status == 'building' or p.status == 'beta' %}b-tag--hot{% endif %}">{{ p.get_status_display }}</span></p>
+        <h2>{{ p.name }}</h2>
+        {% if p.tagline %}<p class="lab-tag">{{ p.tagline }}</p>{% endif %}
+        {% if p.objective %}<div class="lab-obj"><small>Objective</small>{{ p.objective }}</div>{% endif %}
+        {% if p.description %}<p class="lab-desc">{{ p.description }}</p>{% endif %}
+        {% if p.tech_list %}<div class="lab-tech">{% for t in p.tech_list %}<span class="b-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+        <div class="lab-act">
+          {% if p.live_url %}<a class="b-btn b-btn--primary" href="{{ p.live_url }}" target="_blank" rel="noopener">Open {{ p.name }}</a>{% endif %}
+          {% if p.store_url %}<a class="b-btn" href="{{ p.store_url }}" target="_blank" rel="noopener">Get the app</a>{% endif %}
+          {% if p.case_study %}<a class="b-btn" href="/case-studies/{{ p.case_study.slug }}/">Read the case file</a>{% endif %}
+          {% if p.source_url %}<a class="b-btn" href="{{ p.source_url }}" target="_blank" rel="noopener">View source</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% empty %}
+    <div class="lab-empty">The lab is between experiments. New specimens soon.</div>
+    {% endfor %}
+    <div class="lab-empty" id="labNone" hidden>No specimens with that status yet.</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function(){
+  var btns=document.querySelectorAll('.lab-filters button'),specs=document.querySelectorAll('.lab-spec'),none=document.getElementById('labNone');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f,n=0;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    specs.forEach(function(s){var show=f==='all'||s.dataset.status===f;s.hidden=!show;if(show)n++});
+    if(none)none.hidden=n>0;
+  })});
+})();
+</script>
+{% endblock %}

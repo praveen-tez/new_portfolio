@@ -1,0 +1,10 @@
+/* Intro particle iris. The canvas paints its own background so the pupil can cut a hole to the page. */
+.ld{position:fixed;inset:0;z-index:3000;cursor:pointer;transition:opacity .35s,visibility .35s}
+.ld[hidden]{display:none}
+.ld.is-done{opacity:0;visibility:hidden}
+.ld canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ld-msg{position:absolute;left:0;right:0;top:calc(44% + min(32vh,230px));margin:0;text-align:center;color:var(--paper,#e9e1cf);font:400 clamp(1.7rem,3.6vw,2.4rem)/1.1 var(--f-serif,serif);transition:opacity .2s,color .3s}
+.ld.is-locked .ld-msg{color:#d9b84a}
+.ld.is-opening .ld-msg,.ld.is-opening .ld-skip{opacity:0}
+.ld-skip{position:absolute;right:1.2rem;bottom:1.2rem;background:transparent;border:1px solid rgba(233,225,207,.25);border-radius:2px;color:#a8a398;font:500 .75rem var(--f-mono,monospace);padding:.5rem .9rem;cursor:pointer;transition:opacity .2s}
+.ld-skip:hover,.ld-skip:focus-visible{color:#fff;border-color:#fff}

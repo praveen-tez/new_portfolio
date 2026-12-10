@@ -1,45 +1,29 @@
 {% extends 'base.html' %}
+{% load portfolio_tags %}
+{% block title %}{{ page.title }} | {{ site_settings.seo_title }}{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="/css/pages.css" />
+<link rel="stylesheet" href="/css/bureau/dossier.css?v=1" />
 {% endblock %}
 
 {% block content %}
-<section class="">
-      <div class="container section">
+<article class="b-wrap d-doc">
+  <header class="d-doc-head">
+    <h1 class="d-doc-title">{% if page.heading %}{{ page.heading|safe }}{% else %}{{ page.title }}{% endif %}</h1>
+  </header>
 
-        <div class="aboutcontainer">
-          
-          {% if page.profile_image_url %}
-          <div class="image-card">
-            <div class="relative-container" style="flex-shrink: 10; position: relative;">
-              <img class="meditation-memoji floating" src="{{ page.profile_image_url }}" alt="{{ page.title }}"
-                style="max-width:300px; border-radius:12px;">
-            </div>
-          </div>
-          {% endif %}
+  <div class="d-doc-body{% if page.profile_image_url %} has-photo{% endif %}">
+    {% if page.profile_image_url %}
+    <figure class="d-photo b-paper d-photo--small">
+      <span class="d-clip" aria-hidden="true"></span>
+      <img src="{{ page.profile_image_url }}" alt="{{ page.title }}" loading="lazy" />
+    </figure>
+    {% endif %}
+    <div class="d-prose">{{ page.content|rich }}</div>
+  </div>
 
-          <div class="text-content">
-            {% if page.heading %}
-            <h1>{{ page.heading|safe }}</h1>
-            {% endif %}
-            
-            <div class="body-text">
-              {{ page.content|linebreaks }}
-            </div>
-          </div>
-        </div>
-
-        {% if page.quote %}
-        <div class="quote">
-          <p>{{ page.quote|safe }}</p>
-        </div>
-        {% endif %}
-
-        <br>
-        <br>
-
-      </div>
-    </section>
-
+  {% if page.quote %}
+  <figure class="d-note b-paper d-note--doc"><span class="d-tape" aria-hidden="true"></span><blockquote><p>{{ page.quote|safe }}</p></blockquote></figure>
+  {% endif %}
+</article>
 {% endblock %}

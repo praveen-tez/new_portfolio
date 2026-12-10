@@ -1,0 +1,6 @@
+<li>
+  {% if c.has_page %}<a class="wl-node" href="{{ c.card_link }}" data-node="{{ c.pk }}" data-sector="{{ c.category }}">{% else %}<button type="button" class="wl-node is-pending" data-node="{{ c.pk }}" data-sector="{{ c.category }}">{% endif %}
+    <span class="wl-thumb">{% if c.shot %}<img src="{{ c.shot }}" alt="" loading="lazy" />{% endif %}</span>
+    <span class="wl-txt"><small>{{ c.no|stringformat:"03d" }} / {{ c.category }}</small><b>{{ c.title }}</b></span>
+  {% if c.has_page %}</a>{% else %}</button>{% endif %}
+</li>

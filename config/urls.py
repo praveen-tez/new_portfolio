@@ -17,34 +17,41 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
+from django.views.generic.base import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
 from portfolio import views
 
+admin.site.site_header = "Admin"
+admin.site.site_title = "Admin Portal"
+admin.site.index_title = "Welcome to Portfolio Admin"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home_view, name='home'),
     path('case-studies/<slug:slug>/', views.case_study_detail_view, name='case_study_detail'),
-    path('about/', TemplateView.as_view(template_name='pages/common/whyme.html'), name='about'),
-    path('skills/', TemplateView.as_view(template_name='pages/common/skills.html'), name='skills'),
-    path('resources/', TemplateView.as_view(template_name='pages/common/resources.html'), name='resources'),
-    path('works/', TemplateView.as_view(template_name='pages/common/works.html'), name='works'),
-    path('thank-you/', TemplateView.as_view(template_name='pages/common/thank-you.html'), name='thank-you'),
     path('contact/', views.contact_view, name='contact'),
-    path('coming-soon/', TemplateView.as_view(template_name='pages/common/comingsoon.html'), name='coming-soon'),
-    path('project_1/', TemplateView.as_view(template_name='pages/case_studies/agrihitha_web.html')),
-    path('project_2/', TemplateView.as_view(template_name='pages/case_studies/agrihithaa.html')),
-    path('project_3/', TemplateView.as_view(template_name='pages/case_studies/farmrobo_drone.html')),
-    path('project_4/', TemplateView.as_view(template_name='pages/case_studies/iTNT.html')),
-    path('project_5/', TemplateView.as_view(template_name='pages/case_studies/naanmudhalvan.html')),
-    path('project_6/', TemplateView.as_view(template_name='pages/case_studies/nutrifact.html')),
-    path('project_7/', TemplateView.as_view(template_name='pages/case_studies/speedexam.html')),
-    path('project_8/', TemplateView.as_view(template_name='pages/case_studies/task.html')),
-    path('project_9/', TemplateView.as_view(template_name='pages/case_studies/vittiliving.html')),
+    path('thank-you/', views.page_detail_view, {'slug': 'thank-you'}, name='thank-you'),
+    path('about/', views.page_detail_view, {'slug': 'about'}, name='about'),
+    path('skills/', RedirectView.as_view(url='/about/', permanent=False), name='skills'),
+    path('products/', views.products_view, name='products'),
+    path('resources/', RedirectView.as_view(url='/products/', permanent=True)),
+    path('works/', views.works_view, name='works'),
+    path('coming-soon/', views.page_detail_view, {'slug': 'coming-soon'}, name='coming-soon'),
+    path('project_1/', RedirectView.as_view(url='/case-studies/agrihitha/', permanent=True)),
+    path('project_2/', RedirectView.as_view(url='/case-studies/agrihitha-mobile/', permanent=True)),
+    path('project_3/', RedirectView.as_view(url='/case-studies/farmrobo/', permanent=True)),
+    path('project_4/', RedirectView.as_view(url='/case-studies/itnt-hub/', permanent=True)),
+    path('project_5/', RedirectView.as_view(url='/case-studies/naan-mudhalvan/', permanent=True)),
+    path('project_6/', RedirectView.as_view(url='/case-studies/nutrifact/', permanent=True)),
+    path('project_7/', RedirectView.as_view(url='/case-studies/speed-exam/', permanent=True)),
+    path('project_8/', RedirectView.as_view(url='/case-studies/task/', permanent=True)),
+    path('project_9/', RedirectView.as_view(url='/case-studies/vitti-living/', permanent=True)),
     path('project_10/', TemplateView.as_view(template_name='pages/case_studies/zora_travelapp.html')),
-    path('project_11/', TemplateView.as_view(template_name='pages/case_studies/zora.html')),
-    path('dashboard/', TemplateView.as_view(template_name='dashboard.html'), name='dashboard'),
-    path('login/', TemplateView.as_view(template_name='login.html'), name='login'),
+    path('project_11/', RedirectView.as_view(url='/case-studies/zora/', permanent=True)),
+    path('privacy-policy/', views.page_detail_view, {'slug': 'privacy-policy'}, name='privacy'),
+    path('terms/', views.page_detail_view, {'slug': 'terms'}, name='terms'),
+    path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
+    path('sitemap.xml', TemplateView.as_view(template_name='sitemap.xml', content_type='application/xml')),
     path('<slug:slug>/', views.page_detail_view, name='page_detail'),
 ]
 
@@ -54,7 +61,7 @@ urlpatterns += [
     path('index.html', RedirectView.as_view(url='/', permanent=True)),
     path('pages/common/whyme.html', RedirectView.as_view(url='/about/', permanent=True)),
     path('pages/common/skills.html', RedirectView.as_view(url='/skills/', permanent=True)),
-    path('pages/common/resources.html', RedirectView.as_view(url='/resources/', permanent=True)),
+    path('pages/common/resources.html', RedirectView.as_view(url='/products/', permanent=True)),
     path('pages/common/works.html', RedirectView.as_view(url='/works/', permanent=True)),
     path('pages/common/thank-you.html', RedirectView.as_view(url='/thank-you/', permanent=True)),
     path('pages/common/contact.html', RedirectView.as_view(url='/contact/', permanent=True)),
@@ -76,10 +83,11 @@ urlpatterns += [
 from django.conf import settings
 from django.conf.urls.static import static
 
-if settings.DEBUG:
-    urlpatterns += static('/css/', document_root=settings.BASE_DIR / 'css')
-    urlpatterns += static('/assets/', document_root=settings.BASE_DIR / 'assets')
-    urlpatterns += static('/js/', document_root=settings.BASE_DIR / 'js')
+# Serve css/js/assets in every environment (no separate static host configured).
+from django.urls import re_path
+from django.views.static import serve as _serve
+for _prefix, _dir in (('css', 'css'), ('assets', 'assets'), ('js', 'js')):
+    urlpatterns += [re_path(r'^%s/(?P<path>.*)$' % _prefix, _serve, {'document_root': settings.BASE_DIR / _dir})]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Admin uploads (thumbnails, icons, case-study images) must work in production too.
+urlpatterns += [re_path(r'^media/(?P<path>.*)$', _serve, {'document_root': settings.MEDIA_ROOT})]

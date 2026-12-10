@@ -1,20 +1,14 @@
 {% extends 'base.html' %}
-
+{% block title %}Case file in progress · Teja Alamanda{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
 {% block content %}
-<section class="coming-soon-section">
-      <div class="coming-soon-container">
-        <h2 class="coming-soon-title">🚧 Coming Soon</h2>
-        <p class="coming-soon-subtitle">This page is under construction. Please check back later.</p>
-        <a href="/" class="coming-soon-back">← Back to Home</a>
-      </div>
-    </section>
-
-
-
-
-    <!-- ---------- 12. Footer ---------- -->
-{% endblock %}
-
-{% block extra_scripts %}
-<script src="/js/blocker.js"></script>
+<section class="b-wrap util">
+  <p class="b-eyebrow">Case file · In progress</p>
+  <h1>Still being <em>written up.</em></h1>
+  <p class="b-lead">I’m documenting this one properly, from the first question to the result. Check back soon.</p>
+  <div class="util-act">
+    <a href="/works/" class="b-btn b-btn--primary">Other case files</a>
+    <a href="/" class="b-btn">Back home</a>
+  </div>
+</section>
 {% endblock %}

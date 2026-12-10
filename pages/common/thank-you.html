@@ -1,20 +1,14 @@
 {% extends 'base.html' %}
-
+{% block title %}Message received · Teja Alamanda{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
 {% block content %}
-<section class="coming-soon-section">
-      <div class="coming-soon-container">
-        <h2 class="coming-soon-title">Thanks for reaching out!</h2>
-        <p class="coming-soon-subtitle"> I received your message and will get back to you soon.</p>
-        <a href="/" class="coming-soon-back">← Back to Home</a>
-      </div>
-    </section>
-
-
-
-
-    <!-- ---------- 12. Footer ---------- -->
-{% endblock %}
-
-{% block extra_scripts %}
-<script src="/js/blocker.js"></script>
+<section class="b-wrap util">
+  <p class="b-eyebrow">Message filed</p>
+  <h1>Received. <em>I’ll reply personally.</em></h1>
+  <p class="b-lead">Your message is in my inbox. Expect an answer from me, not an auto-responder.</p>
+  <div class="util-act">
+    <a href="/" class="b-btn b-btn--primary">Back to headquarters</a>
+    <a href="/works/" class="b-btn">Browse case archives</a>
+  </div>
+</section>
 {% endblock %}

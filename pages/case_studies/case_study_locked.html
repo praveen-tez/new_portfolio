@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ case_study.title }} (private){% endblock %}
+{% block extra_head %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/css/bureau/report.css?v=1">
+{% endblock %}
+{% block content %}
+<section class="rp-lock b-wrap">
+  <div class="rp-lock-card b-paper">
+    <span class="b-pin" aria-hidden="true"></span>
+    <p class="b-mono rp-lock-tag">Restricted file</p>
+    <h1>{{ case_study.title }}</h1>
+    <p>This case file is private. Enter the password I shared to open the full report.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <label for="cs-pass" class="b-mono">Password</label>
+      <input id="cs-pass" name="password" type="password" required autofocus autocomplete="off" />
+      <button type="submit" class="rp-lock-btn">Unlock file</button>
+      {% if error %}<p class="rp-lock-error" role="alert">{{ error }}</p>{% endif %}
+    </form>
+    <p class="rp-lock-help">No password? <a href="/contact/">Ask for access</a> or <a href="/works/">see other cases</a>.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,189 +1,195 @@
 {% extends 'base.html' %}
+{% load portfolio_tags %}
+{% block title %}About | {{ site_settings.seo_title }}{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="/css/pages.css" />
+<link rel="stylesheet" href="/css/bureau/dossier.css?v=21" />
 {% endblock %}
 
 {% block content %}
-<section class="">
-      <div class="container section">
+{% with name=site_settings.hero_title|cut:"Hi, I’m "|cut:"Hi, I'm " %}
 
-        <div class="aboutcontainer">
-          <div class="image-card">
-            <div class="relative-container" style="flex-shrink: 10; position: relative;">
-              <img class="meditation-memoji floating" src="/assets/mine/raw.webp" alt="Teja Praveen Alamanda"
-                style="max-width:300px; border-radius:12px;">
-            </div>
-          </div>
+<div class="ab">
+<!-- ===== Identity ===== -->
+<header class="b-wrap d-head">
+  <figure class="d-photo b-paper"><span class="d-print" aria-hidden="true"></span>
+    <span class="d-clip" aria-hidden="true"></span>
+    <img src="{{ about.photo_src }}" alt="Portrait of {{ name }}" width="420" height="525" loading="eager" />
+    <figcaption><strong>{{ name }}</strong><span>{{ site_settings.hero_subtitle }}</span></figcaption>
+  </figure>
 
-          <div class="text-content">
-            <h1>Hello 👋 <br> I am Teja Praveen Alamanda</h1>
-            <div>
-              <p>
-                I'm a self-taught <b>UX & Product Designer</b> based in Visakhapatnam (VIZAG) — passionate about
-                crafting
-                clean, meaningful
-                digital experiences that solve real user problems.
-              </p>
-              <p>
-                Currently, I work as a <b>Senior UX & Product Designer</b>. Over the years, I've collaborated with
-                cross-functional teams to lead and deliver <b>18+ end-to-end projects</b>, mentoring junior designers
-                and
-                improving design systems.
-              </p>
-              <p>
-                I enjoy challenges, problem-solving, and learning new tools or methods to enhance user experience and
-                business
-                impact.
-              </p>
-              <p>
-                When not designing, I love exploring AI tools, movies, and sharing creative ideas with others.
-              </p>
-            </div>
-          </div>
-        </div>
+  <div class="d-id">
+    <p class="b-eyebrow">Investigator profile</p>
+    <h1 class="d-name">{{ name }}</h1>
+    <p class="d-role">{{ site_settings.hero_subtitle }}, Visakhapatnam</p>
 
+    <div class="d-intro">{{ about.body|rich }}</div>
 
+    <div class="d-actions">
+      <a class="b-btn b-btn--primary" href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener">Open the professional dossier (PDF)</a>
+      <a class="b-btn" href="/contact/">Contact me</a>
+    </div>
 
-        <div class="quote">
-          <p>
-            "Like Bruce Lee said — it’s not about doing 10,000 things once, but mastering one thing 10,000 times. That’s
-            how I approach design — through <span style="font-weight: 700;">repetition, reflection,</span> and <span
-              style="font-weight: 700;">refinement</span> — while constantly learning and
-            adapting with each project."
-          </p>
-        </div>
+    <ul class="d-facts">
+      {% if site_settings.hero_company_name %}<li><span>Most recent</span><div>{{ site_settings.hero_subtitle }} at {% if site_settings.hero_company_url %}<a class="b-link" href="{{ site_settings.hero_company_url }}" target="_blank" rel="noopener">{{ site_settings.hero_company_name }}</a>{% else %}{{ site_settings.hero_company_name }}{% endif %}</div></li>{% endif %}
+      {% if site_settings.availability_text %}<li><span>Availability</span>{{ site_settings.availability_text }}</li>{% endif %}
+    </ul>
+  </div>
+</header>
 
+<!-- ===== Track record ===== -->
+{% if about_stats %}
+<section class="b-wrap d-block" aria-label="Track record">
+  <dl class="d-ledger">
+    {% for st in about_stats %}<div><dd>{{ st.value }}</dd><dt>{{ st.label }}</dt></div>{% endfor %}
+  </dl>
+</section>
+{% endif %}
 
-        <br>
-        <br>
+{% if about_cases %}
+<section class="b-wrap d-block" aria-labelledby="d-log">
+  <h2 class="d-h2" id="d-log">Case log</h2>
+  <ol class="d-log">
+    {% for c in about_cases %}<li><a href="{{ c.card_link }}"><span class="d-log-no">CASE {{ forloop.counter|stringformat:"03d" }}</span><span class="d-log-img">{% if c.card_image_src %}<img src="{{ c.card_image_src }}" alt="" loading="lazy" />{% endif %}</span><span class="d-log-t">{{ c.title }}</span><span class="d-log-s">{{ c.category }}</span><span class="d-log-r">{{ c.my_role|default:"" }}</span><span class="d-log-p">{{ c.timeline|default:"" }}</span><span class="d-log-go">Open file</span></a></li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
 
-        <section class="hobbies">
-          <div class="align-left">
-            <div class="bar"></div>
-            <h2 class="section-title" style="text-align: left;">Beyond Design</h2>
-            <p class="section-description">
-              A few things that keep me creative and grounded
-            </p>
-          </div>
+{% include "pages/partials/_method.html" %}
 
-          <!-- Sports Section -->
-          <div class="activity">
-            <div class="image-grid">
-              <img src="/assets/mine/about/games/cricket.png" alt="cricket">
-              <img src="/assets/mine/about/games/cod.jpg" alt="COD">
-              <img src="/assets/mine/about/games/pubg.jpg" alt="PUBG">
-              <img src="/assets/mine/about/games/monopoly.png" alt="Monopoly cards game">
-            </div>
+{% if about_practice %}
+<section class="b-wrap d-block" aria-labelledby="sk-h">
+  <h2 class="d-h2" id="sk-h">What I work with</h2>
+  <div class="sk">
+    <svg class="sk-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="sk-me" aria-hidden="true">{% if about.photo_src %}<img src="{{ about.photo_src }}" alt="" />{% endif %}</div>
+    <ul class="sk-tags">{% for item in about_practice %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+</section>
+<script>
+(function () {
+  var box = document.querySelector('.sk'), svg = box.querySelector('.sk-threads'), tags = box.querySelectorAll('.sk-tags li');
+  [].forEach.call(tags, function (li, i) {
+    var a = (i / tags.length) * Math.PI * 2 - Math.PI / 2, x = 50 + 38 * Math.cos(a), y = 50 + 39 * Math.sin(a);
+    li.style.setProperty('--x', x + '%'); li.style.setProperty('--y', y + '%'); li.style.setProperty('--t', (i % 2 ? 2 : -2) + 'deg');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M50,50 Q' + (50 + x) / 2 + ',' + ((50 + y) / 2 + 4) + ' ' + x + ',' + y);
+    svg.appendChild(p);
+    li.addEventListener('mouseenter', function () { p.classList.add('is-on'); });
+    li.addEventListener('mouseleave', function () { p.classList.remove('is-on'); });
+  });
+})();
+</script>
+{% endif %}
 
-            <div class="text-block">
-              <h3>Sports & Games</h3>
-              <p>
-                Outside of design, I love playing cricket, volleyball, carroms, and chess, both classic and 4-player
-                versions.
-                I also enjoy strategy games like PUBG, Call of Duty, and Monopoly.
-              </p>
-              <p>
-                I’ve won several inter-team matches and even created our own friendly tournaments and house rules with
-                my previous company team.
-              </p>
-            </div>
-          </div>
+<!-- ===== Capabilities, drawn from the real work ===== -->
+{% if about_practice or about_industries or about_cases %}
+<section class="b-wrap d-block" aria-labelledby="d-cap">
+  <h2 class="d-h2" id="d-cap">Where I have worked</h2>
+  <div class="d-cap">
+    {% if about_practice %}
+    <div>
+      <h3>Practice</h3>
+      <ul class="d-list">{% for item in about_practice %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if about_industries %}
+    <div>
+      <h3>Industries worked in</h3>
+      <ul class="d-tags">{% for item in about_industries %}<li class="b-tag">{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if about_cases %}
+    <div>
+      <h3>Selected work</h3>
+      <ul class="d-list d-list--links">
+        {% for c in about_cases %}<li><a href="{{ c.card_link }}">{{ c.works_title|default:c.title }}</a><span>{{ c.category }}</span></li>{% endfor %}
+      </ul>
+      <a class="b-link d-more" href="/works/">See all case archives</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
-          <!-- Travel Section -->
-          <div class="activity">
-            <div class="image-grid">
-              <img src="/assets/mine/about/travel/mine2.png" alt="Traveling">
-              <img src="/assets/mine/about/travel/port.png" alt="Port">
-              <img src="/assets/mine/about/travel/spiritual.png" alt="Temple visit">
-              <img src="/assets/mine/about/travel/mine3.jpeg" alt="Traveling">
+<!-- ===== Career timeline (only when entries exist) ===== -->
+{% if about_experience %}
+<section class="b-wrap d-block" aria-labelledby="d-exp">
+  <h2 class="d-h2" id="d-exp">Experience</h2>
+  <ol class="d-timeline">
+    {% for e in about_experience %}
+    <li class="d-entry">
+      {% if e.description %}
+      <details>
+        <summary><span class="d-period">{{ e.period }}</span><span class="d-what"><strong>{{ e.title }}</strong>{% if e.organisation %}<em>{{ e.organisation }}</em>{% endif %}</span></summary>
+        <div class="d-detail">{{ e.description|rich }}</div>
+      </details>
+      {% else %}
+      <div class="d-row"><span class="d-period">{{ e.period }}</span><span class="d-what"><strong>{{ e.title }}</strong>{% if e.organisation %}<em>{{ e.organisation }}</em>{% endif %}</span></div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
 
-            </div>
+{% if about_education or about_certifications %}
+<section class="b-wrap d-block d-two" aria-label="Education and certifications">
+  {% if about_education %}
+  <div>
+    <h2 class="d-h2">Education</h2>
+    <ul class="d-credentials">
+      {% for e in about_education %}<li><strong>{{ e.title }}</strong>{% if e.organisation %}<span>{{ e.organisation }}</span>{% endif %}{% if e.period %}<small>{{ e.period }}</small>{% endif %}{% if e.description %}<div>{{ e.description|rich }}</div>{% endif %}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% if about_certifications %}
+  <div>
+    <h2 class="d-h2">Certifications</h2>
+    <ul class="d-credentials">
+      {% for e in about_certifications %}<li><strong>{{ e.title }}</strong>{% if e.organisation %}<span>{{ e.organisation }}</span>{% endif %}{% if e.period %}<small>{{ e.period }}</small>{% endif %}{% if e.description %}<div>{{ e.description|rich }}</div>{% endif %}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
 
-            <div class="text-block">
-              <h3>Travel & Spiritual Life</h3>
-              <p>
-                I love exploring new places, meeting people, and experiencing different cultures.
-                Traveling helps me reconnect with myself and brings new perspectives to my design thinking.
-              </p>
-              <p>
-                I’m also deeply spiritual — it keeps me grounded, calm, and focused on growth and gratitude.
-              </p>
-            </div>
-          </div>
+<!-- ===== Design philosophy ===== -->
+{% if about.quote %}
+<section class="b-wrap d-block" aria-labelledby="d-phil">
+  <h2 class="d-h2" id="d-phil">Design philosophy</h2>
+  <figure class="d-note b-paper">
+    <span class="d-tape" aria-hidden="true"></span>
+    <blockquote><p>{{ about.quote|rich }}</p></blockquote>
+  </figure>
+</section>
+{% endif %}
 
+<!-- ===== Beyond design ===== -->
+{% for sec in about_sections %}
+<section class="b-wrap d-block" aria-labelledby="d-sec-{{ forloop.counter }}">
+  <div class="d-sechead">
+    <h2 class="d-h2" id="d-sec-{{ forloop.counter }}">{{ sec.heading }}</h2>
+    {% if sec.subtitle %}<p>{{ sec.subtitle }}</p>{% endif %}
+  </div>
+  {% for act in sec.live_activities %}
+  <div class="d-activity{% if not act.title and not act.body %} d-sheet{% endif %}">
+    {% if act.image_list %}
+    <div class="d-frames">
+      {% for src, alt in act.image_list %}<figure class="d-frame b-paper"><img src="{{ src }}" alt="{{ alt|default:act.title|default:sec.heading }}" loading="lazy" /></figure>{% endfor %}
+    </div>
+    {% endif %}
+    {% if act.title or act.body %}
+    <div class="d-text">
+      {% if act.title %}<h3>{{ act.title }}</h3>{% endif %}
+      {{ act.body|rich }}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
 
-        </section>
-
-
-        <!-- <section id="Interaction" class="hobbies">
-          <div class="align-left">
-            <div class="bar"></div>
-            <h2 class="section-title" style="text-align: left;">Interaction Elements</h2>
-            
-          </div>
-
-          <div class="activity" style="gap: 2rem;">
-            <div class="image-grid" style="gap: 2rem;">
-              <img src="/assets/projects/case_studies/wireframe.jpg" alt="Cricket Jersey">
-              <img src="/assets/logos/TA Logo_Black.webp" alt="Playing cricket">
-              <img src="/assets/industries/education.png" alt="Cricket team photo">
-           
-            </div>
-            <div class="image-grid" style="gap: 2rem;">
-              <img src="/assets/projects/case_studies/wireframe.jpg" alt="Cricket Jersey">
-              <img src="/assets/logos/TA Logo_Black.webp" alt="Playing cricket">
-              <img src="/assets/industries/education.png" alt="Cricket team photo">
-
-            </div>
-
-
-          </div>
-
-
-        </section> -->
-
-        <section class="hobbies">
-          <div class="align-left">
-            <div class="bar"></div>
-            <h2 class="section-title" style="text-align: left;">Generative AI</h2>
-            <p class="section-description">
-             Experiments in AI-driven creativity
-            </p>
-          </div>
-
-          <!-- Sports Section -->
-          <div class="activity" style="gap: 1.5rem;">
-            <div class="image-grid" style="gap: 1.5rem;">
-              <img src="/assets/mine/about/AI/01.png" alt="Rocket">
-              <img src="/assets/mine/about/AI/02.png" alt="Brain">
-              <img src="/assets/mine/about/AI/03.png" alt="Ninja">
-              <img src="/assets/mine/about/AI/11.png" alt="Contact">
-              <img src="/assets/mine/about/AI/09.png" alt="Travel Car_1">
-              <img src="/assets/mine/about/AI/12.png" alt="Car Engine">
-
-            </div>
-
-            <div class="image-grid" style="gap: 1.5rem;">
-              <img src="/assets/mine/about/AI/04.png" alt="Diamond">
-              <img src="/assets/mine/about/AI/05.png" alt="Inifinity">
-              <img src="/assets/mine/about/AI/10.png" alt="Money Bag">
-              <img src="/assets/mine/about/AI/07.png" alt="Indian Government">
-              <img src="/assets/mine/about/AI/08.png" alt="Travel Car">
-              <img src="/assets/mine/about/AI/13.png" alt="Car Bonet">
-              
-            </div>
-
-
-          </div>
-
-
-
-        </section>
-
-
-
-      </div>
-    </section>
+</div>
+{% endwith %}
 {% endblock %}
-

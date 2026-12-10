@@ -6,6 +6,32 @@
 
 /* ---------- 1. Global ---------- */
 
+:root {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --text-muted: #666666;
+  --text-light: #888888;
+  --surface-bg: #f9f9f9;
+  --surface-alt: #f1f5f9;
+  --border-color: #e0e0e0;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --footer-bg: #1a1a1a;
+  --footer-text: #ffffff;
+}
+
+body.dark-theme {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --text-light: #888888;
+  --surface-bg: #1e1e1e;
+  --surface-alt: #2a2a2a;
+  --border-color: #333333;
+  --nav-bg: rgba(18, 18, 18, 0.95);
+  /* Footer stays dark in both modes, but we define it here just in case */
+  --footer-bg: #0a0a0a;
+  --footer-text: #ffffff;
+}
 
 *,
 *::before,
@@ -21,10 +47,11 @@ html {
 
 body {
   font-family: "Syne", "Ovo", sans-serif;
-  color: #333;
+  color: var(--text-color);
   line-height: 1.5;
-  background: #fff;
+  background-color: var(--bg-color);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 img {
@@ -94,7 +121,7 @@ a {
 .gradient {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background: linear-gradient(90deg, #ff7448 0%, #FF31D9 50%, #9845FF 100%) text;
+  background: linear-gradient(90deg, #ff7448 0%, #ffa21f 50%, #ff4e1f 100%) text;
 }
 
 .gradient-black {
@@ -102,7 +129,7 @@ a {
   -webkit-text-fill-color: transparent;
   /* background: linear-gradient(90deg, #4175ff 0%, #0040FF 100%) text; */
 
-  background: linear-gradient(90deg, #ffbb00 0%, #FF31D9 100%) text;
+  background: linear-gradient(90deg, #ffbb00 0%, #ffa21f 100%) text;
 }
 
 
@@ -305,7 +332,7 @@ a {
 /* 🪄 Gradient text inside title */
 .gradient-text {
   /* background: linear-gradient(90deg, #ffa800, #ff6b4a, #ff48a4); */
-  background: linear-gradient(90deg, #ff7448 0%, #ff31d9 50%, #9845ff 100%) text;
+  background: linear-gradient(90deg, #ff7448 0%, #ffa21f 50%, #ff4e1f 100%) text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 700;
@@ -713,7 +740,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  /* background: linear-gradient(60deg, #ff31d9, #fcd469); */
+  /* background: linear-gradient(60deg, #ffa21f, #fcd469); */
 
   background: linear-gradient(160deg, #fcd469, #e90013);
   -webkit-background-clip: text;
@@ -764,7 +791,7 @@ a {
 .bar {
   width: 25px;
   height: 2px;
-  /* background: linear-gradient(90deg, #FF31D9 50%, #9845FF 100%); */
+  /* background: linear-gradient(90deg, #ffa21f 50%, #ff4e1f 100%); */
 
   background: linear-gradient(160deg, #fcd469, #e90013);
 
@@ -1129,7 +1156,7 @@ section.visible {
   bottom: -4px;
   height: 2px;
   width: 0;
-  background: linear-gradient(90deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
+  background: linear-gradient(90deg, #fcd469 0%, #ffa21f 50%, #ff4e1f 100%);
   transition: width .3s;
 }
 
@@ -2283,7 +2310,7 @@ select {
 }
 
 .submit-btn {
-  /* background: linear-gradient(58deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%); */
+  /* background: linear-gradient(58deg, #fcd469 0%, #ffa21f 50%, #ff4e1f 100%); */
   background: #fcd469;
   color: #1a1a1a;
   padding: 12px 24px;
@@ -2477,7 +2504,7 @@ select {
   margin-bottom: 1rem;
   color: #222;
   animation: shimmer-text 2s infinite linear;
-  background: linear-gradient(58deg, #fcd469 0%, #FF31D9 50%, #9845FF 100%);
+  background: linear-gradient(58deg, #fcd469 0%, #ffa21f 50%, #ff4e1f 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
