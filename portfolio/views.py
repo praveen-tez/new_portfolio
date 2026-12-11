@@ -5,7 +5,7 @@ from django.conf import settings
 from django.utils.html import escape
 import logging
 logger = logging.getLogger(__name__)
-from .models import AboutProfile, AboutSection, Stat, TickerLine, ValueCard, Testimonial, ClientLogo, CaseStudy, ContentBlock, Page, Product, ContactMessage, SiteSettings
+from .models import BoardGroup, AboutProfile, AboutSection, Stat, TickerLine, ValueCard, Testimonial, ClientLogo, CaseStudy, ContentBlock, Page, Product, ContactMessage, SiteSettings
 
 
 def _first_text(case, stages, limit=230):
@@ -53,9 +53,9 @@ def _case_numbers():
 
 
 def _wall_cases():
-    """Every published case, for the homepage investigation wall."""
+    """Every published case ticked 'show on board', for the homepage investigation board."""
     nums = _case_numbers()
-    cases = [c for c in CaseStudy.objects.filter(is_published=True).order_by('order', 'id') if c.pk in nums or c.show_on_home]
+    cases = list(CaseStudy.objects.filter(is_published=True, show_on_board=True).order_by('order', 'id'))
     for c in cases:
         if c.pk not in nums:
             nums[c.pk] = max(nums.values(), default=0) + 1
@@ -66,35 +66,75 @@ def _wall_cases():
     return cases
 
 
-# Crime-board layout on a 1440 x 1180 canvas: (lead name, sectors, lead position, case positions).
-BOARD_LEADS = [
-    ('Government', ('govtech',), (440, 330), [(190, 165), (475, 115), (135, 420)]),
-    ('Farming', ('agritech',), (1000, 330), [(950, 115), (1250, 165), (1305, 420)]),
-    ('Health', ('healthcare', 'healthtech'), (360, 690), [(130, 690), (190, 945)]),
-    ('Learning', ('edtech',), (590, 850), [(455, 1060)]),
-    ('Consumer and money', (), (1000, 760), [(1310, 680), (1295, 940), (1050, 1030), (790, 1050), (750, 830)]),
+# Designed spots on the 1440 x 1180 board: (group position, case positions). Groups are named in admin.
+BOARD_SPOTS = [
+    ((440, 330), [(190, 165), (475, 115), (135, 420)]),
+    ((1000, 330), [(950, 115), (1250, 165), (1305, 420)]),
+    ((360, 690), [(130, 690), (190, 945)]),
+    ((590, 850), [(455, 1060)]),
+    ((1000, 760), [(1310, 680), (1295, 940), (1050, 1030), (790, 1050), (750, 830)]),
 ]
+BOARD_HEIGHT, BOARD_ROW = 1180, 230
+OVERFLOW_COLUMNS = (130, 366, 602, 838, 1074, 1310)
+
+
+def _group_cases(wall):
+    """[(group name, cases)] in admin order; unclaimed categories go to the catch-all group."""
+    groups = list(BoardGroup.objects.filter(enabled=True))
+    claimed = set().union(*[g.category_set for g in groups]) if groups else set()
+    out, caught = [], False
+    for g in groups:
+        if g.category_set:
+            members = [c for c in wall if (c.category or '').strip().lower() in g.category_set]
+        elif not caught:
+            members, caught = [c for c in wall if (c.category or '').strip().lower() not in claimed], True
+        else:
+            members = []
+        out.append((g.name, members))
+    if not caught:
+        out.append(('Other work', [c for c in wall if (c.category or '').strip().lower() not in claimed]))
+    return [(name, members) for name, members in out if members] if wall else []
+
+
+def _pin(c, i, x, y):
+    c.x, c.y = x, y
+    c.tilt = (-2.5, 1.8, -1.2, 2.6, -1.8)[(c.no + i) % 5]
+    m = c.metric_rows[0] if c.metric_rows else None
+    c.clue = ('%s %s' % (m[0], m[1])).strip() if m else ''
 
 
 def _crime_board(wall):
-    leads, used = [], set()
-    for name, sectors, hub, slots in BOARD_LEADS:
-        if sectors:
-            members = [c for c in wall if (c.category or '').lower() in sectors]
+    """The first groups use the designed spots. Anything beyond them is pinned in rows added
+    underneath, and the board grows to fit."""
+    named = _group_cases(wall)
+    # keep each group at its designed place even when an earlier group is empty
+    order = list(BoardGroup.objects.filter(enabled=True).values_list('name', flat=True))
+    leads, spare, extra_groups = [], [], []
+    for name, members in named:
+        index = order.index(name) if name in order else len(order)
+        if index < len(BOARD_SPOTS):
+            hub, slots = BOARD_SPOTS[index]
+            for i, (c, (x, y)) in enumerate(zip(members, slots)):
+                _pin(c, i, x, y)
+            lead = {'name': name, 'x': hub[0], 'y': hub[1], 'cases': members}
+            spare += members[len(slots):]
+            leads.append(lead)
         else:
-            members = [c for c in wall if c.pk not in used]
-        members = members[:len(slots)]
-        used.update(c.pk for c in members)
-        items = []
-        for i, (c, (x, y)) in enumerate(zip(members, slots)):
-            c.x, c.y = x, y
-            c.tilt = (-2.5, 1.8, -1.2, 2.6, -1.8)[(c.no + i) % 5]
-            m = c.metric_rows[0] if c.metric_rows else None
-            c.clue = ('%s %s' % (m[0], m[1])).strip() if m else ''
-            items.append(c)
-        if items:
-            leads.append({'name': name, 'x': hub[0], 'y': hub[1], 'cases': items})
-    return leads
+            extra_groups.append((name, members))
+
+    height = BOARD_HEIGHT
+
+    def rows(cases, top):
+        for i, c in enumerate(cases):
+            row, column = divmod(i, len(OVERFLOW_COLUMNS))
+            _pin(c, i, OVERFLOW_COLUMNS[column], top + row * BOARD_ROW + BOARD_ROW // 2)
+        return top + -(-len(cases) // len(OVERFLOW_COLUMNS)) * BOARD_ROW
+
+    height = rows(spare, height)
+    for name, members in extra_groups:
+        leads.append({'name': name, 'x': 720, 'y': height + 40, 'cases': members})
+        height = rows(members, height + 80)
+    return leads, height
 
 
 def _exhibits(case, n=2):
@@ -112,7 +152,7 @@ def _exhibits(case, n=2):
 
 
 def home_view(request):
-    case_studies = list(CaseStudy.objects.filter(is_published=True, show_on_home=True).order_by('order', 'id')[:6])
+    case_studies = list(CaseStudy.objects.filter(is_published=True, show_on_home=True).order_by('order', 'id'))
     for _c in case_studies[:4]:
         _c.brief = _case_brief(_c)
     wall = _wall_cases()
@@ -121,13 +161,13 @@ def home_view(request):
     for c in wall:
         if c.category and c.category not in sectors:
             sectors.append(c.category)
-    leads = _crime_board(wall)
+    leads, board_height = _crime_board(wall)
     main = next((c for c in wall if c.pk == (wall[0].pk if wall else None)), None)
     exhibits = _exhibits(main) if main else []
     for e, (x, y) in zip(exhibits, [(700, 200), (330, 515)]):
         e['x'], e['y'], e['case'] = x, y, main.pk
     return render(request, 'index.html', {
-        'leads': leads, 'exhibits': exhibits,
+        'leads': leads, 'exhibits': exhibits, 'board_height': board_height,
         'wall': wall, 'wall_left': wall[:half], 'wall_right': wall[half:], 'wall_sectors': sectors,
         'wall_closed': sum(1 for c in wall if c.has_page),
         'about': AboutProfile.objects.first(),
@@ -361,8 +401,18 @@ METHOD_STEPS = {
 }
 
 def method_steps():
-    from .models import ContentBlock as _CB
-    return [{'n': i + 1, 'label': lab, 'text': METHOD_STEPS.get(k, '')} for i, (k, lab) in enumerate(_CB.STAGES)]
+    from .models import ContentBlock as _CB, SiteText
+    edited = dict(SiteText.objects.filter(key__startswith='method.').values_list('key', 'value'))
+    return [{'n': i + 1, 'label': lab, 'text': edited.get('method.' + k) or METHOD_STEPS.get(k, '')} for i, (k, lab) in enumerate(_CB.STAGES)]
+
+
+def sitemap_view(request):
+    cases = CaseStudy.objects.filter(is_published=True, access='public').order_by('order', 'id')
+    fixed = ['', 'works/', 'about/', 'products/', 'contact/']
+    built_in = {'about', 'works', 'contact', 'skills', 'coming-soon', 'thank-you'}
+    pages = [f'{p.slug}/' for p in Page.objects.filter(is_published=True).order_by('slug') if p.slug not in built_in]
+    paths = fixed + pages + [c.card_link.lstrip('/') for c in cases if c.has_page]
+    return render(request, 'sitemap.xml', {'paths': paths}, content_type='application/xml')
 
 def _about_dossier_context():
     """Real, admin-editable data for the About dossier. Nothing here is invented:

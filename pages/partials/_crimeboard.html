@@ -1,17 +1,17 @@
-<div class="xb" id="xboard">
+{% load portfolio_tags %}<div class="xb" id="xboard" data-h="{{ board_height }}" style="--h:{{ board_height }}">
   <div class="xb-bar">
-    <p><i aria-hidden="true"></i><b>Investigation board</b><span>{{ wall|length }} cases connected</span></p>
-    <p class="xb-key" aria-hidden="true"><span class="k-lead">Line of work</span><span class="k-case">Case</span><span class="k-proof">Evidence</span></p>
-    <p class="xb-help">Point to trace a connection. Select a case to open its file.</p>
+    <p><i aria-hidden="true"></i><b>{% t "board.title" "Investigation board" %}</b><span>{{ wall|length }} cases connected</span></p>
+    <p class="xb-key" aria-hidden="true"><span class="k-lead">{% t "ui.line_of_work" "Line of work" %}</span><span class="k-case">{% t "ui.case" "Case" %}</span><span class="k-proof">{% t "ui.evidence" "Evidence" %}</span></p>
+    <p class="xb-help">{% t "board.help" "Point to trace a connection. Select a case to open its file." %}</p>
   </div>
   <div class="xb-view">
     <div class="xb-canvas">
-      <svg class="xb-threads" viewBox="0 0 1440 1180" aria-hidden="true"></svg>
+      <svg class="xb-threads" viewBox="0 0 1440 {{ board_height }}" aria-hidden="true"></svg>
 
       <div class="xb-me xb-item" data-id="me" style="--x:720;--y:500">
         <span class="xb-radar" aria-hidden="true"></span>
         {% if about.photo_src %}<img src="{{ about.photo_src }}" alt="" draggable="false" />{% endif %}
-        <b>{{ site_settings.hero_title|cut:"Hi, I’m "|cut:"Hi, I'm " }}</b><small>Lead investigator</small>
+        <b>{{ site_settings.hero_title|cut:"Hi, I’m "|cut:"Hi, I'm " }}</b><small>{% t "board.role" "Lead investigator" %}</small>
       </div>
 
       {% for lead in leads %}
@@ -40,19 +40,19 @@
     </div>
 
     <aside class="xb-drawer" aria-label="Case file" hidden>
-      <button type="button" class="xb-close">Close file</button>
+      <button type="button" class="xb-close">{% t "ui.close_file" "Close file" %}</button>
       {% for c in wall %}
       <article data-file="{{ c.pk }}" hidden>
         {% if c.shot %}<img src="{{ c.shot }}" alt="{{ c.title }}" loading="lazy" />{% endif %}
         <p class="xb-meta">Case {{ c.no|stringformat:"03d" }} / {{ c.category }}{% if c.timeline %} / {{ c.timeline }}{% endif %}</p>
         <h3>{{ c.title }}</h3>
         <dl>
-          {% if c.brief.problem %}<dt class="is-problem">Reported</dt><dd>{{ c.brief.problem|truncatewords:30 }}</dd>{% else %}<dt>Brief</dt><dd>{{ c.card_description|truncatewords:30 }}</dd>{% endif %}
-          {% if c.brief.evidence %}<dt>Evidence</dt><dd>{{ c.brief.evidence|truncatewords:30 }}</dd>{% endif %}
-          {% if c.brief.solution %}<dt>Solved</dt><dd>{{ c.brief.solution|truncatewords:30 }}</dd>{% endif %}
-          {% if c.brief.result %}<dt class="is-result">Result</dt><dd>{{ c.brief.result|truncatewords:20 }}</dd>{% endif %}
+          {% if c.brief.problem %}<dt class="is-problem">{% t "ui.reported" "Reported" %}</dt><dd>{{ c.brief.problem|truncatewords:30 }}</dd>{% else %}<dt>{% t "ui.brief" "Brief" %}</dt><dd>{{ c.card_description|truncatewords:30 }}</dd>{% endif %}
+          {% if c.brief.evidence %}<dt>{% t "ui.evidence" "Evidence" %}</dt><dd>{{ c.brief.evidence|truncatewords:30 }}</dd>{% endif %}
+          {% if c.brief.solution %}<dt>{% t "ui.solved" "Solved" %}</dt><dd>{{ c.brief.solution|truncatewords:30 }}</dd>{% endif %}
+          {% if c.brief.result %}<dt class="is-result">{% t "ui.result" "Result" %}</dt><dd>{{ c.brief.result|truncatewords:20 }}</dd>{% endif %}
         </dl>
-        {% if c.has_page %}<a class="xb-open" href="{{ c.card_link }}">Open full case file</a>{% else %}<p class="xb-meta">The report for this case is not written yet.</p>{% endif %}
+        {% if c.has_page %}<a class="xb-open" href="{{ c.card_link }}">{% t "ui.open_full_case_file" "Open full case file" %}</a>{% else %}<p class="xb-meta">{% t "ui.the_report_for_this_case_is_not_written_yet" "The report for this case is not written yet." %}</p>{% endif %}
       </article>
       {% endfor %}
     </aside>

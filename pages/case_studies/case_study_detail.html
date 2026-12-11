@@ -10,13 +10,13 @@
 
 {% block content %}
 <article class="rp">
-{% if preview %}<div class="rp-preview b-mono">Preview. Visitors can’t see this yet.</div>{% endif %}
+{% if preview %}<div class="rp-preview b-mono">{% t "ui.preview_visitors_cant_see_this_yet" "Preview. Visitors can’t see this yet." %}</div>{% endif %}
 
 <header class="rp-head b-wrap">
   <p class="b-eyebrow"><span>Investigation report{% if case_no %} &middot; Case {{ case_no|stringformat:"02d" }}{% endif %}</span></p>
   <h1>{{ case_study.page_title|default:case_study.title }}</h1>
   {% if case_study.tagline %}<p class="rp-tagline b-serif">{{ case_study.tagline }}</p>{% endif %}
-  <p class="rp-tags">{% if case_study.category %}<span class="b-tag">{{ case_study.category }}</span>{% endif %}{% if case_study.is_protected %} <span class="b-tag b-tag--hot">Private</span>{% endif %}</p>
+  <p class="rp-tags">{% if case_study.category %}<span class="b-tag">{{ case_study.category }}</span>{% endif %}{% if case_study.is_protected %} <span class="b-tag b-tag--hot">{% t "ui.private" "Private" %}</span>{% endif %}</p>
 
   {% if case_study.facts %}
   <dl class="rp-facts">
@@ -37,7 +37,7 @@
 
 {% if board_nodes|length > 1 %}
 <section class="cb b-wrap" aria-labelledby="cb-h">
-  <header><h2 id="cb-h">Case board</h2><p>Everything filed for this case. Select a node to jump to it.</p></header>
+  <header><h2 id="cb-h">{% t "ui.case_board" "Case board" %}</h2><p>{% t "ui.everything_filed_for_this_case_select_a_node_to_jump_to_it" "Everything filed for this case. Select a node to jump to it." %}</p></header>
   <ol class="cb-grid">
     {% for n in board_nodes %}
     <li><a href="#{{ n.g.id }}">
@@ -53,7 +53,7 @@
 <div class="rp-body b-wrap">
   {% if stages|length > 1 %}
   <nav class="rp-nav" aria-label="Report stages">
-    <p class="rp-nav-title b-mono">Stages</p>
+    <p class="rp-nav-title b-mono">{% t "ui.stages" "Stages" %}</p>
     <ol>
       {% for g in stages %}<li><a href="#{{ g.id }}" data-stage="{{ g.id }}"><i class="b-mono">{{ g.n|stringformat:"02d" }}</i><span>{{ g.name }}</span></a></li>{% endfor %}
     </ol>
@@ -75,19 +75,19 @@
 
         {% for x in g.extras %}
           {% if x == 'decisions' %}
-          <h3 class="rp-h3">Key decisions</h3>
+          <h3 class="rp-h3">{% t "ui.key_decisions" "Key decisions" %}</h3>
           <ul class="rp-decisions">
             {% for d, chose, rejected, why in case_study.decision_rows %}
             <li class="b-paper"><h4>{{ d }}</h4>
-              <p><span class="b-mono">Chose</span>{{ chose }}</p>
-              {% if rejected %}<p><span class="b-mono">Rejected</span>{{ rejected }}</p>{% endif %}
-              {% if why %}<p><span class="b-mono">Why</span>{{ why }}</p>{% endif %}</li>
+              <p><span class="b-mono">{% t "ui.chose" "Chose" %}</span>{{ chose }}</p>
+              {% if rejected %}<p><span class="b-mono">{% t "ui.rejected" "Rejected" %}</span>{{ rejected }}</p>{% endif %}
+              {% if why %}<p><span class="b-mono">{% t "ui.why" "Why" %}</span>{{ why }}</p>{% endif %}</li>
             {% endfor %}
           </ul>
           {% elif x == 'accessibility' %}
-          <h3 class="rp-h3">Accessibility</h3><div class="rp-text">{{ case_study.accessibility_notes|rich }}</div>
+          <h3 class="rp-h3">{% t "ui.accessibility" "Accessibility" %}</h3><div class="rp-text">{{ case_study.accessibility_notes|rich }}</div>
           {% elif x == 'reflection' %}
-          <h3 class="rp-h3">What I would do differently</h3><div class="rp-text">{{ case_study.reflection|rich }}</div>
+          <h3 class="rp-h3">{% t "ui.what_i_would_do_differently" "What I would do differently" %}</h3><div class="rp-text">{{ case_study.reflection|rich }}</div>
           {% endif %}
         {% endfor %}
       </div>
@@ -99,12 +99,12 @@
 <footer class="rp-foot b-wrap">
   {% if next_case %}
   <a class="rp-next" href="/case-studies/{{ next_case.slug }}/">
-    <span class="b-mono">Next case</span>
+    <span class="b-mono">{% t "ui.next_case" "Next case" %}</span>
     <strong class="b-serif">{{ next_case.title }}</strong>
-    <em>Open the file &rarr;</em>
+    <em>{% t "ui.open_the_file" "Open the file" %} &rarr;</em>
   </a>
   {% endif %}
-  <a class="b-link" href="/works/">&larr; Back to the case archives</a>
+  <a class="b-link" href="/works/">&larr; {% t "ui.back_to_the_case_archives" "Back to the case archives" %}</a>
 </footer>
 </article>
 {% endblock %}

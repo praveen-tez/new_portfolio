@@ -1,7 +1,6 @@
 asgiref==3.11.1
 beautifulsoup4==4.15.0
 Django==4.2.30
-django-simpleui==2026.1.13
 pillow==11.3.0
 python-dotenv==1.2.1
 python-slugify==8.0.4

@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import Truncator
 
 class MobileNavigationLink(models.Model):
     name = models.CharField(max_length=50)
@@ -21,7 +22,7 @@ class CaseStudy(models.Model):
     
     # Homepage Card Fields
     card_description = models.TextField(help_text="Short description for the homepage card")
-    card_theme_class = models.CharField(max_length=50, help_text="e.g. card-theme-light-peach, card-theme-dark")
+    card_theme_class = models.CharField(max_length=50, blank=True, help_text="e.g. card-theme-light-peach, card-theme-dark")
     card_image_url = models.CharField(max_length=255, blank=True, null=True, help_text="Relative path to image, e.g. /assets/projects/...")
     
     # Detail Page Header
@@ -65,9 +66,10 @@ class CaseStudy(models.Model):
     reflection = models.TextField(blank=True, default="", help_text="What you would do differently, and what did not work. Honest reflection reads as seniority.")
 
     # ---- Visibility & access ----
-    is_published = models.BooleanField(default=True, help_text="Master switch. Off = hidden everywhere (home, works, direct URL).")
-    show_on_home = models.BooleanField(default=True, help_text="Show as a card in the homepage 'Featured projects' stack.")
-    show_on_works = models.BooleanField(default=True, help_text="Show in the Works list.")
+    is_published = models.BooleanField("Published", default=True, help_text="Master switch. Off = hidden everywhere (home, works, direct URL).")
+    show_on_home = models.BooleanField("Homepage", default=True, help_text="Show as a card in the homepage 'Featured projects' stack.")
+    show_on_works = models.BooleanField("Works page", default=True, help_text="Show in the Works list.")
+    show_on_board = models.BooleanField("Board", default=True, help_text="Pin on the homepage investigation board.")
     ACCESS_CHOICES = [('public', 'Public - anyone can read it'), ('password', 'Password protected - visitors must enter the password')]
     access = models.CharField(max_length=10, choices=ACCESS_CHOICES, default='public')
     password_hash = models.CharField(max_length=200, blank=True, default="", editable=False)
@@ -102,6 +104,21 @@ class CaseStudy(models.Model):
         
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        if self._state.adding:  # a new project goes after the existing ones unless a position was typed
+            last = CaseStudy.objects.aggregate(order=models.Max('order'), works_order=models.Max('works_order'))
+            for field, highest in last.items():
+                if not getattr(self, field) and highest is not None:
+                    setattr(self, field, highest + 1)
+        if self.category and not self.filter_group:
+            from django.utils.text import slugify
+            same = CaseStudy.objects.filter(category__iexact=self.category).exclude(filter_group='').first()
+            self.filter_group = same.filter_group if same else slugify(self.category)[:40]
+        super().save(*args, **kwargs)
+
+    def get_absolute_url(self):  # gives admin its "View on site" button
+        return self.card_link
 
     # ---- helpers used by templates ----
     @property
@@ -186,9 +203,30 @@ class Page(models.Model):
     content = models.TextField(help_text="Plain text. New lines become paragraphs.")
     quote = models.TextField(blank=True, null=True, help_text="Optional quote at the bottom of the page")
     is_published = models.BooleanField(default=True, help_text="Off = the page returns 'not found'.")
+    MENUS = [('', 'Not in a menu'), ('header', 'Top menu'), ('footer', 'Footer'), ('legal', 'Legal links at the bottom')]
+    menu = models.CharField('Show a link in', max_length=10, choices=MENUS, blank=True, default='', help_text="Adds a link to this page without creating a navigation link by hand.")
 
     def __str__(self):
         return self.title
+
+class BoardGroup(models.Model):
+    """A line of work on the homepage investigation board."""
+    name = models.CharField(max_length=60)
+    categories = models.CharField(max_length=300, blank=True, default="", help_text="Project categories that belong here, separated by commas, e.g. GovTech, Smart City. Leave empty to collect every category that no other group claims.")
+    order = models.IntegerField(default=0)
+    enabled = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = "Board group"
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def category_set(self):
+        return {c.strip().lower() for c in self.categories.split(',') if c.strip()}
+
 
 class Product(models.Model):
     STATUS = [('live', 'Live'), ('beta', 'Beta'), ('building', 'In development'), ('archived', 'Archived')]
@@ -359,7 +397,7 @@ class TickerLine(models.Model):
         verbose_name_plural = "Skills tape lines"
 
     def __str__(self):
-        return self.text[:60]
+        return Truncator(self.text).chars(40)
 
 
 class ValueCard(models.Model):
@@ -510,7 +548,7 @@ class ContentBlock(models.Model):
     anchor = models.SlugField(max_length=80, blank=True, default="", help_text="Optional URL anchor for the section, e.g. 'research'. Auto-made from the side-nav label if empty.")
     nav_label = models.CharField(max_length=80, blank=True, default="", help_text="Starts a NEW section and adds this label to the side navigation. Leave empty to continue the previous section.")
     heading = models.CharField(max_length=200, blank=True, default="", help_text="Heading shown above the content.")
-    body = models.TextField(blank=True, default="", help_text="Text. Blank line = new paragraph. HTML such as <b>, <ul>, <a> is allowed. For 'Raw HTML' blocks this is the whole content.")
+    body = models.TextField(blank=True, default="", help_text="Text. Blank line = new paragraph. HTML such as &lt;b&gt;, &lt;ul&gt;, &lt;a&gt; is allowed. For 'Raw HTML' blocks this is the whole content.")
     image = models.ImageField(upload_to='casestudies/', blank=True, null=True)
     image_url = models.CharField(max_length=300, blank=True, default="", help_text="Path/URL if you are not uploading, e.g. /assets/projects/...")
     image2 = models.ImageField(upload_to='casestudies/', blank=True, null=True, help_text="'After' image for before/after sliders.")
@@ -554,7 +592,7 @@ class SiteText(models.Model):
     key = models.SlugField(max_length=80, unique=True, help_text="Internal name. Do not change.")
     label = models.CharField(max_length=150, help_text="Where this text appears.")
     group = models.CharField(max_length=40, default="General")
-    value = models.TextField(blank=True, help_text="Plain text. Basic HTML such as <b> and <br> is allowed.")
+    value = models.TextField(blank=True, help_text="Plain text. Basic HTML such as &lt;b&gt; and &lt;br&gt; is allowed.")
 
     class Meta:
         ordering = ['group', 'label']
@@ -570,7 +608,7 @@ class AboutProfile(models.Model):
     heading = models.CharField(max_length=200, default="Hello 👋 <br> I am Teja Praveen Alamanda")
     photo = models.ImageField(upload_to='about/', blank=True, null=True)
     photo_url = models.CharField(max_length=300, blank=True, default="/assets/mine/raw.webp")
-    body = models.TextField(blank=True, help_text="Blank line = new paragraph. <b>bold</b> is allowed.")
+    body = models.TextField(blank=True, help_text="Blank line = new paragraph. &lt;b&gt;bold&lt;/b&gt; is allowed.")
     quote = models.TextField(blank=True, help_text="Pull quote under the intro. Leave empty to hide.")
 
     class Meta:

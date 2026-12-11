@@ -19,20 +19,20 @@
   </figure>
 
   <div class="d-id">
-    <p class="b-eyebrow">Investigator profile</p>
+    <p class="b-eyebrow">{% t "ui.investigator_profile" "Investigator profile" %}</p>
     <h1 class="d-name">{{ name }}</h1>
-    <p class="d-role">{{ site_settings.hero_subtitle }}, Visakhapatnam</p>
+    <p class="d-role">{{ site_settings.hero_subtitle }}, {% t "profile.city" "Visakhapatnam" %}</p>
 
     <div class="d-intro">{{ about.body|rich }}</div>
 
     <div class="d-actions">
-      <a class="b-btn b-btn--primary" href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener">Open the professional dossier (PDF)</a>
-      <a class="b-btn" href="/contact/">Contact me</a>
+      <a class="b-btn b-btn--primary" href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener">{% t "ui.open_the_professional_dossier_pdf" "Open the professional dossier (PDF)" %}</a>
+      <a class="b-btn" href="/contact/">{% t "ui.contact_me" "Contact me" %}</a>
     </div>
 
     <ul class="d-facts">
-      {% if site_settings.hero_company_name %}<li><span>Most recent</span><div>{{ site_settings.hero_subtitle }} at {% if site_settings.hero_company_url %}<a class="b-link" href="{{ site_settings.hero_company_url }}" target="_blank" rel="noopener">{{ site_settings.hero_company_name }}</a>{% else %}{{ site_settings.hero_company_name }}{% endif %}</div></li>{% endif %}
-      {% if site_settings.availability_text %}<li><span>Availability</span>{{ site_settings.availability_text }}</li>{% endif %}
+      {% if site_settings.hero_company_name %}<li><span>{% t "ui.most_recent" "Most recent" %}</span><div>{{ site_settings.hero_subtitle }} at {% if site_settings.hero_company_url %}<a class="b-link" href="{{ site_settings.hero_company_url }}" target="_blank" rel="noopener">{{ site_settings.hero_company_name }}</a>{% else %}{{ site_settings.hero_company_name }}{% endif %}</div></li>{% endif %}
+      {% if site_settings.availability_text %}<li><span>{% t "ui.availability" "Availability" %}</span>{{ site_settings.availability_text }}</li>{% endif %}
     </ul>
   </div>
 </header>
@@ -48,9 +48,9 @@
 
 {% if about_cases %}
 <section class="b-wrap d-block" aria-labelledby="d-log">
-  <h2 class="d-h2" id="d-log">Case log</h2>
+  <h2 class="d-h2" id="d-log">{% t "ui.case_log" "Case log" %}</h2>
   <ol class="d-log">
-    {% for c in about_cases %}<li><a href="{{ c.card_link }}"><span class="d-log-no">CASE {{ forloop.counter|stringformat:"03d" }}</span><span class="d-log-img">{% if c.card_image_src %}<img src="{{ c.card_image_src }}" alt="" loading="lazy" />{% endif %}</span><span class="d-log-t">{{ c.title }}</span><span class="d-log-s">{{ c.category }}</span><span class="d-log-r">{{ c.my_role|default:"" }}</span><span class="d-log-p">{{ c.timeline|default:"" }}</span><span class="d-log-go">Open file</span></a></li>{% endfor %}
+    {% for c in about_cases %}<li><a href="{{ c.card_link }}"><span class="d-log-no">CASE {{ forloop.counter|stringformat:"03d" }}</span><span class="d-log-img">{% if c.card_image_src %}<img src="{{ c.card_image_src }}" alt="" loading="lazy" />{% endif %}</span><span class="d-log-t">{{ c.title }}</span><span class="d-log-s">{{ c.category }}</span><span class="d-log-r">{{ c.my_role|default:"" }}</span><span class="d-log-p">{{ c.timeline|default:"" }}</span><span class="d-log-go">{% t "ui.open_file" "Open file" %}</span></a></li>{% endfor %}
   </ol>
 </section>
 {% endif %}
@@ -59,7 +59,7 @@
 
 {% if about_practice %}
 <section class="b-wrap d-block" aria-labelledby="sk-h">
-  <h2 class="d-h2" id="sk-h">What I work with</h2>
+  <h2 class="d-h2" id="sk-h">{% t "ui.what_i_work_with" "What I work with" %}</h2>
   <div class="sk">
     <svg class="sk-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="sk-me" aria-hidden="true">{% if about.photo_src %}<img src="{{ about.photo_src }}" alt="" />{% endif %}</div>
@@ -85,27 +85,27 @@
 <!-- ===== Capabilities, drawn from the real work ===== -->
 {% if about_practice or about_industries or about_cases %}
 <section class="b-wrap d-block" aria-labelledby="d-cap">
-  <h2 class="d-h2" id="d-cap">Where I have worked</h2>
+  <h2 class="d-h2" id="d-cap">{% t "ui.where_i_have_worked" "Where I have worked" %}</h2>
   <div class="d-cap">
     {% if about_practice %}
     <div>
-      <h3>Practice</h3>
+      <h3>{% t "ui.practice" "Practice" %}</h3>
       <ul class="d-list">{% for item in about_practice %}<li>{{ item }}</li>{% endfor %}</ul>
     </div>
     {% endif %}
     {% if about_industries %}
     <div>
-      <h3>Industries worked in</h3>
+      <h3>{% t "ui.industries_worked_in" "Industries worked in" %}</h3>
       <ul class="d-tags">{% for item in about_industries %}<li class="b-tag">{{ item }}</li>{% endfor %}</ul>
     </div>
     {% endif %}
     {% if about_cases %}
     <div>
-      <h3>Selected work</h3>
+      <h3>{% t "ui.selected_work" "Selected work" %}</h3>
       <ul class="d-list d-list--links">
         {% for c in about_cases %}<li><a href="{{ c.card_link }}">{{ c.works_title|default:c.title }}</a><span>{{ c.category }}</span></li>{% endfor %}
       </ul>
-      <a class="b-link d-more" href="/works/">See all case archives</a>
+      <a class="b-link d-more" href="/works/">{% t "ui.see_all_case_archives" "See all case archives" %}</a>
     </div>
     {% endif %}
   </div>
@@ -115,7 +115,7 @@
 <!-- ===== Career timeline (only when entries exist) ===== -->
 {% if about_experience %}
 <section class="b-wrap d-block" aria-labelledby="d-exp">
-  <h2 class="d-h2" id="d-exp">Experience</h2>
+  <h2 class="d-h2" id="d-exp">{% t "ui.experience" "Experience" %}</h2>
   <ol class="d-timeline">
     {% for e in about_experience %}
     <li class="d-entry">
@@ -137,7 +137,7 @@
 <section class="b-wrap d-block d-two" aria-label="Education and certifications">
   {% if about_education %}
   <div>
-    <h2 class="d-h2">Education</h2>
+    <h2 class="d-h2">{% t "ui.education" "Education" %}</h2>
     <ul class="d-credentials">
       {% for e in about_education %}<li><strong>{{ e.title }}</strong>{% if e.organisation %}<span>{{ e.organisation }}</span>{% endif %}{% if e.period %}<small>{{ e.period }}</small>{% endif %}{% if e.description %}<div>{{ e.description|rich }}</div>{% endif %}</li>{% endfor %}
     </ul>
@@ -145,7 +145,7 @@
   {% endif %}
   {% if about_certifications %}
   <div>
-    <h2 class="d-h2">Certifications</h2>
+    <h2 class="d-h2">{% t "ui.certifications" "Certifications" %}</h2>
     <ul class="d-credentials">
       {% for e in about_certifications %}<li><strong>{{ e.title }}</strong>{% if e.organisation %}<span>{{ e.organisation }}</span>{% endif %}{% if e.period %}<small>{{ e.period }}</small>{% endif %}{% if e.description %}<div>{{ e.description|rich }}</div>{% endif %}</li>{% endfor %}
     </ul>
@@ -157,7 +157,7 @@
 <!-- ===== Design philosophy ===== -->
 {% if about.quote %}
 <section class="b-wrap d-block" aria-labelledby="d-phil">
-  <h2 class="d-h2" id="d-phil">Design philosophy</h2>
+  <h2 class="d-h2" id="d-phil">{% t "ui.design_philosophy" "Design philosophy" %}</h2>
   <figure class="d-note b-paper">
     <span class="d-tape" aria-hidden="true"></span>
     <blockquote><p>{{ about.quote|rich }}</p></blockquote>

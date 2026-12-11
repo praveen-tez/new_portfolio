@@ -4,6 +4,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="/css/bureau/dossier.css?v=1" />
+<link rel="stylesheet" href="/css/bureau/report.css?v=1" />
 {% endblock %}
 
 {% block content %}
@@ -21,6 +22,10 @@
     {% endif %}
     <div class="d-prose">{{ page.content|rich }}</div>
   </div>
+
+  {% for b in page.blocks.all %}{% if b.enabled %}
+  <section class="d-doc-body" id="{{ b|anchor_for }}">{% if b.block_type == 'html' %}{{ b.body|safe }}{% else %}{% include "pages/case_studies/_block.html" with exhibit=forloop.counter %}{% endif %}</section>
+  {% endif %}{% endfor %}
 
   {% if page.quote %}
   <figure class="d-note b-paper d-note--doc"><span class="d-tape" aria-hidden="true"></span><blockquote><p>{{ page.quote|safe }}</p></blockquote></figure>

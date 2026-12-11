@@ -22,9 +22,6 @@ from django.conf import settings
 from django.conf.urls.static import static
 from portfolio import views
 
-admin.site.site_header = "Admin"
-admin.site.site_title = "Admin Portal"
-admin.site.index_title = "Welcome to Portfolio Admin"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home_view, name='home'),
@@ -51,7 +48,7 @@ urlpatterns = [
     path('privacy-policy/', views.page_detail_view, {'slug': 'privacy-policy'}, name='privacy'),
     path('terms/', views.page_detail_view, {'slug': 'terms'}, name='terms'),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
-    path('sitemap.xml', TemplateView.as_view(template_name='sitemap.xml', content_type='application/xml')),
+    path('sitemap.xml', views.sitemap_view),
     path('<slug:slug>/', views.page_detail_view, name='page_detail'),
 ]
 

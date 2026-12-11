@@ -6,15 +6,15 @@
 
 {% block content %}
 {% load portfolio_tags %}{% t "products.heading" "Products I built, tested and shipped" as hero_title %}{% t "products.intro" "Each specimen below started as a question. Here is the objective, the build, and where you can try it." as hero_lead %}
-{% include "pages/partials/_page_hero.html" with hero_status="Experimental lab" hero_href="#lab" hero_button="See the products" hero_scan="Lab access granted" %}
+{% t "ui.experimental_lab" "Experimental lab" as ui_hero_status %}{% t "ui.see_the_products" "See the products" as ui_hero_button %}{% t "ui.lab_access_granted" "Lab access granted" as ui_hero_scan %}{% include "pages/partials/_page_hero.html" with hero_status=ui_hero_status hero_href="#lab" hero_button=ui_hero_button hero_scan=ui_hero_scan %}
 
 <div class="b-wrap" id="lab">
   {% if products|length > 1 %}
   <div class="lab-filters" role="group" aria-label="Filter specimens">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="live" aria-pressed="false">Live</button>
-    <button type="button" data-f="beta" aria-pressed="false">Beta</button>
-    <button type="button" data-f="building" aria-pressed="false">In build</button>
+    <button type="button" data-f="all" aria-pressed="true">{% t "ui.all" "All" %}</button>
+    <button type="button" data-f="live" aria-pressed="false">{% t "ui.live" "Live" %}</button>
+    <button type="button" data-f="beta" aria-pressed="false">{% t "ui.beta" "Beta" %}</button>
+    <button type="button" data-f="building" aria-pressed="false">{% t "ui.in_build" "In build" %}</button>
   </div>
   {% endif %}
 
@@ -31,21 +31,21 @@
         <p class="lab-id"><span>Specimen {{ forloop.counter|stringformat:"02d" }}</span><span class="b-tag {% if p.status == 'live' %}b-tag--ok{% elif p.status == 'building' or p.status == 'beta' %}b-tag--hot{% endif %}">{{ p.get_status_display }}</span></p>
         <h2>{{ p.name }}</h2>
         {% if p.tagline %}<p class="lab-tag">{{ p.tagline }}</p>{% endif %}
-        {% if p.objective %}<div class="lab-obj"><small>Objective</small>{{ p.objective }}</div>{% endif %}
+        {% if p.objective %}<div class="lab-obj"><small>{% t "ui.objective" "Objective" %}</small>{{ p.objective }}</div>{% endif %}
         {% if p.description %}<p class="lab-desc">{{ p.description }}</p>{% endif %}
         {% if p.tech_list %}<div class="lab-tech">{% for t in p.tech_list %}<span class="b-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
         <div class="lab-act">
           {% if p.live_url %}<a class="b-btn b-btn--primary" href="{{ p.live_url }}" target="_blank" rel="noopener">Open {{ p.name }}</a>{% endif %}
-          {% if p.store_url %}<a class="b-btn" href="{{ p.store_url }}" target="_blank" rel="noopener">Get the app</a>{% endif %}
-          {% if p.case_study %}<a class="b-btn" href="/case-studies/{{ p.case_study.slug }}/">Read the case file</a>{% endif %}
-          {% if p.source_url %}<a class="b-btn" href="{{ p.source_url }}" target="_blank" rel="noopener">View source</a>{% endif %}
+          {% if p.store_url %}<a class="b-btn" href="{{ p.store_url }}" target="_blank" rel="noopener">{% t "ui.get_the_app" "Get the app" %}</a>{% endif %}
+          {% if p.case_study %}<a class="b-btn" href="/case-studies/{{ p.case_study.slug }}/">{% t "ui.read_the_case_file" "Read the case file" %}</a>{% endif %}
+          {% if p.source_url %}<a class="b-btn" href="{{ p.source_url }}" target="_blank" rel="noopener">{% t "ui.view_source" "View source" %}</a>{% endif %}
         </div>
       </div>
     </article>
     {% empty %}
-    <div class="lab-empty">The lab is between experiments. New specimens soon.</div>
+    <div class="lab-empty">{% t "ui.the_lab_is_between_experiments_new_specimens_soon" "The lab is between experiments. New specimens soon." %}</div>
     {% endfor %}
-    <div class="lab-empty" id="labNone" hidden>No specimens with that status yet.</div>
+    <div class="lab-empty" id="labNone" hidden>{% t "ui.no_specimens_with_that_status_yet" "No specimens with that status yet." %}</div>
   </div>
 </div>
 {% endblock %}

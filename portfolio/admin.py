@@ -4,7 +4,7 @@ from django.utils.safestring import mark_safe
 from django.shortcuts import redirect
 from django.urls import path
 from django.utils.html import format_html
-from .models import TimelineEntry, AboutProfile, AboutSection, AboutActivity, SiteText, ContentBlock, SiteSection, Stat, TickerLine, ValueCard, ClientLogo, Testimonial, NavItem, SocialLink, MediaAsset, MobileNavigationLink, CaseStudy, Page, SiteSettings, Product, ContactMessage
+from .models import BoardGroup, TimelineEntry, AboutProfile, AboutSection, AboutActivity, SiteText, ContentBlock, SiteSection, Stat, TickerLine, ValueCard, ClientLogo, Testimonial, NavItem, SocialLink, MediaAsset, MobileNavigationLink, CaseStudy, Page, SiteSettings, Product, ContactMessage
 from .views import send_automated_whatsapp
 
 @admin.register(MobileNavigationLink)
@@ -47,6 +47,10 @@ class CaseStudyAdminForm(forms.ModelForm):
     class Meta:
         model = CaseStudy
         exclude = ('password_hash',)
+        help_texts = {
+            'card_image': 'The picture used on the homepage, board and Works page.',
+            'cover_image': 'The large picture at the top of the project page.',
+        }
 
     def clean(self):
         data = super().clean()
@@ -71,7 +75,6 @@ class ContentBlockInline(admin.StackedInline):
     model = ContentBlock
     fk_name = 'case_study'
     extra = 0
-    classes = ('collapse',)
     fieldsets = (
         (None, {'fields': (('order', 'enabled', 'block_type', 'stage'), ('nav_label', 'anchor'), 'heading', 'body'),
                 'description': 'Stage = which of the ten investigation-report chapters this block sits in. Leave it empty to continue the previous block\'s stage. Chapters with no blocks are hidden automatically.'}),
@@ -103,25 +106,26 @@ class CaseStudyAdmin(admin.ModelAdmin):
     form = CaseStudyAdminForm
     inlines = [ContentBlockInline]
     actions = [make_published, make_hidden, make_public]
-    list_display = ('thumb', 'title', 'is_published', 'show_on_home', 'show_on_works', 'access', 'use_legacy_page', 'order', 'view_link')
+    list_display = ('thumb', 'title', 'category', 'is_published', 'show_on_board', 'show_on_home', 'show_on_works', 'order', 'view_link')
     list_display_links = ('thumb', 'title')
-    list_editable = ('is_published', 'show_on_home', 'show_on_works', 'access', 'order')
-    list_filter = ('is_published', 'access', 'show_on_home', 'show_on_works', 'category')
+    list_editable = ('is_published', 'show_on_board', 'show_on_home', 'show_on_works', 'order')
+    list_filter = ('is_published', 'access', 'show_on_board', 'show_on_home', 'show_on_works', 'category')
     prepopulated_fields = {'slug': ('title',)}
     search_fields = ('title', 'card_description')
     ordering = ('order',)
     fieldsets = (
-        ('Visibility and access', {'fields': ('page_status', 'is_published', ('show_on_home', 'show_on_works'), 'access', 'new_password', 'clear_password'),
-            'description': 'Turn the project on or off, choose where it appears, and optionally lock it with its own password. Locked projects still show their card (with a lock) and ask for the password when opened.'}),
-        ('Basics', {'fields': ('title', 'slug', 'order', 'page_title', 'tagline')}),
-        ('Thumbnails and cover', {'fields': ('card_description', 'card_theme_class', ('card_image', 'card_image_url'), ('cover_image', 'cover_image_url'))}),
-        ('Works page card', {'fields': ('category', 'filter_group', 'works_title', 'works_description', 'works_gradient', ('works_image', 'works_image_url'), 'works_order', 'external_url')}),
-        ('Where the cards open', {'fields': ('use_legacy_page', 'legacy_url'),
-            'description': 'Off = the dynamic page built from the Content blocks below (iTNT layout). On = the original hand-built page.'}),
+        ('The project', {'fields': ('title', 'slug', 'category', 'tagline', 'card_description', 'card_image', 'cover_image'),
+            'description': 'This is all a new project needs. Add the report itself under Content blocks at the bottom of this page.'}),
+        ('Where it appears', {'fields': ('page_status', 'is_published', ('show_on_board', 'show_on_home', 'show_on_works'), 'access', 'new_password', 'clear_password'),
+            'description': 'Locked projects still show their card (with a lock) and ask for the password when opened.'}),
         ('Case file facts (shown at the top of the page)', {'fields': ('my_role', 'team', 'timeline', 'platform', 'tools'),
             'description': 'Exact role, team size, dates. Say what you personally owned. Empty fields are hidden on the page.'}),
         ('Results, decisions and reflection', {'fields': ('metrics', 'decisions', 'accessibility_notes', 'reflection'),
             'description': 'Real facts only. Metrics: <code>value | label | how it was measured</code>, one per line. Decisions: <code>Decision | What I chose | What I rejected | Why</code>. Each shows as its own section on the case-study page.'}),
+        ('Optional overrides', {'classes': ('collapse',), 'fields': (
+            'order', 'works_order', 'page_title', 'works_title', 'works_description', 'filter_group', 'external_url',
+            ('works_image', 'works_image_url'), 'card_image_url', 'cover_image_url', 'card_theme_class', 'works_gradient',
+            'use_legacy_page', 'legacy_url')}),
         ('Old text fields (used only if there are no content blocks)', {'classes': ('collapse',), 'fields': (
             'overview', 'role_and_timeline', 'problem_statement', 'challenges', 'goals', 'research', 'approach_and_ia', 'wireframes', 'visual_design',
             'testing_and_impact', 'conclusion_and_learnings', 'prototype_link', 'website_link',
@@ -223,10 +227,16 @@ class MediaAssetAdmin(admin.ModelAdmin):
         return obj.file.url
 
 
+@admin.register(BoardGroup)
+class BoardGroupAdmin(OrderedAdmin):
+    list_display = ('name', 'categories', 'order', 'enabled')
+
+
 @admin.register(Page)
 class PageAdmin(admin.ModelAdmin):
-    list_display = ('title', 'slug', 'is_published')
-    list_editable = ('is_published',)
+    list_display = ('title', 'slug', 'menu', 'is_published')
+    list_editable = ('menu', 'is_published')
+    inlines = [PageBlockInline]
     prepopulated_fields = {'slug': ('title',)}
     search_fields = ('title',)
 
@@ -372,11 +382,6 @@ class AboutSectionAdmin(admin.ModelAdmin):
     list_display = ('heading', 'order', 'enabled')
     list_editable = ('order', 'enabled')
     inlines = [AboutActivityInline]
-
-
-admin.site.site_header = 'Portfolio studio'
-admin.site.site_title = 'Portfolio studio'
-admin.site.index_title = 'Edit every page of the site'
 
 
 @admin.register(TimelineEntry)

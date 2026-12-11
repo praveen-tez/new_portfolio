@@ -10,14 +10,14 @@
 
 {% block content %}
 {% t "works.heading" "Selected work" as hero_title %}{% t "works.intro" "Web, mobile and AI products, designed end to end with the teams below." as hero_lead %}
-{% include "pages/partials/_page_hero.html" with hero_status="Case archives" hero_href="#archive" hero_button="Open the files" hero_scan="Archive unlocked" %}
+{% t "ui.case_archives" "Case archives" as ui_hero_status %}{% t "ui.open_the_files" "Open the files" as ui_hero_button %}{% t "ui.archive_unlocked" "Archive unlocked" as ui_hero_scan %}{% include "pages/partials/_page_hero.html" with hero_status=ui_hero_status hero_href="#archive" hero_button=ui_hero_button hero_scan=ui_hero_scan %}
 
 <section class="arch b-section" id="archive" aria-label="Project archive">
   <div class="b-wrap">
 
     <div class="arch-bar">
       <div class="arch-filters" role="group" aria-label="Filter projects by industry">
-        <button type="button" class="arch-chip" data-filter="all" aria-pressed="true">All <span>{{ total }}</span></button>
+        <button type="button" class="arch-chip" data-filter="all" aria-pressed="true">{% t "ui.all" "All" %} <span>{{ total }}</span></button>
         {% for key, label, n in filters %}<button type="button" class="arch-chip" data-filter="{{ key }}" aria-pressed="false">{{ label }} <span>{{ n }}</span></button>
         {% endfor %}
       </div>
@@ -41,18 +41,18 @@
 
             {% if p.brief.problem or p.brief.solution %}
             <ol class="arch-steps">
-              {% if p.brief.problem %}<li><b>Reported</b><span>{{ p.brief.problem }}</span></li>{% endif %}
-              {% if p.brief.evidence %}<li><b>Evidence</b><span>{{ p.brief.evidence }}</span></li>{% endif %}
-              {% if p.brief.solution %}<li><b>Solved</b><span>{{ p.brief.solution }}</span></li>{% endif %}
+              {% if p.brief.problem %}<li><b>{% t "ui.reported" "Reported" %}</b><span>{{ p.brief.problem }}</span></li>{% endif %}
+              {% if p.brief.evidence %}<li><b>{% t "ui.evidence" "Evidence" %}</b><span>{{ p.brief.evidence }}</span></li>{% endif %}
+              {% if p.brief.solution %}<li><b>{% t "ui.solved" "Solved" %}</b><span>{{ p.brief.solution }}</span></li>{% endif %}
             </ol>
             {% endif %}
             <dl class="arch-facts">
-              {% if p.my_role %}<div><dt>My role</dt><dd>{{ p.my_role }}</dd></div>{% endif %}
-              {% if p.outcome %}<div><dt>Outcome</dt><dd><strong>{{ p.outcome.0 }}</strong> {{ p.outcome.1 }}</dd></div>{% endif %}
-              <div><dt>Status</dt><dd>{% if p.has_page %}Open case file{% elif p.external_url %}Live site only{% else %}Coming soon{% endif %}{% if p.is_protected %}. Private, password needed{% endif %}</dd></div>
+              {% if p.my_role %}<div><dt>{% t "ui.my_role" "My role" %}</dt><dd>{{ p.my_role }}</dd></div>{% endif %}
+              {% if p.outcome %}<div><dt>{% t "ui.outcome" "Outcome" %}</dt><dd><strong>{{ p.outcome.0 }}</strong> {{ p.outcome.1 }}</dd></div>{% endif %}
+              <div><dt>{% t "ui.status" "Status" %}</dt><dd>{% if p.has_page %}Open case file{% elif p.external_url %}Live site only{% else %}Coming soon{% endif %}{% if p.is_protected %}. Private, password needed{% endif %}</dd></div>
             </dl>
 
-            {% if p.external_url %}<p class="arch-ext"><a href="{{ p.external_url }}" target="_blank" rel="noopener" class="b-link">Live site<span class="arch-sr"> for {{ p.works_title|default:p.title }} (opens in a new tab)</span></a></p>{% endif %}
+            {% if p.external_url %}<p class="arch-ext"><a href="{{ p.external_url }}" target="_blank" rel="noopener" class="b-link">{% t "ui.live_site" "Live site" %}<span class="arch-sr"> for {{ p.works_title|default:p.title }} (opens in a new tab)</span></a></p>{% endif %}
           </div>
 
           <figure class="arch-evidence" aria-hidden="true">
@@ -64,11 +64,11 @@
       {% endfor %}
     </ol>
 
-    <p class="arch-empty" hidden>No cases in this industry yet.</p>
+    <p class="arch-empty" hidden>{% t "ui.no_cases_in_this_industry_yet" "No cases in this industry yet." %}</p>
 
     <aside class="arch-close">
-      <p class="b-serif">Have a problem worth investigating?</p>
-      <a href="/contact/" class="b-btn b-btn--primary">Open a conversation</a>
+      <p class="b-serif">{% t "works.closing" "Have a problem worth investigating?" %}</p>
+      <a href="/contact/" class="b-btn b-btn--primary">{% t "works.closing_button" "Open a conversation" %}</a>
     </aside>
   </div>
 </section>

@@ -1,5 +1,5 @@
 from django.conf import settings as django_settings
-from .models import SiteText, MobileNavigationLink, SiteSettings, SiteSection, NavItem, SocialLink
+from .models import Page, SiteText, MobileNavigationLink, SiteSettings, SiteSection, NavItem, SocialLink
 
 def mobile_navigation(request):
     links = MobileNavigationLink.objects.filter(is_active=True).order_by('order')
@@ -29,6 +29,9 @@ def site_content(request):
     for sec in SiteSection.objects.all():
         sections[sec.key] = sec
     nav = list(NavItem.objects.filter(enabled=True))
+    # Pages that ask for a menu link are added after the hand-made links.
+    nav += [NavItem(label=p.title, url=f'/{p.slug}/', location=p.menu)
+            for p in Page.objects.filter(is_published=True).exclude(menu='').order_by('id')]
     return {
         'texts': dict(SiteText.objects.values_list('key', 'value')),
         'hs': sections,

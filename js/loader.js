@@ -1,4 +1,5 @@
-/* Particle iris intro. Points gather into an eye, the iris tracks the pointer, locks, and the pupil opens onto the page. */
+/* Intro: a small iris reader checks you in. Greyscale like a near-infrared scanner, with the two boundary circles
+   and the bit code that iris recognition really uses. Decorative: no camera, only the pointer is read. */
 (function () {
   var el = document.getElementById('loader'), seen = false, force = /[?&]intro/.test(location.search);
   if (!el) return;
@@ -6,89 +7,152 @@
   var canvas = el.querySelector('canvas'), ctx = canvas.getContext && canvas.getContext('2d');
   if (!ctx || (!force && (seen || /[?&]static/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches))) { el.remove(); return; }
 
-  var msg = el.querySelector('.ld-msg'), W, H, R, cx, cy, parts = [], start = null, done = false, locked = false;
-  var look = { x: 0, y: 0 }, aim = { x: 0, y: 0 }, pointed = false;
-  var CREAM = '233,225,207', GOLD = '217,184,74', RED = '208,58,64';
+  var msg = el.querySelector('.ld-msg'), words = {
+    looking: el.dataset.looking, scanning: el.dataset.scanning, found: el.dataset.found
+  };
+  var W, H, R, cx, cy, iris, start = null, done = false;
+  var look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  var LINE = '214,224,230', RED = '232,72,80', GREEN = '92,201,140', INK = '#0a0b0d';
+  var LOOK = .45, SCAN = 1.35, FOUND = 3.0, OPEN = 3.75, END = 4.15;   /* seconds */
+  var bits = [];
+  for (var n = 0; n < 192; n++) bits.push(Math.random() < .5);
+
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }
+  function rgba(c, a) { return 'rgba(' + c + ',' + a.toFixed(3) + ')'; }
+  function ring(r, a0, a1) { ctx.beginPath(); ctx.arc(cx, cy, r, a0 || 0, a1 === undefined ? 6.2832 : a1); ctx.stroke(); }
+
+  /* smooth value noise that wraps around the circle */
+  var grid = [];
+  for (n = 0; n < 4096; n++) grid.push(Math.random());
+  function noise(x, y, period) {
+    var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+    function at(i, j) { return grid[(((i % period) + period) % period * 57 + j * 131) & 4095]; }
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var top = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * fx, low = at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * fx;
+    return top + (low - top) * fy;
+  }
+
+  /* the iris texture is computed pixel by pixel once: radial fibres, collarette, crypts, soft outer edge */
+  function drawIris(r, d) {
+    var side = Math.ceil(r * 2.4 * d), c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = c.height = side;
+    var img = g.createImageData(side, side), out = img.data, mid = side / 2, full = r * d;
+    for (var y = 0; y < side; y++) {
+      for (var x = 0; x < side; x++) {
+        var dx = x - mid, dy = y - mid, q = Math.sqrt(dx * dx + dy * dy) / full, i = (y * side + x) * 4, v, a = 1;
+        if (q > 1.18) continue;
+        if (q > 1) { v = 38 - (q - 1) * 120; a = clamp((1.18 - q) / .18) * .8; }   /* dim white of the eye */
+        else {
+          var turn = (Math.atan2(dy, dx) / 6.2832 + .5) + (noise((Math.atan2(dy, dx) / 6.2832 + .5) * 14, q * 4, 14) - .5) * .012;
+          var coarse = noise(turn * 28, q * 3, 28), fine = noise(turn * 96, q * 3.5, 96), hair = noise(turn * 220, q * 7, 220);
+          v = 104 + (coarse - .5) * 78 + (fine - .5) * 104 + (hair - .5) * 66;
+          var band = (q - .52 - (coarse - .5) * .13) / .045;
+          v += 54 * Math.exp(-band * band);                                          /* collarette */
+          var pit = noise(turn * 36, q * 9, 36);
+          if (pit < .34 && q > .55 && q < .82) v -= (.34 - pit) * 170;                /* crypts */
+          if (q < .48) v -= (.48 - q) * 90;
+          v *= 1 - clamp((q - .82) / .18) * .62;                                      /* limbal ring */
+          if (q > .965) v = v + (38 - v) * (q - .965) / .035;
+        }
+        v = v < 6 ? 6 : v > 235 ? 235 : v;
+        out[i] = v * .93; out[i + 1] = v * .98; out[i + 2] = v; out[i + 3] = a * 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+  }
 
   function size() {
     var d = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    R = Math.min(W * .2, H * .19, 150); cx = W / 2; cy = H * .44;
-    build();
+    R = Math.round(Math.max(64, Math.min(96, W * .21, H * .13)));
+    cx = W / 2; cy = H * .43;
+    iris = drawIris(R, d);
+    msg.style.top = Math.round(cy + R * 1.72 + 22) + 'px';
   }
-  function add(kind, tx, ty, color, s) {
-    var a = Math.random() * 6.283, far = Math.max(W, H) * (.3 + Math.random() * .6);
-    parts.push({ k: kind, tx: tx, ty: ty, sx: Math.cos(a) * far, sy: Math.sin(a) * far, c: color, s: s, d: Math.random() * .35, p: Math.random() * 6.283 });
-  }
-  function build() {
-    parts = [];
-    var i, a, r, n = W < 700 ? .55 : 1;
-    for (i = 0; i < 1500 * n; i++) {               /* iris fibres */
-      a = Math.floor(Math.random() * 120) / 120 * 6.283 + (Math.random() - .5) * .02;
-      r = R * (.34 + Math.pow(Math.random(), .8) * .62);
-      add('fibre', Math.cos(a) * r, Math.sin(a) * r, r < R * .5 ? RED : (Math.random() < .75 ? GOLD : CREAM), .8 + Math.random() * 1.1);
-    }
-    for (i = 0; i < 260 * n; i++) { a = i / (260 * n) * 6.283; add('iris', Math.cos(a) * R, Math.sin(a) * R, CREAM, 2); }
-    for (i = 0; i <= 420 * n; i++) {               /* eyelids */
-      var u = i / (420 * n) * 2 - 1, y = Math.pow(1 - u * u, .85) * R * 1.28;
-      add('lid', u * R * 2.35, -y + (Math.random() - .5) * 3, CREAM, 1.9);
-      add('lid', u * R * 2.35, y + (Math.random() - .5) * 3, CREAM, 1.9);
-    }
-  }
-  function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3); }
+
+  function stageAt(t) { return t < LOOK ? 'waking' : t < SCAN ? 'looking' : t < FOUND ? 'scanning' : 'found'; }
 
   function frame(now) {
     if (done) return;
     if (start === null) start = now;
-    var t = (now - start) / 1000;
-    if (!pointed && !locked) {                      /* look around on its own */
-      aim.x = t < 1.05 ? -.5 : t < 1.4 ? .55 : t < 1.7 ? .1 : 0;
-      aim.y = t < 1.05 ? -.1 : t < 1.4 ? .15 : t < 1.7 ? -.35 : 0;
-    }
-    if (t > 1.9 && !locked) { locked = true; aim.x = 0; aim.y = 0; msg.textContent = 'There you are'; el.classList.add('is-locked'); }
-    look.x += (aim.x - look.x) * .14; look.y += (aim.y - look.y) * .14;
-    var open = t < 2.45 ? 0 : Math.pow((t - 2.45) / .75, 3);   /* the pupil opens onto the page */
-    var blink = 1 - Math.max(0, 1 - Math.abs(t - 1.5) / .11) * .96;
-    var zoom = 1 + open * 7, ix = cx + look.x * R * .55, iy = cy + look.y * R * .4;
+    var t = (now - start) / 1000, stage = stageAt(t), scan = clamp((t - SCAN) / (FOUND - .1 - SCAN)), ok = stage === 'found';
+    if (el.dataset.stage !== stage) { el.dataset.stage = stage; if (words[stage]) msg.textContent = words[stage]; }
+    if (stage === 'scanning') msg.textContent = words.scanning + ' ' + Math.min(99, Math.max(1, Math.round(scan * 100))) + '%';
 
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#0b0c0e'; ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    var glow = ctx.createRadialGradient(ix, iy, R * .2, ix, iy, R * 1.9), lit = ease((t - .4) / .8) * blink;
-    glow.addColorStop(0, 'rgba(' + RED + ',' + (.26 * lit) + ')'); glow.addColorStop(.35, 'rgba(' + GOLD + ',' + (.14 * lit) + ')'); glow.addColorStop(1, 'rgba(' + GOLD + ',0)');
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i], g = ease((t - p.d) / .8), iris = p.k !== 'lid';
-      var ox = iris ? ix : cx, oy = iris ? iy : cy, spin = iris && locked ? Math.sin(t * 3 + p.p) * .012 : 0;
-      var tx = p.tx * Math.cos(spin) - p.ty * Math.sin(spin), ty = p.tx * Math.sin(spin) + p.ty * Math.cos(spin);
-      var x = (tx + (p.sx - tx) * (1 - g)) * (iris ? zoom : 1 + open * 2.4);
-      var y = (ty + (p.sy - ty) * (1 - g)) * blink * (iris ? zoom : 1 + open * 2.4);
-      var al = (.25 + .75 * g) * (.7 + .3 * Math.sin(t * 5 + p.p)) * (1 - Math.min(1, open * 1.1));
-      if (p.k === 'fibre') {                        /* short strands pointing at the pupil */
-        ctx.strokeStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; ctx.lineWidth = p.s;
-        ctx.beginPath(); ctx.moveTo(ox + x, oy + y); ctx.lineTo(ox + x * 1.12, oy + y * 1.12); ctx.stroke();
-      } else {
-        ctx.fillStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')';
-        ctx.fillRect(ox + x, oy + y, p.s, p.s);
+    var shown = ease(t / .6), locked = ease((t - SCAN) / .45), tone = ok ? GREEN : RED;
+    if (stage === 'scanning' || ok) { aim.x = aim.y = 0; }
+    look.x += (aim.x - look.x) * .08; look.y += (aim.y - look.y) * .08;
+    var ix = cx + look.x * R * .11, iy = cy + look.y * R * .08;
+    var pupil = R * (.37 - .07 * locked + Math.sin(t * 3.1) * .006);
+
+    ctx.globalAlpha = 1; ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+
+    /* the eye */
+    ctx.save();
+    ctx.globalAlpha = shown;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, 6.2832); ctx.clip();
+    ctx.drawImage(iris, ix - R * 1.2, iy - R * 1.2, R * 2.4, R * 2.4);
+    var hole = ctx.createRadialGradient(ix, iy, pupil * .9, ix, iy, pupil * 1.08);
+    hole.addColorStop(0, '#030304'); hole.addColorStop(1, 'rgba(3,3,4,0)');
+    ctx.fillStyle = hole; ctx.beginPath(); ctx.arc(ix, iy, pupil * 1.08, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(236,240,244,.92)'; ctx.beginPath(); ctx.arc(ix - pupil * .42, iy - pupil * .38, R * .028, 0, 6.2832); ctx.fill();
+    if (stage === 'scanning') {                          /* the reading line, over the eye only */
+      var pass = scan < .5 ? scan * 2 : 2 - scan * 2, sy = cy - R * 1.1 + R * 2.2 * pass, dir = scan < .5 ? -1 : 1;
+      var trail = ctx.createLinearGradient(0, sy, 0, sy + dir * R * .5);
+      trail.addColorStop(0, rgba(RED, .3)); trail.addColorStop(1, rgba(RED, 0));
+      ctx.fillStyle = trail; ctx.fillRect(cx - R * 1.2, Math.min(sy, sy + dir * R * .5), R * 2.4, R * .5);
+      ctx.fillStyle = rgba(RED, 1); ctx.fillRect(cx - R * 1.2, sy - .75, R * 2.4, 1.5);
+    }
+    ctx.restore();
+
+    /* the two boundaries the reader has found */
+    if (t > SCAN) {
+      ctx.setLineDash([3, 5]); ctx.lineDashOffset = -t * 14; ctx.lineWidth = 1; ctx.strokeStyle = rgba(tone, .95 * locked);
+      ctx.beginPath(); ctx.arc(ix, iy, pupil * 1.03, 0, 6.2832); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ix, iy, R * .985, 0, 6.2832); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    /* instrument: a graduated ring, two turning arcs and four sighting marks */
+    ctx.lineWidth = 1; ctx.strokeStyle = rgba(LINE, .28 * shown); ring(R * 1.3);
+    for (var i = 0; i < 72; i++) {
+      var a = i / 72 * 6.2832, long = i % 6 ? .035 : .08;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * 1.3, cy + Math.sin(a) * R * 1.3); ctx.lineTo(cx + Math.cos(a) * R * (1.3 + long), cy + Math.sin(a) * R * (1.3 + long)); ctx.stroke();
+    }
+    var spin = ok ? 0 : t * .9, grip = R * (1.55 - .06 * locked + (1 - shown) * .35);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = ok ? rgba(GREEN, .9) : rgba(LINE, .6 * shown);
+    ring(grip, spin, spin + 1.1); ring(grip, spin + 3.1416, spin + 4.2416);
+    ctx.strokeStyle = rgba(LINE, .5 * shown); ctx.lineWidth = 1;
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (s) {
+      ctx.beginPath(); ctx.moveTo(cx + s[0] * R * 1.62, cy + s[1] * R * 1.62); ctx.lineTo(cx + s[0] * R * 1.76, cy + s[1] * R * 1.76); ctx.stroke();
+    });
+    if (t > SCAN) {
+      ctx.lineWidth = 2.5; ctx.strokeStyle = rgba(tone, 1);
+      ring(R * 1.3, -1.5708, -1.5708 + 6.2832 * (ok ? 1 : scan));
+    }
+
+    /* the iris code being written, bit by bit */
+    var cols = 48, cell = Math.min(5, W * .8 / cols), left = cx - cols * cell / 2, top = cy + R * 1.72 + 62;
+    var filled = ok ? cols : Math.floor(scan * cols);
+    for (var c = 0; c < cols; c++) {
+      for (var row = 0; row < 4; row++) {
+        ctx.fillStyle = c < filled ? rgba(ok ? GREEN : LINE, bits[c * 4 + row] ? .85 : .16) : rgba(LINE, .07 * shown);
+        ctx.fillRect(left + c * cell, top + row * cell, cell - 1.5, cell - 1.5);
       }
     }
-    if (locked && !open) {                          /* a single ring closes on the pupil */
-      var k = ease((t - 1.9) / .45);
-      ctx.strokeStyle = 'rgba(' + CREAM + ',' + (1 - k * .55) + ')'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(ix, iy, R * (2 - k * 1.7), 0, 6.283); ctx.stroke();
-    }
-    if (open > 0) {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath(); ctx.arc(ix, iy, R * .3 + open * Math.hypot(W, H), 0, 6.283); ctx.fill();
-      el.classList.add('is-opening');
-    }
-    if (t > 3.2) { finish(); return; }
+
+    if (t > OPEN) el.style.opacity = 1 - ease((t - OPEN) / (END - OPEN));
+    if (t > END) { finish(); return; }
     requestAnimationFrame(frame);
   }
-  function follow(e) { if (locked) return; pointed = true; aim.x = (e.clientX / W - .5) * 2; aim.y = (e.clientY / H - .5) * 1.6; }
+
+  function follow(e) { pointed(e.clientX, e.clientY); }
+  function pointed(x, y) { aim.x = (x / W - .5) * 2; aim.y = (y / H - .5) * 2; }
   function finish() {
     if (done) return;
-    done = true; el.classList.add('is-done'); document.documentElement.style.overflow = '';
+    done = true; el.style.opacity = ''; el.classList.add('is-done'); document.documentElement.style.overflow = '';
     removeEventListener('pointermove', follow); removeEventListener('keydown', finish); removeEventListener('resize', size);
     setTimeout(function () { el.remove(); }, 400);
   }
@@ -99,5 +163,5 @@
   addEventListener('resize', size); addEventListener('pointermove', follow); addEventListener('keydown', finish);
   el.addEventListener('click', finish);
   requestAnimationFrame(frame);
-  setTimeout(finish, 4500); /* safety: never trap the page */
+  setTimeout(finish, 6000); /* safety: never trap the page */
 })();

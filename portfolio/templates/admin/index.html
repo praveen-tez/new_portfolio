@@ -1,0 +1,40 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static "admin/css/dashboard.css" %}">{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+{% if stats %}
+  <ul class="object-tools"><li><a class="addlink" href="{% url 'admin:portfolio_casestudy_add' %}">Add project</a></li></ul>
+  <div class="studio-stats">
+    {% for label, value, url in stats %}<a href="{% url 'admin:index' %}{{ url }}"{% if forloop.last and value %} class="is-alert"{% endif %}><b>{{ value }}</b><span>{{ label }}</span></a>{% endfor %}
+  </div>
+  <div class="studio-panels">
+    <section>
+      <div class="studio-head"><h2>Newest projects</h2><a href="{% url 'admin:portfolio_casestudy_changelist' %}">See all</a></div>
+      <ul class="studio-prints">
+        {% for p in recent_projects %}
+        <li><a href="{% url 'admin:portfolio_casestudy_change' p.pk %}">
+          <figure>{% firstof p.card_image_src p.works_image_src p.cover_src as shot %}{% if shot %}<img src="{{ shot }}" alt="">{% endif %}</figure>
+          <b>{{ p.title }}</b><small{% if not p.is_published %} class="is-off"{% endif %}>{% if p.is_published %}Published{% else %}Hidden{% endif %}</small>
+        </a></li>
+        {% empty %}<li>No projects yet. Add your first one.</li>{% endfor %}
+      </ul>
+    </section>
+    <section>
+      <div class="studio-head"><h2>Messages</h2><a href="{% url 'admin:portfolio_contactmessage_changelist' %}">See all</a></div>
+      <div class="module"><ul class="studio-inbox">
+        {% for m in recent_messages %}
+        <li><a href="{% url 'admin:portfolio_contactmessage_change' m.pk %}"><i aria-hidden="true">{{ m.name|default:"?"|slice:":1" }}</i><span><b>{{ m.name|default:"(no name)" }}</b><small>{{ m.created_at|date:"d M Y" }}</small></span>{% if not m.is_read %}<em>New</em>{% endif %}</a></li>
+        {% empty %}<li><a>No messages yet.</a></li>{% endfor %}
+      </ul></div>
+    </section>
+  </div>
+{% else %}
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+{% endif %}
+</div>
+{% endblock %}

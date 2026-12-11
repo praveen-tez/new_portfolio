@@ -55,12 +55,12 @@
     {% block site_css %}{% endblock %}
     {% block extra_head %}{% endblock %}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/css/bureau/loader.css?v=2" />
+    <link rel="stylesheet" href="/css/bureau/loader.css?v=4" />
 </head>
 
 <body class="{% block body_class %}body{% endblock %}">
     {% include "pages/partials/_loader.html" %}
-    <div class="b-path" aria-label="You are here"><div class="b-wrap"><span>teja-alamanda<i>/</i>{% if request.path == '/' %}headquarters{% else %}{{ request.path|slice:"1:-1"|default:"headquarters" }}{% endif %}</span></div></div>
+    <div class="b-path" aria-label="You are here"><div class="b-wrap"><span>{% t "ui.teja_alamanda" "teja-alamanda" %}<i>/</i>{% if request.path == '/' %}headquarters{% else %}{{ request.path|slice:"1:-1"|default:"headquarters" }}{% endif %}</span></div></div>
     {% block site_header %}
     <header id="navbar" class="b-nav">
         <div class="b-wrap">
@@ -97,7 +97,8 @@
                 <div class="b-foot-social">
                     {% for sl in social_links %}<a target="_blank" rel="noopener" href="{{ sl.url }}" aria-label="{{ sl.name }}">{% if sl.icon_src %}<img src="{{ sl.icon_src }}" alt="" />{% else %}{% icon sl "social-icon-font" %}{% endif %}</a>{% endfor %}
                 </div>
-                <nav class="b-foot-legal" aria-label="Legal">{% for n in nav_legal %}<a href="{{ n.url }}">{{ n.label }}</a>{% endfor %}{% if site_settings.google_analytics_id %}<button type="button" class="b-cookie-link" data-cookie-settings>Cookie settings</button>{% endif %}</nav>
+                {% if nav_footer %}<nav class="b-foot-legal" aria-label="Footer">{% for n in nav_footer %}<a href="{{ n.url }}"{% if n.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ n.label }}</a>{% endfor %}</nav>{% endif %}
+                <nav class="b-foot-legal" aria-label="Legal">{% for n in nav_legal %}<a href="{{ n.url }}">{{ n.label }}</a>{% endfor %}{% if site_settings.google_analytics_id %}<button type="button" class="b-cookie-link" data-cookie-settings>{% t "ui.cookie_settings" "Cookie settings" %}</button>{% endif %}</nav>
             </div>
         </footer>
     {% endblock %}
@@ -116,7 +117,7 @@
         {% if mobile_nav_links|length > 4 %}
         <div class="bottom-nav-item" id="more-nav-button" onclick="document.getElementById('mobile-more-menu').classList.add('active')">
             <i class="bx bx-menu"></i>
-            <span>More</span>
+            <span>{% t "ui.more" "More" %}</span>
         </div>
         {% endif %}
     </nav>
@@ -126,7 +127,7 @@
         <div class="more-sheet-overlay" onclick="document.getElementById('mobile-more-menu').classList.remove('active')"></div>
         <div class="more-sheet-content">
             <div class="more-sheet-header">
-                <h3>More Links</h3>
+                <h3>{% t "ui.more_links" "More Links" %}</h3>
                 <i class="bx bx-x close-more" onclick="document.getElementById('mobile-more-menu').classList.remove('active')"></i>
             </div>
             <div class="more-sheet-links">

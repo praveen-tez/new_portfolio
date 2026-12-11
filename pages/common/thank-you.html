@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
+{% load portfolio_tags %}
 {% block title %}Message received · Teja Alamanda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
 {% block content %}
 <section class="b-wrap util">
-  <p class="b-eyebrow">Message filed</p>
-  <h1>Received. <em>I’ll reply personally.</em></h1>
-  <p class="b-lead">Your message is in my inbox. Expect an answer from me, not an auto-responder.</p>
+  <p class="b-eyebrow">{% t "ui.message_filed" "Message filed" %}</p>
+  <h1>{% t "thanks.heading" "Received. <em>I’ll reply personally.</em>" %}</h1>
+  <p class="b-lead">{% t "thanks.text" "Your message is in my inbox. Expect an answer from me, not an auto-responder." %}</p>
   <div class="util-act">
-    <a href="/" class="b-btn b-btn--primary">Back to headquarters</a>
-    <a href="/works/" class="b-btn">Browse case archives</a>
+    <a href="/" class="b-btn b-btn--primary">{% t "ui.back_to_headquarters" "Back to headquarters" %}</a>
+    <a href="/works/" class="b-btn">{% t "ui.browse_case_archives" "Browse case archives" %}</a>
   </div>
 </section>
 {% endblock %}

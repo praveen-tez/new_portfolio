@@ -1,15 +1,16 @@
 {% extends 'base.html' %}
+{% load portfolio_tags %}
 {% block title %}Page not found · Teja Alamanda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
 {% block content %}
 <section class="b-wrap util">
-  <p class="b-eyebrow">Error 404 · Missing file</p>
-  <h1>This page is <em>not in the archive.</em></h1>
-  <p class="b-lead">The link may be old or mistyped. Start from headquarters and work back, or pick a drawer below.</p>
+  <p class="b-eyebrow">{% t "ui.error_404_missing_file" "Error 404 · Missing file" %}</p>
+  <h1>{% t "ui.this_page_is_not_in_the_archive" "This page is <em>not in the archive.</em>" %}</h1>
+  <p class="b-lead">{% t "ui.the_link_may_be_old_or_mistyped_start_from_headquarters_and_" "The link may be old or mistyped. Start from headquarters and work back, or pick a drawer below." %}</p>
   <div class="util-act">
-    <a href="/" class="b-btn b-btn--primary">Investigation Headquarters</a>
-    <a href="/works/" class="b-btn">Case Archives</a>
-    <a href="/contact/" class="b-btn">Report a broken link</a>
+    <a href="/" class="b-btn b-btn--primary">{% t "ui.investigation_headquarters" "Investigation Headquarters" %}</a>
+    <a href="/works/" class="b-btn">{% t "ui.case_archives_2" "Case Archives" %}</a>
+    <a href="/contact/" class="b-btn">{% t "ui.report_a_broken_link" "Report a broken link" %}</a>
   </div>
 </section>
 {% endblock %}

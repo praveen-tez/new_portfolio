@@ -1,14 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tejaalamanda.netlify.app/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/works/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/about/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/products/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/contact/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/privacy-policy/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/terms/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/project_4/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/project_11/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/project_2/</loc></url>
-  <url><loc>https://tejaalamanda.netlify.app/project_1/</loc></url>
-</urlset>
+{% for path in paths %}  <url><loc>https://tejaalamanda.netlify.app/{{ path }}</loc></url>
+{% endfor %}</urlset>

@@ -7,11 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/css/senior.css?v=1" />
 <link rel="stylesheet" href="/css/bureau/home.css?v=15" />
-<link rel="stylesheet" href="/css/bureau/crimeboard.css?v=20" />
+<link rel="stylesheet" href="/css/bureau/crimeboard.css?v=21" />
 <link rel="stylesheet" href="/css/bureau/hero.css?v=21" />
 <link rel="stylesheet" href="/css/bureau/lower.css?v=23" />
 <script src="/js/witness.js?v=1" defer></script>
-<script src="/js/crimeboard.js?v=1" defer></script>
+<script src="/js/crimeboard.js?v=2" defer></script>
 
 {% endblock %}
 
@@ -28,16 +28,16 @@
                         <p class="hf-role">{{ site_settings.hero_subtitle }}</p>
                         <p class="hf-lead">{% t "hero.title" "I design products that millions of people use." %} {% t "hero.lead" "6+ years of web, mobile and AI work for government, farming, education and health." %}</p>
                         <div class="hf-cta">
-                            <a href="#xboard" class="hf-btn hf-btn--primary">See the case board</a>
-                            <a href="/contact/" class="hf-btn">Hire me</a>
-                            <a href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener" class="hf-btn">Resume (PDF)</a>
+                            <a href="#xboard" class="hf-btn hf-btn--primary">{% t "hero.board_button" "See the case board" %}</a>
+                            <a href="/contact/" class="hf-btn">{% t "hero.hire_button" "Hire me" %}</a>
+                            <a href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener" class="hf-btn">{% t "hero.resume_button" "Resume (PDF)" %}</a>
                         </div>
                     </div>
                     <div class="hf-target">
                         <div class="hf-reticle" aria-hidden="true">
                             <i></i><i></i><i></i><i></i>
                             <div class="hf-print">{% include "pages/partials/_fingerprint.html" %}<em></em></div>
-                            <p>Identity confirmed</p>
+                            <p>{% t "hero.scan_label" "Identity confirmed" %}</p>
                         </div>
                         <dl class="hf-calls">{% for st in stats|slice:":3" %}<div><dt>{{ st.value }}</dt><dd>{{ st.label }}</dd></div>{% endfor %}</dl>
                     </div>
@@ -58,7 +58,7 @@
             <div class="b-wrap">
                 <header class="hq-index-head">
                     <h2>{{ hs.work.heading|default:"Case archives" }}</h2>
-                    <a class="b-link" href="/works/">Open the full archive</a>
+                    <a class="b-link" href="/works/">{% t "home.archive_link" "Open the full archive" %}</a>
                 </header>
                 <ol class="hq-list">
                     {% for case in case_studies %}
@@ -97,7 +97,7 @@
                 <div class="align-left">
                     <div class="bar1"></div>
                     <h2 class="section-title" style="color: #ffffff;">{{ hs.values.heading|default:"My Core Values" }}</h2>
-                    <p style="color:#ffffffb3;">{{ hs.values.description }} <span class="pm-hint">Tap a card to flip it.</span></p>
+                    <p style="color:#ffffffb3;">{{ hs.values.description }} <span class="pm-hint">{% t "ui.tap_a_card_to_flip_it" "Tap a card to flip it." %}</span></p>
                 </div>
                 <div class="cards-wrapper">
                     {% for v in value_cards %}
@@ -197,7 +197,7 @@
                     <div class="cm-box">
                         <button type="button" class="cm-close" aria-label="Close">&times;</button>
                         <h3 id="cm-h">{% t "modal.heading" "Let’s build something worth using" %}</h3>
-                        <p class="cm-sub">Hiring, or have a product that needs a sharper experience? Tell me where you are.</p>
+                        <p class="cm-sub">{% t "modal.intro" "Hiring, or have a product that needs a sharper experience? Tell me where you are." %}</p>
 
                         <form method="POST" action="{% url 'contact' %}" id="contactForm" novalidate>
                             {% csrf_token %}
@@ -205,34 +205,34 @@
 
                             <div class="input-row" style="display: flex; gap: 15px;">
                                 <div class="input-group" style="flex: 1;">
-                                    <label for="name">Name</label>
-                                    <input type="text" name="name" id="name" class="input-field" placeholder="Your name"
+                                    <label for="name">{% t "ui.name" "Name" %}</label>
+                                    <input type="text" name="name" id="name" class="input-field" placeholder="{% t "ui.your_name" "Your name" %}"
                                         required />
                                     <span class="error-message" id="nameError" role="alert"></span>
                                 </div>
 
                                 <div class="input-group" style="flex: 1;">
-                                    <label for="email">Email</label>
+                                    <label for="email">{% t "ui.email" "Email" %}</label>
                                     <input type="email" name="email" id="email" class="input-field"
-                                        placeholder="you@example.com" required />
+                                        placeholder="{% t "ui.youexamplecom" "you@example.com" %}" required />
                                     <span class="error-message" id="emailError" role="alert"></span>
                                 </div>
                             </div>
 
                             <div class="input-row direction-row" style="margin-top: 15px;">
                                 <div class="input-group full" style="width: 100%;">
-                                    <label for="phone">Phone number (optional)</label>
+                                    <label for="phone">{% t "ui.phone_number_optional" "Phone number (optional)" %}</label>
                                     <input type="tel" name="phone" id="phone" class="input-field"
-                                        placeholder="9876543210" pattern="^[0-9]{7,15}$"
+                                        placeholder="{% t "ui.9876543210" "9876543210" %}" pattern="^[0-9]{7,15}$"
                                         style="width: 100%; margin-left: 0;" />
                                     <span class="error-message" id="phoneError" role="alert"></span>
                                 </div>
                             </div>
 
                             <div class="input-group full" style="margin-top: 15px;">
-                                <label for="message">Message</label>
+                                <label for="message">{% t "ui.message" "Message" %}</label>
                                 <textarea name="message" id="message" class="input-field"
-                                    placeholder="What are you building, and where can design help most?" required></textarea>
+                                    placeholder="{% t "ui.what_are_you_building_and_where_can_design_help_most" "What are you building, and where can design help most?" %}" required></textarea>
                                 <span class="error-message" id="messageError" role="alert"></span>
                             </div>
 
@@ -245,7 +245,7 @@
                                     <polyline points="7 7 17 7 17 17"></polyline>
                                 </svg>
                             </button>
-                            <p class="legal-note">Your details are used only to reply to you. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
+                            <p class="legal-note">{% t "ui.your_details_are_used_only_to_reply_to_you_see_the" "Your details are used only to reply to you. See the" %} <a href="/privacy-policy/">{% t "ui.privacy_policy" "Privacy Policy" %}</a>.</p>
                         </form>
                     </div>
                 </dialog>

@@ -53,7 +53,7 @@
         if (!dragged && Math.abs(dx) + Math.abs(dy) < 6) return;
         dragged = true; node.classList.add('is-drag');
         node.style.setProperty('--x', Math.max(60, Math.min(1380, start[0] + dx)));
-        node.style.setProperty('--y', Math.max(60, Math.min(1120, start[1] + dy)));
+        node.style.setProperty('--y', Math.max(60, Math.min((+board.dataset.h || 1180) - 60, start[1] + dy)));
         draw();
       }
       function end() { node.classList.remove('is-drag'); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); }

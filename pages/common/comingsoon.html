@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
+{% load portfolio_tags %}
 {% block title %}Case file in progress · Teja Alamanda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
 {% block content %}
 <section class="b-wrap util">
-  <p class="b-eyebrow">Case file · In progress</p>
-  <h1>Still being <em>written up.</em></h1>
-  <p class="b-lead">I’m documenting this one properly, from the first question to the result. Check back soon.</p>
+  <p class="b-eyebrow">{% t "ui.case_file_in_progress" "Case file · In progress" %}</p>
+  <h1>{% t "ui.still_being_written_up" "Still being <em>written up.</em>" %}</h1>
+  <p class="b-lead">{% t "ui.im_documenting_this_one_properly_from_the_first_question_to_" "I’m documenting this one properly, from the first question to the result. Check back soon." %}</p>
   <div class="util-act">
-    <a href="/works/" class="b-btn b-btn--primary">Other case files</a>
-    <a href="/" class="b-btn">Back home</a>
+    <a href="/works/" class="b-btn b-btn--primary">{% t "ui.other_case_files" "Other case files" %}</a>
+    <a href="/" class="b-btn">{% t "ui.back_home" "Back home" %}</a>
   </div>
 </section>
 {% endblock %}

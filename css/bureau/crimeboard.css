@@ -1,4 +1,4 @@
-/* Crime board: scattered evidence on one canvas, joined by threads. Canvas is 1440x1180 and scaled to fit. */
+/* Crime board: scattered evidence on one canvas, joined by threads. Canvas is 1440 wide, --h tall (grows with the number of cases) and scaled to fit. */
 .xb{--cy:var(--yellow);--rd:#ff4d57;--am:#e8c15f;width:min(100vw - 2rem,1560px);position:relative;left:50%;transform:translateX(-50%);border:1px solid rgba(233,225,207,0.16);border-radius:6px;background:#0b0c0e;overflow:hidden}
 .xb-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:.75rem 1rem;border-bottom:1px solid rgba(233,225,207,0.14);font:400 .74rem var(--f-mono);color:#9a968c}
 .xb-bar p{margin:0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
@@ -6,9 +6,9 @@
 .xb-bar b{font:600 .95rem var(--f-display);color:#efeade}
 .xb-key span::before{content:"";display:inline-block;width:1.4rem;height:2px;margin-right:.4rem;vertical-align:middle;background:var(--rd)}
 .xb-key .k-case::before{background:var(--cy)}.xb-key .k-proof::before{background:var(--am)}
-.xb-view{position:relative;height:calc(1180px * var(--s,.9));
+.xb-view{position:relative;height:calc(var(--h,1180) * 1px * var(--s,.9));
  background:radial-gradient(60% 50% at 50% 42%,rgba(233,225,207,0.07),transparent 70%),linear-gradient(rgba(233,225,207,0.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(233,225,207,0.05) 1px,transparent 1px) 0 0/40px 40px}
-.xb-canvas{position:absolute;left:0;top:0;width:1440px;height:1180px;transform-origin:0 0;transform:scale(var(--s,.9))}
+.xb-canvas{position:absolute;left:0;top:0;width:1440px;height:calc(var(--h,1180) * 1px);transform-origin:0 0;transform:scale(var(--s,.9))}
 .xb-canvas ul{list-style:none;margin:0;padding:0}
 .xb-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .xb-threads path{fill:none;stroke-width:1.6;stroke:var(--cy);opacity:.55;transition:opacity .25s,stroke-width .25s;filter:drop-shadow(0 0 3px currentColor)}

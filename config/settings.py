@@ -42,14 +42,13 @@ if not DEBUG:
 # Application definition
 
 INSTALLED_APPS = [
-    'simpleui',
-    'django.contrib.admin',
+    'portfolio',  # before the admin so its admin/ templates win
+    'portfolio.admin_site.StudioAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'portfolio',
 ]
 
 MIDDLEWARE = [
@@ -145,72 +144,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 X_FRAME_OPTIONS = "SAMEORIGIN"
 SILENCED_SYSTEM_CHECKS = ["security.W019"]
-
-SIMPLEUI_HOME_INFO = False
-SIMPLEUI_ANALYSIS = False
-SIMPLEUI_HOME_QUICK = False
-SIMPLEUI_HOME_ACTION = False
-SIMPLEUI_LOGO = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
-
-SIMPLEUI_CONFIG = {
-    'system_keep': False,
-    'dynamic': True,
-    'menus': [
-        {
-            'name': 'Content',
-            'icon': 'fas fa-pen-nib',
-            'models': [
-                {
-                    'name': 'Projects',
-                    'icon': 'fas fa-briefcase',
-                    'url': 'portfolio/casestudy/'
-                },
-                {
-                    'name': 'Static Pages',
-                    'icon': 'fas fa-file-alt',
-                    'url': 'portfolio/page/'
-                },
-                {
-                    'name': 'Mobile Menus',
-                    'icon': 'fas fa-bars',
-                    'url': 'portfolio/mobilenavigationlink/'
-                },
-                {
-                    'name': 'Settings',
-                    'icon': 'fas fa-sliders-h',
-                    'url': 'portfolio/sitesettings/'
-                },
-                {
-                    'name': 'Inquiries',
-                    'icon': 'fas fa-envelope',
-                    'url': 'portfolio/contactmessage/'
-                }
-            ]
-        },
-        {
-            'name': 'Reports & Analytics',
-            'icon': 'fas fa-chart-line',
-            'models': [
-                {
-                    'name': 'Google Analytics',
-                    'icon': 'fas fa-chart-pie',
-                    'url': 'https://analytics.google.com/'
-                }
-            ]
-        },
-        {
-            'name': 'Access',
-            'icon': 'fas fa-shield-alt',
-            'models': [
-                {
-                    'name': 'Users',
-                    'icon': 'fas fa-user-circle',
-                    'url': 'auth/user/'
-                }
-            ]
-        }
-    ]
-}
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

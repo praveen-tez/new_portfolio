@@ -61,15 +61,19 @@ If you need to quickly spin up a text-based page (like a Privacy Policy, Terms &
 
 ---
 
-## 🚀 How to Add a New Custom Case Study (Developer Workflow)
-If you design a brand new case study in HTML (like you did for iTNT) and want to add it to the site:
+## 🚀 How to Add a New Project (admin only, no code)
 
-1. **Save your HTML file** into the `pages/case_studies/` folder.
-2. **Open `config/urls.py`** and add a new route for it.
-   *(e.g., `path('my-new-project/', TemplateView.as_view(template_name='pages/case_studies/new_project.html')),`)*
-3. **Go to the Django Admin**, create a new `Case Study` card, and set the `Website link` to `/my-new-project/`.
+1. Open `/admin/` and choose **Projects → Add**.
+2. Fill in **1. The project**: title, category, tagline, short description and the two pictures.
+3. Add the report under **Content blocks** at the bottom of the same page, then **Save**.
 
-That's it! Your new case study is live.
+The project is then listed on the homepage, the investigation board, the Works page and the sitemap. Untick **Show on board / home / works** to leave it off any of them. The board grows when it runs out of space. The report page can be opened once it has content blocks; until then the card says "Coming soon".
+
+Headings, buttons, form labels and other page sentences are under **Pages and text → Site texts**.
+
+* **Board groups** (under Projects) name the lines of work on the homepage board and say which categories belong to each.
+* **A new Page** can add its own link: set **Show a link in** to the top menu, footer or legal links. It can also hold content blocks.
+* Adding something new asks you to confirm before it goes onto the website.
 
 ---
 

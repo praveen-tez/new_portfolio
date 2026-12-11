@@ -1,7 +1,8 @@
-{# Intro: an iris made of light assembles, follows you, then opens into the site. Decorative only, no camera. Once per tab; add ?intro to replay. #}
-<div class="ld" id="loader" role="status" aria-label="Loading portfolio" hidden>
+{% load portfolio_tags %}{# Intro: a small iris reader verifies you, then lets you into the site. Decorative only, no camera. Once per tab; add ?intro to replay. #}
+{% t "loader.looking" "Align your eye" as ld_looking %}{% t "loader.scanning" "Verifying identity" as ld_scanning %}{% t "loader.found" "Access granted" as ld_found %}
+<div class="ld" id="loader" role="status" aria-label="Loading portfolio" data-looking="{{ ld_looking }}" data-scanning="{{ ld_scanning }}" data-found="{{ ld_found }}" hidden>
   <canvas aria-hidden="true"></canvas>
-  <p class="ld-msg">Looking for you</p>
-  <button type="button" class="ld-skip">Skip</button>
+  <p class="ld-msg">{{ ld_looking }}</p>
+  <button type="button" class="ld-skip">{% t "loader.skip" "Skip" %}</button>
 </div>
-<script src="/js/loader.js?v=3"></script>
+<script src="/js/loader.js?v=5"></script>

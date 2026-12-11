@@ -1,4 +1,4 @@
-{# Same hero as the homepage: heading on the left, fingerprint scan and three figures on the right. #}
+{% load portfolio_tags %}{# Same hero as the homepage: heading on the left, fingerprint scan and three figures on the right. #}
 <div class="b-wrap">
   <header class="hf">
     <div class="hf-main">
@@ -7,7 +7,7 @@
       <p class="hf-lead">{{ hero_lead }}</p>
       <div class="hf-cta">
         <a href="{{ hero_href }}" class="hf-btn hf-btn--primary">{{ hero_button }}</a>
-        <a href="/contact/" class="hf-btn">Hire me</a>
+        <a href="/contact/" class="hf-btn">{% t "hero.hire_button" "Hire me" %}</a>
       </div>
     </div>
     <div class="hf-target">
