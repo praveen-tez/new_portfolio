@@ -1,31 +1,9 @@
-{# The admin menu: always visible on the left, same list on every screen. #}
+{# The admin menu: five places, nothing else. Everything below those is reached from inside them. #}
 <nav class="studio-nav" aria-label="Admin menu">
   <a class="studio-brand" href="{% url 'admin:index' %}"><img src="/assets/logos/TA Logo_White.webp" alt="" height="26">{{ site_header }}</a>
-  <div class="studio-search"><input type="search" id="studio-filter" placeholder="Search menu" aria-label="Search menu"></div>
   <div class="studio-links">
-    {% url 'admin:index' as home %}
-    <a href="{{ home }}"{% if request.path == home %} aria-current="page"{% endif %}><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>Dashboard</span></a>
-    {% for app in available_apps %}
-    <section>
-      <h2><button type="button" aria-expanded="true">{{ app.name }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h2>
-      {% for model in app.models %}{% if model.admin_url %}
-      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}><i class="fa-solid {{ model.icon }}" aria-hidden="true"></i><span>{{ model.menu_name }}</span></a>
-      {% endif %}{% endfor %}
-    </section>
+    {% for key, name, hint, icon, url, badge in studio_menu.0 %}
+    <a href="{{ url }}"{% if studio_menu.1 == key %} aria-current="page"{% endif %} title="{{ hint }}"><i class="{{ icon }}" aria-hidden="true"></i><span>{{ name }}</span>{% if badge %}<em class="studio-badge">{{ badge }}</em>{% endif %}</a>
     {% endfor %}
   </div>
 </nav>
-<script>
-(function () {
-  var box = document.getElementById('studio-filter'), nav = box.closest('.studio-nav');
-  box.addEventListener('input', function () {
-    var q = box.value.trim().toLowerCase();
-    nav.querySelectorAll('section').forEach(function (s) {
-      var any = false;
-      s.querySelectorAll('a').forEach(function (a) { a.hidden = a.textContent.toLowerCase().indexOf(q) < 0; any = any || !a.hidden; });
-      s.hidden = !any;
-      if (q) s.classList.remove('is-folded');
-    });
-  });
-})();
-</script>

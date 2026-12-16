@@ -1,0 +1,55 @@
+<div class="pg-tabs" role="tablist" aria-label="Pages">
+  <button type="button" role="tab" id="pg-tab-built" aria-controls="pg-built">Built-in pages <span>{{ built_in|length }}</span></button>
+  <button type="button" role="tab" id="pg-tab-own" aria-controls="pg-own">Your own pages <span>{{ own|length }}</span></button>
+</div>
+<div id="pg-built" role="tabpanel" aria-labelledby="pg-tab-built">
+<ul class="hub-rows">
+  {% for name, path, what, url, label in built_in %}
+  <li><div class="hub-main"><h3>{{ name }}</h3><p>{{ what }} <code>{{ path }}</code></p></div>
+    <div class="hub-acts">
+      <a class="ib" href="{{ path }}" target="_blank" rel="noopener" data-tip="View on site" aria-label="View on site"><i class="icon-external-link" aria-hidden="true"></i></a>
+      <a class="ib is-edit" href="{{ url }}" data-tip="Edit" aria-label="Edit {{ name }}"><i class="icon-pen" aria-hidden="true"></i></a>
+    </div></li>
+  {% endfor %}
+</ul>
+</div>
+<div id="pg-own" role="tabpanel" aria-labelledby="pg-tab-own">
+<ul class="hub-rows">
+  {% for p in own %}
+  <li class="{% if not p.published %}is-off{% endif %}"><div class="hub-main"><h3>{{ p.title }}<em class="hub-state{% if not p.published %} is-off{% endif %}">{% if p.published %}Published{% else %}Hidden{% endif %}</em></h3><p><code>{{ p.path }}</code></p></div>
+    <div class="hub-acts">
+      <a class="ib" href="{{ p.path }}{% if not p.published %}?preview=1{% endif %}" target="_blank" rel="noopener" data-tip="View on site" aria-label="View on site"><i class="icon-external-link" aria-hidden="true"></i></a>
+      <a class="ib is-edit" href="{{ p.edit }}" data-tip="Edit" aria-label="Edit {{ p.title }}"><i class="icon-pen" aria-hidden="true"></i></a>
+      <form method="post" action="{{ p.switch }}" data-confirm="{% if p.published %}Hide {{ p.title }} from your website?{% else %}Show {{ p.title }} on your website?{% endif %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button type="submit" class="ib" data-tip="{% if p.published %}Hide from site{% else %}Show on site{% endif %}" aria-label="{% if p.published %}Hide{% else %}Show{% endif %} {{ p.title }}"><i class="{% if p.published %}icon-eye-off{% else %}icon-eye{% endif %}" aria-hidden="true"></i></button></form>
+      <a class="ib is-danger" href="{{ p.delete }}" data-tip="Delete" aria-label="Delete {{ p.title }}"><i class="icon-trash-2" aria-hidden="true"></i></a>
+    </div></li>
+  {% empty %}
+  <li><div class="hub-main"><h3>No pages of your own yet</h3><p>Add one, such as Privacy policy or Talks. It can put its own link in a menu.</p></div><div class="hub-acts"><a class="cta" href="{{ add_url }}"><i class="icon-plus" aria-hidden="true"></i>Add a page</a></div></li>
+  {% endfor %}
+</ul>
+</div>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.pg-tabs [role=tab]'));
+  function open(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    try { sessionStorage.setItem('studio-pages-tab', tab.id); } catch (e) {} // come back to the same tab after editing
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { open(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var next = tabs[(i + 1) % tabs.length];
+      open(next); next.focus();
+    });
+  });
+  var saved;
+  try { saved = sessionStorage.getItem('studio-pages-tab'); } catch (e) {}
+  open(document.getElementById(saved) || tabs[0]);
+})();
+</script>

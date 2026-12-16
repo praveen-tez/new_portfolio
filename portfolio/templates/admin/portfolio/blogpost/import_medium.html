@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Dashboard</a> › <a href="{% url 'admin:app_list' 'portfolio' %}">Pages</a> › <a href="{% url 'admin:portfolio_blogpost_changelist' %}">Blog posts</a> › Import from Medium</div>{% endblock %}
+{% block content %}
+<h1>Import from Medium</h1>
+<p class="studio-help">Type your Medium name. Your posts come in as drafts, so nothing goes live until you publish it. Posts you already brought in are skipped.</p>
+<form method="post" class="studio-import">{% csrf_token %}
+  <label for="account">Your Medium name</label>
+  <input id="account" name="account" value="{{ account }}" placeholder="@yourname" autofocus />
+  {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+  <p><button type="submit" class="cta">Bring in my posts</button> <a class="ib-text" href="{% url 'admin:portfolio_blogpost_changelist' %}">Cancel</a></p>
+</form>
+{% endblock %}

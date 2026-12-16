@@ -1,3 +1,4 @@
+import datetime
 from django.db import models
 from django.utils.text import Truncator
 
@@ -259,6 +260,27 @@ class Product(models.Model):
     def tech_list(self):
         return [t.strip() for t in self.tech.split(',') if t.strip()]
 
+SANS_FONTS = ['Space Grotesk', 'Inter', 'Manrope', 'Poppins', 'DM Sans', 'Outfit', 'Plus Jakarta Sans', 'Work Sans', 'Sora', 'Lexend', 'Rubik', 'Nunito Sans']
+SERIF_FONTS = ['Instrument Serif', 'Playfair Display', 'DM Serif Display', 'Fraunces', 'Cormorant Garamond', 'Libre Baskerville', 'Lora', 'Young Serif']
+MONO_FONTS = ['IBM Plex Mono', 'JetBrains Mono', 'Space Mono', 'DM Mono', 'Fira Code', 'Roboto Mono']
+# Google Fonts weights each font really has (asking for one it lacks makes the whole request fail)
+FONT_WEIGHTS = {'Instrument Serif': '', 'DM Serif Display': '', 'Young Serif': '', 'Libre Baskerville': ':wght@400;700',
+                'Space Mono': ':wght@400;700', 'JetBrains Mono': ':wght@400;500', 'DM Mono': ':wght@400;500', 'Fira Code': ':wght@400;500', 'Roboto Mono': ':wght@400;500', 'IBM Plex Mono': ':wght@400;500'}
+LOOK_DEFAULTS = {'font_heading': 'Space Grotesk', 'font_body': 'Space Grotesk', 'font_label': 'IBM Plex Mono', 'font_serif': 'Instrument Serif',
+                 'color_accent': '#d9b84a', 'color_background': '#0b0c0e', 'color_text': '#ebe7dc', 'color_paper': '#e9e1cf'}
+
+
+def _choices(names):
+    return [(n, n) for n in names]
+
+
+def _mix(hex_color, amount):
+    """Lighten a #rrggbb colour by mixing in white."""
+    h = hex_color.lstrip('#')
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return '#%02x%02x%02x' % tuple(round(c + (255 - c) * amount) for c in (r, g, b))
+
+
 class SiteSettings(models.Model):
     # Hero Section
     hero_title = models.CharField(max_length=255, default="Hi, I’m Teja Alamanda")
@@ -300,13 +322,86 @@ class SiteSettings(models.Model):
     # Footer Text
     footer_text = models.CharField(max_length=255, default="Designed with passion, built with purpose.")
 
+    # Fonts and colours of the whole site
+    font_heading = models.CharField("Headings font", max_length=60, choices=_choices(SANS_FONTS + SERIF_FONTS), default=LOOK_DEFAULTS['font_heading'])
+    font_body = models.CharField("Text font", max_length=60, choices=_choices(SANS_FONTS), default=LOOK_DEFAULTS['font_body'])
+    font_serif = models.CharField("Big display font", max_length=60, choices=_choices(SERIF_FONTS), default=LOOK_DEFAULTS['font_serif'], help_text="Used for your large name and key words.")
+    font_label = models.CharField("Small labels font", max_length=60, choices=_choices(MONO_FONTS), default=LOOK_DEFAULTS['font_label'], help_text="Used for small tags, numbers and captions.")
+    color_accent = models.CharField("Accent color", max_length=7, default=LOOK_DEFAULTS['color_accent'], help_text="Highlights, buttons and underlines.")
+    color_background = models.CharField("Background color", max_length=7, default=LOOK_DEFAULTS['color_background'], help_text="The page background. Keep it dark: the text is light.")
+    color_text = models.CharField("Text color", max_length=7, default=LOOK_DEFAULTS['color_text'])
+    color_paper = models.CharField("Paper color", max_length=7, default=LOOK_DEFAULTS['color_paper'], help_text="The light, paper-like cards.")
+
+    # Who the site belongs to: used in the page head, the logo and the sitemap
+    site_name = models.CharField("Your name", max_length=120, default="Teja Praveen Alamanda", help_text="Shown to search engines and when the site is shared.")
+    job_title = models.CharField("What you do", max_length=120, default="Senior Product Designer", help_text="e.g. Senior Product Designer")
+    site_url = models.CharField("Website address", max_length=200, default="https://tejaalamanda.netlify.app", help_text="The live address of this site, e.g. https://yourname.com")
+    logo_url = models.CharField("Logo (top of every page)", max_length=255, default="/assets/logos/TA Logo_White.webp", help_text="Pick a file or type its path. A light logo works best on the dark header.")
+    favicon_url = models.CharField("Browser tab icon", max_length=255, default="/assets/logos/TA Logo_Black.webp", help_text="The small icon in the browser tab.")
+    share_image_url = models.CharField("Picture when the site is shared", max_length=255, default="/assets/mine/raw.webp", help_text="Shown in WhatsApp, LinkedIn and Google when someone shares a link.")
+    seo_keywords = models.TextField("Search keywords", blank=True, default="Teja Praveen Alamanda, Teja Alamanda, Praveen Tej, Praveen Tez, UX Designer, UI UX Designer, Product Designer, Teja Alamanda Portfolio, Teja Praveen Alamanda Portfolio, UX Design Case Studies", help_text="Words people might search for, separated by commas.")
+
 
     class Meta:
-        verbose_name = "Setting"
-        verbose_name_plural = "Settings"
+        verbose_name = "Site settings"
+        verbose_name_plural = "Site settings"
 
     def __str__(self):
         return "Global Site Settings"
+
+    def absolute(self, path=""):
+        """Full web address for a path on this site (or a ready-made address, left as it is)."""
+        path = path or ""
+        if path.startswith(("http://", "https://")):
+            return path
+        return self.site_url.rstrip("/") + (path if path.startswith("/") else "/" + path)
+
+    def clean(self):
+        import re
+        from django.core.exceptions import ValidationError
+        for name in ('color_accent', 'color_background', 'color_text', 'color_paper'):
+            if not re.fullmatch(r'#[0-9a-fA-F]{6}', getattr(self, name) or ''):
+                raise ValidationError({name: 'Pick a color with the color box.'})
+
+    @property
+    def look_css(self):
+        """Only what differs from the built-in look, so an untouched site renders exactly as designed."""
+        v = {k: getattr(self, k) for k in LOOK_DEFAULTS}
+        css = []
+        for field, var, stack in (('font_heading', '--f-display', 'system-ui,sans-serif'), ('font_body', '--f-body', 'system-ui,sans-serif'),
+                                  ('font_label', '--f-mono', 'ui-monospace,Menlo,monospace'), ('font_serif', '--f-serif', 'Georgia,serif')):
+            if v[field] != LOOK_DEFAULTS[field]:
+                css.append("%s:'%s',%s" % (var, v[field].replace("'", ''), stack))
+        if v['color_accent'] != LOOK_DEFAULTS['color_accent']:
+            css.append('--yellow:%s' % v['color_accent'])
+        if v['color_background'] != LOOK_DEFAULTS['color_background']:
+            bg = v['color_background']
+            css += ['--ink:%s' % bg, '--gun:%s' % _mix(bg, .05), '--steel:%s' % _mix(bg, .09), '--steel-2:%s' % _mix(bg, .14)]
+        if v['color_text'] != LOOK_DEFAULTS['color_text']:
+            css.append('--text:%s' % v['color_text'])
+        if v['color_paper'] != LOOK_DEFAULTS['color_paper']:
+            css += ['--paper:%s' % v['color_paper'], '--paper-2:%s' % _mix(v['color_paper'], .4)]
+        return ':root{%s}' % ';'.join(css) if css else ''
+
+    @property
+    def fonts_url(self):
+        """One Google Fonts address for the fonts chosen, or empty when they are the built-in ones."""
+        names = [getattr(self, f) for f in ('font_heading', 'font_body', 'font_label', 'font_serif')]
+        if all(getattr(self, f) == LOOK_DEFAULTS[f] for f in LOOK_DEFAULTS if f.startswith('font_')):
+            return ''
+        seen, parts = set(), []
+        for n in names:
+            if n not in seen:
+                seen.add(n)
+                parts.append('family=' + n.replace(' ', '+') + FONT_WEIGHTS.get(n, ':wght@400;500;600;700'))
+        return 'https://fonts.googleapis.com/css2?' + '&'.join(parts) + '&display=swap'
+
+    @property
+    def jsonld(self):
+        import json
+        data = {"@context": "https://schema.org", "@type": "Person", "name": self.site_name, "jobTitle": self.job_title,
+                "url": self.absolute(), "sameAs": [u for u in (self.linkedin_url, self.behance_url) if u]}
+        return json.dumps(data).replace("<", "\\u003c")
 
     def save(self, *args, **kwargs):
         # Ensure only one instance exists
@@ -689,3 +784,49 @@ class TimelineEntry(models.Model):
 
     def __str__(self):
         return f"{self.get_kind_display()}: {self.title}"
+
+
+class PageView(models.Model):
+    """Visits counted per day, page, source site and device type. No cookies, no IP addresses, nothing about the visitor."""
+    date = models.DateField(db_index=True)
+    path = models.CharField(max_length=300)
+    source = models.CharField(max_length=120, blank=True, default="", help_text="The website the visitor came from. Empty means they typed the address or used a bookmark.")
+    device = models.CharField(max_length=10, default='desktop')
+    views = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        unique_together = ('date', 'path', 'source', 'device')
+
+    def __str__(self):
+        return f"{self.date} {self.path} x{self.views}"
+
+
+class BlogPost(models.Model):
+    """An article. Written in the admin, shown at /blog/, and can be pulled in from Medium."""
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=200, unique=True, help_text="The web address of the post, e.g. dark-patterns-in-ux")
+    summary = models.CharField(max_length=300, blank=True, default="", help_text="One or two sentences shown on the blog list and in search results.")
+    body = models.TextField(help_text="Write in plain text. Leave an empty line between paragraphs. Start a line with ## to make a heading.")
+    cover_image_url = models.CharField('Cover picture', max_length=255, blank=True, default="", help_text="Optional. Shown at the top of the post.")
+    tags = models.CharField(max_length=200, blank=True, default="", help_text="Separate with commas, e.g. UX, Dark patterns")
+    medium_url = models.URLField('Medium link', blank=True, default="", help_text="If this post also lives on Medium, paste its link. Posts pulled in from Medium fill this by themselves.")
+    published_on = models.DateField(default=datetime.date.today)
+    is_published = models.BooleanField('Published', default=False, help_text="Off = a draft that only you can see.")
+
+    class Meta:
+        ordering = ['-published_on', '-id']
+        verbose_name = 'Blog post'
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def tag_list(self):
+        return [t.strip() for t in self.tags.split(',') if t.strip()]
+
+    @property
+    def minutes(self):
+        return max(1, round(len((self.body or '').split()) / 210))
+
+    def get_absolute_url(self):
+        return f'/blog/{self.slug}/'

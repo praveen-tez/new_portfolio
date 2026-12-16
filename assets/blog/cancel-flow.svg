@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Signing up takes one step. Cancelling takes seven.">
+<rect width="1200" height="630" fill="#14161a"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="70" y="110" font-size="26" font-weight="700" fill="#ebe7dc">Sign up</text>
+<rect x="70" y="140" width="250" height="84" rx="4" fill="#5a9a76"/>
+<text x="195" y="191" font-size="23" font-weight="700" fill="#0b0c0e" text-anchor="middle">Start free trial</text>
+<text x="350" y="191" font-size="21" fill="#9d9b93">1 tap</text>
+<text x="70" y="326" font-size="26" font-weight="700" fill="#ebe7dc">Cancel</text>
+<g font-size="17" fill="#ebe7dc" text-anchor="middle">
+<rect x="70" y="356" width="140" height="84" rx="4" fill="#1c1f24" stroke="#3a3d44"/><text x="140" y="404">Account</text>
+<rect x="236" y="356" width="140" height="84" rx="4" fill="#1c1f24" stroke="#3a3d44"/><text x="306" y="404">Settings</text>
+<rect x="402" y="356" width="140" height="84" rx="4" fill="#1c1f24" stroke="#3a3d44"/><text x="472" y="404">Help centre</text>
+<rect x="568" y="356" width="140" height="84" rx="4" fill="#1c1f24" stroke="#3a3d44"/><text x="638" y="404">Chat with us</text>
+<rect x="734" y="356" width="140" height="84" rx="4" fill="#1c1f24" stroke="#3a3d44"/><text x="804" y="404">Survey</text>
+<rect x="900" y="356" width="140" height="84" rx="4" fill="#1c1f24" stroke="#3a3d44"/><text x="970" y="404">Discount?</text>
+</g>
+<g stroke="#6e6d68" stroke-width="2" fill="none"><path d="M212 398h20M378 398h20M544 398h20M710 398h20M876 398h20M1042 398h20"/></g>
+<rect x="1064" y="356" width="90" height="84" rx="4" fill="#b3262e"/>
+<text x="1109" y="404" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Finally</text>
+<text x="70" y="520" font-size="30" font-weight="700" fill="#d9b84a">One step in. Seven steps out.</text>
+<text x="70" y="560" font-size="20" fill="#9d9b93">Each step looks fair alone. Stacked, they become a wall.</text>
+</g></svg>

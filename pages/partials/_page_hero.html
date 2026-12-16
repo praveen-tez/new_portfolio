@@ -1,21 +1,9 @@
-{% load portfolio_tags %}{# Same hero as the homepage: heading on the left, fingerprint scan and three figures on the right. #}
-<div class="b-wrap">
-  <header class="hf">
-    <div class="hf-main">
-      <p class="hf-status"><i aria-hidden="true"></i>{{ hero_status }}</p>
-      <h1 class="hf-name">{{ hero_title }}</h1>
-      <p class="hf-lead">{{ hero_lead }}</p>
-      <div class="hf-cta">
-        <a href="{{ hero_href }}" class="hf-btn hf-btn--primary">{{ hero_button }}</a>
-        <a href="/contact/" class="hf-btn">{% t "hero.hire_button" "Hire me" %}</a>
-      </div>
-    </div>
-    <div class="hf-target">
-      <div class="hf-reticle" aria-hidden="true">
-        <div class="hf-print">{% include "pages/partials/_fingerprint.html" %}<em></em></div>
-        <p>{{ hero_scan }}</p>
-      </div>
-      <dl class="hf-calls">{% for value, label in hero_stats %}<div><dt>{{ value }}</dt><dd>{{ label }}</dd></div>{% endfor %}</dl>
-    </div>
-  </header>
-</div>
+{# Short page header for Works and Products: title and lead on the left, three figures on the right. #}
+<header class="b-wrap ph">
+  <div>
+    <p class="ph-status"><i aria-hidden="true"></i>{{ hero_status }}</p>
+    <h1>{{ hero_title }}</h1>
+    <p class="ph-lead">{{ hero_lead }}</p>
+  </div>
+  <dl>{% for value, label in hero_stats %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+</header>

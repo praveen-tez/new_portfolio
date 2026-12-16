@@ -1,29 +1,26 @@
 {% extends 'base.html' %}
 {% load portfolio_tags %}
 {% block title %}Communication Desk · Teja Alamanda{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="/css/bureau/desk.css?v=1">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/css/bureau/board.css?v=6"><link rel="stylesheet" href="/css/bureau/desk.css?v=6">{% endblock %}
 
 {% block content %}
-<header class="b-pagehead"><div class="b-wrap">
-  <p class="b-eyebrow">{% t "ui.communication_desk" "Communication Desk" %}</p>
-  <h1>{% t "contact.heading" "Let’s build something worth using" %}</h1>
-  <p class="b-lead">{% t "contact.intro" "Hiring, or have a product that needs a sharper experience? Tell me where you are. I read every message." %}</p>
-</div></header>
-
 <div class="b-wrap desk">
-  <aside class="desk-side">
-    <h2>{% t "ui.direct_lines" "Direct lines" %}</h2>
+  <header class="desk-side">
+    <p class="ph-status"><i aria-hidden="true"></i>{% t "ui.communication_desk" "Communication Desk" %}</p>
+    <h1>{% t "contact.heading" "Let’s build something worth using" %}</h1>
+    <p class="desk-intro">{% t "contact.intro" "Hiring, or have a product that needs a sharper experience? Tell me where you are. I read every message." %}</p>
+
+    <a class="desk-mail" href="mailto:{{ site_settings.contact_email|default:'tejaalamanda331@gmail.com' }}">{{ site_settings.contact_email|default:'tejaalamanda331@gmail.com' }}</a>
     <dl class="desk-lines">
-      <div><dt>{% t "ui.email" "Email" %}</dt><dd><a href="mailto:{{ site_settings.contact_email|default:'tejaalamanda331@gmail.com' }}">{{ site_settings.contact_email|default:'tejaalamanda331@gmail.com' }}</a></dd></div>
       <div><dt>{% t "ui.based_in" "Based in" %}</dt><dd>{% t "profile.location" "Visakhapatnam, India" %}</dd></div>
       <div><dt>{% t "ui.status" "Status" %}</dt><dd>{% if site_settings.availability_text %}{{ site_settings.availability_text }}{% else %}Open to freelance and full-time work{% endif %}</dd></div>
-      {% for sl in social_links %}<div><dt>{{ sl.name }}</dt><dd><a href="{{ sl.url }}" target="_blank" rel="noopener">{% t "ui.open_profile" "Open profile" %}</a></dd></div>{% endfor %}
     </dl>
-    <span class="desk-note b-hand">{% t "contact.note" "replies are personal, not automated" %}</span>
-  </aside>
+    <ul class="desk-social">{% for sl in social_links %}<li><a href="{{ sl.url }}" target="_blank" rel="noopener">{{ sl.name }}</a></li>{% endfor %}</ul>
+  </header>
 
   <section class="desk-form" aria-labelledby="deskTitle">
-    <h3 id="deskTitle">{% t "ui.open_a_new_file" "Open a new file" %}</h3>
+    <i class="desk-clip" aria-hidden="true"></i>
+    <h2 id="deskTitle">{% t "ui.open_a_new_file" "Open a new file" %}</h2>
     <p class="desk-sub">{% t "contact.form_intro" "A few lines about the product and the problem is plenty." %}</p>
     <form method="POST" action="{% url 'contact' %}" id="contactForm" novalidate>
       {% csrf_token %}

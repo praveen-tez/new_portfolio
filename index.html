@@ -30,7 +30,7 @@
                         <div class="hf-cta">
                             <a href="#xboard" class="hf-btn hf-btn--primary">{% t "hero.board_button" "See the case board" %}</a>
                             <a href="/contact/" class="hf-btn">{% t "hero.hire_button" "Hire me" %}</a>
-                            <a href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener" class="hf-btn">{% t "hero.resume_button" "Resume (PDF)" %}</a>
+                            <a href="{{ site_settings.resume_url }}" target="_blank" rel="noopener" class="hf-btn">{% t "hero.resume_button" "Resume (PDF)" %}</a>
                         </div>
                     </div>
                     <div class="hf-target">

@@ -1,20 +1,28 @@
 /* Communication Desk + utility pages. Additive to core.css. */
-.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);padding-block:clamp(2rem,5vw,4rem) clamp(3rem,7vw,6rem);align-items:start}
-.desk-side h2{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.02em}
-.desk-side p{color:var(--mute);margin-top:.8rem;max-width:30rem}
-.desk-lines{margin-top:1.8rem;border-top:1px solid var(--line-2)}
-.desk-lines div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
-.desk-lines dt{font:500 .72rem/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.desk-lines dd{margin:0;overflow-wrap:anywhere}
-.desk-lines a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
-.desk-lines a:hover{text-decoration-color:var(--yellow)}
-.desk-note{margin-top:1.6rem;font-size:1.5rem;color:var(--yellow);transform:rotate(-1.5deg);display:inline-block}
-.desk-form{background:var(--paper);color:var(--paper-ink);background-image:var(--paper-grain);padding:clamp(1.4rem,3vw,2.4rem);border-radius:var(--r);position:relative}
-.desk-form h3{color:var(--paper-ink);font:400 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--f-serif);font-style:italic}
+/* contact: who to reach on the dark side, one clipped cream sheet to write on */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2.5rem,7vw,7rem);align-items:start;padding-block:clamp(2.5rem,6vw,4.5rem) clamp(3rem,7vw,6rem)}
+.desk-side{min-width:0}
+.desk-side h1{font:400 clamp(2.8rem,5.6vw,4.8rem)/1.02 var(--f-serif);color:var(--paper);margin-top:.6rem}
+.desk-intro{margin-top:1.2rem;color:var(--mute);max-width:46ch}
+.desk-mail{display:inline-block;margin-top:2.2rem;font:500 clamp(1.1rem,1.8vw,1.45rem)/1.4 var(--f-body);color:var(--paper);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:2px;text-underline-offset:8px}
+.desk-mail:hover{color:var(--yellow)}
+.desk-lines{margin:1.8rem 0 0;border-top:1px solid var(--line-2)}
+.desk-lines div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.desk-lines dt{font:400 .72rem/2 var(--f-mono);color:var(--faint)}
+.desk-lines dd{margin:0;font-size:.95rem}
+.desk-social{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.desk-social a{display:block;padding:.55rem 1rem;border:1px solid var(--line-2);border-radius:var(--r);font-size:.88rem;text-decoration:none}
+.desk-social a:hover{border-color:var(--thread)}
+
+.desk-form{position:relative;min-width:0;padding:clamp(1.4rem,3.5vw,2.6rem);background:var(--paper);color:var(--paper-ink);border-radius:2px;box-shadow:8px 8px 0 -1px #c9c1ac,0 36px 50px -30px #000}
+.desk-clip{position:absolute;left:28px;top:-18px;width:15px;height:48px;border:2px solid #8d897f;border-radius:9px}
+.desk-clip::after{content:"";position:absolute;left:2px;right:2px;top:7px;bottom:5px;border:2px solid #8d897f;border-radius:6px}
+.desk-form h2{font:400 clamp(1.8rem,2.8vw,2.4rem)/1.1 var(--f-serif);color:var(--paper-ink);margin-top:.6rem}
 .desk-form .desk-sub{margin:.4rem 0 1.4rem;color:#5a5446;font-size:.95rem}
 .desk-form form{display:grid;gap:1.1rem}
 .desk-form .b-field label{color:#5a5446}
 .desk-form .b-field input,.desk-form .b-field textarea{background:#f3edde;border-color:#bdb398;color:var(--paper-ink)}
+.desk-form .b-field textarea{min-height:8rem}
 .desk-form .b-field input::placeholder,.desk-form .b-field textarea::placeholder{color:#8a8470}
 .desk-form .b-field input:focus,.desk-form .b-field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(179,38,46,.18)}
 .desk-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
@@ -22,9 +30,11 @@
 .error-message{color:#9c1d25;font:500 .78rem/1.3 var(--f-body);min-height:0}
 .error-message:empty{display:none}
 .desk-alert{padding:.8rem 1rem;border-left:3px solid var(--red);background:rgba(179,38,46,.1);color:#7d141b}
-.desk-form .b-btn--primary{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper);justify-self:start}
+.desk-form .b-btn--primary{width:100%;background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
 .desk-form .b-btn--primary:hover{background:var(--red);border-color:var(--red);color:#fff}
 .desk-form .b-btn:disabled{opacity:.6;cursor:wait}
+.desk-form .legal-note{margin:0;text-align:center}
+.desk-form :focus-visible{outline-color:#8f1d22}
 /* utility pages */
 .util{min-height:60vh;display:grid;align-content:center;padding-block:clamp(3rem,8vw,7rem)}
 .util h1{font-size:clamp(2.4rem,6vw,5rem);letter-spacing:-.04em;max-width:18ch;margin-top:1rem}
@@ -32,5 +42,24 @@
 .util p.b-lead{margin-top:1.1rem;max-width:38rem;color:var(--mute);font-size:1.15rem}
 .util-act{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
 .util-redact{background:var(--text);color:transparent;padding:0 .15em;border-radius:1px}
-@media (max-width:860px){.desk{grid-template-columns:1fr}.desk-form{order:-1}}
-@media (max-width:520px){.desk-row{grid-template-columns:1fr}.desk-lines div{grid-template-columns:1fr;gap:.2rem}}
+@media (max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.desk-row{grid-template-columns:1fr}.desk-lines div{grid-template-columns:1fr;gap:0}}
+
+/* thank-you: a filed case sheet */
+.filed{position:relative;max-width:44rem;margin:clamp(3rem,8vw,6rem) auto;padding:clamp(1.6rem,5vw,3rem);background:var(--paper);color:var(--paper-ink);border-radius:2px;box-shadow:8px 8px 0 -1px #c9c1ac,0 36px 50px -30px #000;text-align:center}
+.filed-stamp{display:inline-block;padding:.35rem 1.1rem;border:3px double #8f1d22;border-radius:6px;color:#8f1d22;font:700 1.1rem var(--f-mono);letter-spacing:.2em;text-transform:uppercase;transform:rotate(-7deg);animation:stamp .45s var(--ease) both}
+@keyframes stamp{from{opacity:0;transform:rotate(-7deg) scale(1.8)}}
+.filed h1{font:400 clamp(2.2rem,5vw,3.6rem)/1.08 var(--f-serif);color:var(--paper-ink);margin-top:1.4rem}
+.filed h1 em{display:block;color:#8f1d22}
+.filed-lead{margin-top:.9rem;color:#3a342a}
+.filed-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:2rem 0;padding:0;list-style:none;border-block:1px solid rgba(40,32,20,.25)}
+.filed-steps li{padding:.9rem .6rem;font-size:.9rem;font-weight:600}
+.filed-steps li+li{border-left:1px solid rgba(40,32,20,.25)}
+.filed-steps span{display:block;margin-bottom:.2rem;font:500 .66rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6b6252}
+.filed .util-act{justify-content:center;margin-top:0}
+.filed .b-btn{border-color:var(--paper-ink);color:var(--paper-ink)}
+.filed .b-btn--primary{background:var(--paper-ink);color:var(--paper)}
+.filed .b-btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--paper-ink)}
+.filed :focus-visible{outline-color:#8f1d22}
+@media(max-width:600px){.filed-steps{grid-template-columns:minmax(0,1fr)}.filed-steps li+li{border-left:0;border-top:1px solid rgba(40,32,20,.25)}}
+@media(prefers-reduced-motion:reduce){.filed-stamp{animation:none}}

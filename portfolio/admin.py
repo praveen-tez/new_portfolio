@@ -4,7 +4,7 @@ from django.utils.safestring import mark_safe
 from django.shortcuts import redirect
 from django.urls import path
 from django.utils.html import format_html
-from .models import BoardGroup, TimelineEntry, AboutProfile, AboutSection, AboutActivity, SiteText, ContentBlock, SiteSection, Stat, TickerLine, ValueCard, ClientLogo, Testimonial, NavItem, SocialLink, MediaAsset, MobileNavigationLink, CaseStudy, Page, SiteSettings, Product, ContactMessage
+from .models import BoardGroup, TimelineEntry, AboutProfile, AboutSection, AboutActivity, SiteText, ContentBlock, SiteSection, Stat, TickerLine, ValueCard, ClientLogo, Testimonial, NavItem, SocialLink, MediaAsset, MobileNavigationLink, CaseStudy, Page, SiteSettings, Product, ContactMessage, BlogPost
 from .views import send_automated_whatsapp
 
 @admin.register(MobileNavigationLink)
@@ -240,6 +240,43 @@ class PageAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('title',)}
     search_fields = ('title',)
 
+@admin.register(BlogPost)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ('title', 'published_on', 'is_published', 'on_medium')
+    list_editable = ('is_published',)
+    list_filter = ('is_published',)
+    search_fields = ('title', 'summary', 'tags')
+    prepopulated_fields = {'slug': ('title',)}
+    date_hierarchy = 'published_on'
+    fields = ('title', 'slug', 'summary', 'body', 'cover_image_url', 'tags', 'published_on', 'is_published', 'medium_url')
+
+    @admin.display(description='On Medium', boolean=True)
+    def on_medium(self, obj):
+        return bool(obj.medium_url)
+
+    def get_urls(self):
+        return [path('import-medium/', self.admin_site.admin_view(self.import_medium), name='portfolio_blogpost_import_medium')] + super().get_urls()
+
+    def import_medium(self, request):
+        from django.template.response import TemplateResponse
+        from . import medium
+        error = ''
+        if request.method == 'POST':
+            address = medium.feed_address(request.POST.get('account', ''))
+            if not address:
+                error = 'Type your Medium name first, for example @yourname.'
+            else:
+                try:
+                    added, skipped = medium.import_posts(medium.read_feed(medium.fetch(address)))
+                except Exception:
+                    error = 'Could not read that Medium feed. Check the name and try again.'
+                else:
+                    messages.success(request, f'{added} post{"s" if added != 1 else ""} brought in as drafts. {skipped} already here.')
+                    return redirect('admin:portfolio_blogpost_changelist')
+        context = dict(self.admin_site.each_context(request), title='Import from Medium', error=error, account=request.POST.get('account', ''), opts=self.model._meta)
+        return TemplateResponse(request, 'admin/portfolio/blogpost/import_medium.html', context)
+
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ('name', 'kind', 'status', 'featured', 'enabled', 'order')
@@ -248,41 +285,60 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ('name', 'tagline')
     prepopulated_fields = {'slug': ('name',)}
 
+class SiteSettingsForm(forms.ModelForm):
+    class Meta:
+        model = SiteSettings
+        fields = '__all__'
+        widgets = {name: forms.TextInput(attrs={'type': 'color'}) for name in ('color_accent', 'color_background', 'color_text', 'color_paper')}
+
+
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
+    form = SiteSettingsForm
     list_display = ('__str__', 'whatsapp_number', 'contact_email', 'hero_title')
     fieldsets = (
-        ('WhatsApp & Email Notifications', {
-            'fields': ('whatsapp_number', 'whatsapp_api_key', 'contact_email'),
-            'description': (
-                '📌 <b>How to get automated WhatsApp alerts on your phone:</b><br>'
-                '1. Enter your WhatsApp number with country code (e.g. <b>919876543210</b>).<br>'
-                '2. On your phone, add <b>+34 623 91 22 04</b> to WhatsApp contacts (name it <i>CallMeBot</i>).<br>'
-                '3. Send WhatsApp message: <b>I allow callmebot to send me messages</b> to that contact.<br>'
-                '4. CallMeBot will reply with your API Key within seconds. Paste that API Key below.<br>'
-                '5. Click <b>Save</b> at the bottom, then click <a href="test-whatsapp/" class="button" style="background:#25D366;color:white;padding:3px 8px;border-radius:4px;text-decoration:none;font-weight:bold;margin-left:5px;">📲 Send Test WhatsApp Alert</a> to verify!'
-            )
+        ('Your name and logo', {
+            'fields': ('site_name', 'job_title', 'logo_url', 'favicon_url', 'site_url'),
+            'description': 'Who the website belongs to. The logo and name appear on every page.',
         }),
-        ('Hero Section', {
-            'fields': ('hero_title', 'hero_subtitle', 'hero_description', 'availability_text', 'hero_company_name', 'hero_company_url', 'hero_company_role')
+        ('Fonts and colors', {
+            'fields': (('font_heading', 'font_body'), ('font_serif', 'font_label'), ('color_accent', 'color_background'), ('color_text', 'color_paper')),
+            'description': 'Change how the whole website looks. Leave them as they are to keep the current design.',
         }),
-        ('Social Links & Resume', {
-            'fields': ('resume_url', 'linkedin_url', 'instagram_url', 'behance_url')
+        ('Homepage top', {
+            'fields': ('hero_title', 'hero_subtitle', 'hero_description', 'availability_text', 'hero_company_name', 'hero_company_url', 'hero_company_role'),
+            'description': 'The first thing visitors read on the homepage.',
         }),
-        ('Impact Stats', {
+        ('Numbers on the homepage', {
             'fields': (
                 ('stat_1_number', 'stat_1_label'),
                 ('stat_2_number', 'stat_2_label'),
                 ('stat_3_number', 'stat_3_label'),
                 ('stat_4_number', 'stat_4_label'),
+            ),
+        }),
+        ('Links and resume', {
+            'fields': ('resume_url', 'linkedin_url', 'instagram_url', 'behance_url'),
+        }),
+        ('Featured projects and footer', {
+            'fields': ('featured_projects_title', 'featured_projects_description', 'footer_text'),
+        }),
+        ('Alerts when someone writes to you', {
+            'fields': ('whatsapp_number', 'whatsapp_api_key', 'contact_email'),
+            'classes': ('collapse',),
+            'description': (
+                '<b>To get WhatsApp alerts on your phone:</b><br>'
+                '1. Enter your WhatsApp number with country code (e.g. <b>919876543210</b>).<br>'
+                '2. On your phone, add <b>+34 623 91 22 04</b> to WhatsApp contacts (name it <i>CallMeBot</i>).<br>'
+                '3. Send that contact this WhatsApp message: <b>I allow callmebot to send me messages</b>.<br>'
+                '4. CallMeBot replies with your API key within seconds. Paste it below.<br>'
+                '5. Save, then <a href="test-whatsapp/" class="button">send a test alert</a> to check it works.'
             )
         }),
-        ('Featured Projects & Footer', {
-            'fields': ('featured_projects_title', 'featured_projects_description', 'footer_text')
-        }),
-        ('SEO & Analytics', {
-            'fields': ('seo_title', 'seo_description', 'google_analytics_id'),
-            'classes': ('collapse',)
+        ('Search engines and sharing', {
+            'fields': ('seo_title', 'seo_description', 'seo_keywords', 'share_image_url', 'google_analytics_id'),
+            'classes': ('collapse',),
+            'description': 'How the site looks on Google and when someone shares a link.',
         }),
     )
 
@@ -334,8 +390,23 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ('name', 'email', 'phone', 'whatsapp_reply', 'created_at', 'is_read')
     list_filter = ('is_read', 'created_at')
     search_fields = ('name', 'email', 'phone', 'message')
-    readonly_fields = ('name', 'email', 'phone', 'message', 'created_at')
+    readonly_fields = ('name', 'email', 'phone', 'message', 'created_at', 'reply')
+    fields = ('name', 'email', 'phone', 'message', 'created_at', 'reply', 'is_read')
     ordering = ('-created_at',)
+    list_per_page = 25
+
+    def change_view(self, request, object_id, form_url='', extra_context=None):
+        # Opening a message counts as reading it.
+        if request.method == 'GET':
+            self.model.objects.filter(pk=object_id, is_read=False).update(is_read=True)
+        return super().change_view(request, object_id, form_url, extra_context)
+
+    def reply(self, obj):
+        phone = ''.join(c for c in str(obj.phone) if c.isdigit())
+        links = [format_html('<a href="mailto:{}">Reply by email</a>', obj.email)]
+        if phone:
+            links.append(format_html('<a href="https://wa.me/{}" target="_blank" rel="noopener">Reply on WhatsApp</a>', phone))
+        return mark_safe(' &nbsp;·&nbsp; '.join(links))
 
     def whatsapp_reply(self, obj):
         clean = ''.join(c for c in str(obj.phone) if c.isdigit())

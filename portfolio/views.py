@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import Http404
 from django.core.mail import send_mail
+from .contact_mail import guess_topic, send_notification
 from django.conf import settings
 from django.utils.html import escape
 import logging
@@ -189,6 +190,8 @@ def _split_cols(items, n):
 
 
 def works_view(request):
+    if _hidden(Page.objects.filter(slug='works').first(), request):
+        raise Http404("Page not found")
     projects = list(CaseStudy.objects.filter(is_published=True, show_on_works=True).order_by('works_order', 'order', 'id'))
     filters, counts = [], {}
     for i, p in enumerate(projects, 1):
@@ -205,6 +208,8 @@ def works_view(request):
         (len(projects), 'Case files'), (sum(1 for p in projects if p.has_page), 'With full reports'), (len(filters), 'Industries')]})
 
 def products_view(request):
+    if _hidden(Page.objects.filter(slug='products').first(), request):
+        raise Http404("Page not found")
     products = list(Product.objects.filter(enabled=True))
     return render(request, 'pages/common/products.html', {
         'products': products,
@@ -354,6 +359,11 @@ def case_study_detail_view(request, slug):
     })
 
 
+def _hidden(page, request):
+    """A page switched off in admin is gone for everyone. The owner can still look with ?preview."""
+    return page is not None and not page.is_published and not (request.user.is_staff and 'preview' in request.GET)
+
+
 def page_detail_view(request, slug):
     # Map specific slugs to their custom templates so no design is lost
     custom_templates = {
@@ -376,7 +386,7 @@ def page_detail_view(request, slug):
     
     template_name = custom_templates.get(slug, 'pages/common/dynamic_page.html')
     
-    if page is not None and not page.is_published and not request.user.is_staff:
+    if _hidden(page, request):
         raise Http404("Page not found")
     context = {'page': page}
     if slug == 'about':
@@ -408,10 +418,12 @@ def method_steps():
 
 def sitemap_view(request):
     cases = CaseStudy.objects.filter(is_published=True, access='public').order_by('order', 'id')
-    fixed = ['', 'works/', 'about/', 'products/', 'contact/']
+    from .models import BlogPost
+    hidden = set(Page.objects.filter(is_published=False).values_list('slug', flat=True))
+    fixed = [f for f in ['', 'works/', 'about/', 'products/', 'contact/', 'blog/'] if f.rstrip('/') not in hidden]
     built_in = {'about', 'works', 'contact', 'skills', 'coming-soon', 'thank-you'}
     pages = [f'{p.slug}/' for p in Page.objects.filter(is_published=True).order_by('slug') if p.slug not in built_in]
-    paths = fixed + pages + [c.card_link.lstrip('/') for c in cases if c.has_page]
+    paths = fixed + [f'blog/{b.slug}/' for b in BlogPost.objects.filter(is_published=True)] + pages + [c.card_link.lstrip('/') for c in cases if c.has_page]
     return render(request, 'sitemap.xml', {'paths': paths}, content_type='application/xml')
 
 def _about_dossier_context():
@@ -482,6 +494,8 @@ def contact_view(request):
         page = Page.objects.get(slug='contact')
     except Page.DoesNotExist:
         page = None
+    if _hidden(page, request):
+        raise Http404("Page not found")
 
     if request.method == 'POST':
         if request.POST.get('bot-field'):
@@ -510,61 +524,10 @@ def contact_view(request):
             or getattr(settings, 'CONTACT_NOTIFICATION_EMAIL', 'tejaalamanda331@gmail.com')
         )
 
-        # 3. Send email notification
-        subject = f"🔔 New Portfolio Message from {name or 'Visitor'}"
-        plain_message = f"""You have received a new contact inquiry from your portfolio website:
-
-Name: {name}
-Email: {email}
-Phone: {phone}
-Date: {contact_msg.created_at.strftime('%Y-%m-%d %H:%M UTC')}
-
-Message:
-----------------------------------------
-{message}
-----------------------------------------
-
-You can view all messages in Portfolio Admin:
-{request.build_absolute_uri('/admin/portfolio/contactmessage/')}
-"""
-        html_message = f"""
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 8px;">
-            <h2 style="color: #0073ba; margin-top: 0;">New Portfolio Contact Inquiry</h2>
-            <p style="color: #555; font-size: 15px;">You received a new message through your portfolio contact form:</p>
-            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-                <tr style="border-bottom: 1px solid #f0f0f0;">
-                    <td style="padding: 10px 0; font-weight: bold; width: 100px; color: #333;">Name:</td>
-                    <td style="padding: 10px 0; color: #555;">{escape(name)}</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #f0f0f0;">
-                    <td style="padding: 10px 0; font-weight: bold; color: #333;">Email:</td>
-                    <td style="padding: 10px 0; color: #555;"><a href="mailto:{escape(email)}">{escape(email)}</a></td>
-                </tr>
-                <tr style="border-bottom: 1px solid #f0f0f0;">
-                    <td style="padding: 10px 0; font-weight: bold; color: #333;">Phone:</td>
-                    <td style="padding: 10px 0; color: #555;">{escape(phone)}</td>
-                </tr>
-            </table>
-            <div style="background-color: #f9f9f9; padding: 15px; border-radius: 6px; border-left: 4px solid #0073ba; margin: 20px 0;">
-                <h4 style="margin-top: 0; color: #333;">Message:</h4>
-                <p style="white-space: pre-wrap; color: #444; line-height: 1.6; margin-bottom: 0;">{escape(message)}</p>
-            </div>
-            <p style="font-size: 13px; color: #888; margin-top: 30px;">
-                View this and all previous messages in <a href="{request.build_absolute_uri('/admin/portfolio/contactmessage/')}">Portfolio Admin</a>.
-            </p>
-        </div>
-        """
-
+        # 3. Email the owner, worded for what the message is about
         try:
-            send_mail(
-                subject=subject,
-                message=plain_message,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[recipient_email],
-                html_message=html_message,
-                fail_silently=False,
-            )
-        except Exception as e:
+            send_notification(recipient_email, contact_msg, guess_topic(message), request.build_absolute_uri('/admin/portfolio/contactmessage/'))
+        except Exception:
             logger.exception("Contact form email failed")
 
         # 4. Automated WhatsApp message to admin's phone number
@@ -587,3 +550,50 @@ You can view all messages in Portfolio Admin:
         return redirect('thank-you')
     
     return render(request, 'pages/common/contact.html', {'page': page})
+
+
+def _visible_posts(request):
+    from .models import BlogPost
+    posts = BlogPost.objects.all()
+    return posts if request.user.is_staff else posts.filter(is_published=True)
+
+
+def blog_list_view(request):
+    everything = list(_visible_posts(request))
+    tags = []
+    for post in everything:
+        for t in post.tag_list:
+            if t not in tags:
+                tags.append(t)
+    chosen = request.GET.get('tag', '')
+    posts = [p for p in everything if chosen in p.tag_list] if chosen else everything
+    from django.core.paginator import Paginator
+    first = posts[:1] if not chosen else []
+    rest = posts[1:] if not chosen else posts
+    page = Paginator(rest, 6).get_page(request.GET.get('page'))
+    if page.number > 1:
+        first = []   # the big card belongs to the first page only
+    return render(request, 'pages/common/blog.html', {'featured': first, 'page': page, 'posts': page.object_list,
+                                                      'total': len(everything), 'tags': tags, 'chosen': chosen,
+                                                      'hero_stats': [(len(everything), 'Posts'), (len(tags), 'Topics'), (sum(p.minutes for p in everything), 'Minutes to read it all')]})
+
+
+def blog_detail_view(request, slug):
+    import re
+    from django.shortcuts import get_object_or_404
+    from django.utils.text import slugify
+    posts = _visible_posts(request)
+    post = get_object_or_404(posts, slug=slug)
+    ordered = list(posts)
+    i = ordered.index(post)
+    newer = ordered[i - 1] if i > 0 else None
+    older = ordered[i + 1] if i + 1 < len(ordered) else None
+    body = re.sub(r'```.*?```', '', post.body, flags=re.S)
+    toc = [(slugify(h), h) for h in re.findall(r'^## (.+)$', body, flags=re.M)]
+    toc += [(slugify(h), h) for h in (re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>', body, flags=re.S)) if h]
+    return render(request, 'pages/common/blog_post.html', {'post': post, 'newer': newer, 'older': older, 'toc': toc})
+
+
+def blog_feed_view(request):
+    from .models import BlogPost
+    return render(request, 'blog_feed.xml', {'posts': BlogPost.objects.filter(is_published=True)[:20]}, content_type='application/rss+xml')

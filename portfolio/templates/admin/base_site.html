@@ -3,35 +3,42 @@
 
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
 
-{# One dark case-file theme, same as the website: no light/dark switching. #}
+{# Light and dark, for the admin only. Chosen here before the page paints so it never flashes. #}
 {% block dark-mode-vars %}{% endblock %}
 
 {% block extrastyle %}{{ block.super }}
+<script>(function(){try{var t=localStorage.getItem('studio-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-studio',t);}catch(e){document.documentElement.setAttribute('data-studio','dark');}})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@1.91.0/font/lucide.css">
 <link rel="stylesheet" href="{% static 'admin-bureau.css' %}?v={{ theme_version }}">
 <link rel="stylesheet" href="{% static 'admin-detail.css' %}?v={{ detail_css_version }}">
+<link rel="stylesheet" href="{% static 'admin-modern.css' %}?v={{ modern_css_version }}">
+<link rel="stylesheet" href="{% static 'admin-list.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'admin-theme.css' %}?v=2">
 {% endblock %}
 
 {% block branding %}
 <div id="site-name"><a href="{% url 'admin:index' %}"><img src="/assets/logos/TA Logo_White.webp" alt="" height="30">{{ site_header }}</a></div>
 {% endblock %}
 
-{% block welcome-msg %}{% if is_nav_sidebar_enabled %}<button type="button" class="studio-burger" aria-label="Open menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))"><i class="fa-solid fa-bars"></i></button>{% endif %}{% endblock %}
+{% block welcome-msg %}{% if is_nav_sidebar_enabled %}<button type="button" class="studio-burger" aria-label="Open menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))"><i class="icon-menu"></i></button>{% endif %}{% endblock %}
 
-{% block userlinks %}<a class="top-btn" href="/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>View site</span></a>
-  <a class="top-btn is-primary" href="{% url 'admin:portfolio_casestudy_add' %}"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>New project</span></a>
+{% block userlinks %}<a class="top-btn" href="/" target="_blank"><i class="icon-external-link" aria-hidden="true"></i><span>View site</span></a>
+  <button type="button" class="top-btn studio-theme" aria-label="Switch between light and dark" title="Light or dark"><i class="icon-moon" aria-hidden="true"></i><i class="icon-sun" aria-hidden="true"></i></button>
   <details class="studio-user">
-    <summary aria-label="Account"><span class="avatar" aria-hidden="true">{{ user.get_username|slice:":1" }}</span><span class="name">{% firstof user.get_short_name user.get_username %}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+    <summary aria-label="Account"><span class="avatar" aria-hidden="true">{{ user.get_username|slice:":1" }}</span><span class="name">{% firstof user.get_short_name user.get_username %}</span><i class="icon-chevron-down" aria-hidden="true"></i></summary>
     <div class="studio-menu">
-      {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}"><i class="fa-solid fa-key" aria-hidden="true"></i>Change password</a>{% endif %}
-      <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Log out</button></form>
+      {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}"><i class="icon-key-round" aria-hidden="true"></i>Change password</a>{% endif %}
+      <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit"><i class="icon-log-out" aria-hidden="true"></i>Log out</button></form>
     </div>
   </details>
 {% endblock %}
 
 {% block nav-global %}{% endblock %}
 
+{% block extrahead %}{{ block.super }}<script>document.addEventListener('click',function(e){var b=e.target.closest('.studio-theme');if(!b)return;var n=document.documentElement.getAttribute('data-studio')==='light'?'dark':'light';document.documentElement.setAttribute('data-studio',n);try{localStorage.setItem('studio-theme',n)}catch(x){}});</script>{% endblock %}
+
 {% block footer %}{{ block.super }}<script src="{% static 'admin-previews.js' %}?v={{ previews_version }}"></script>
-<script src="{% static 'admin-detail.js' %}?v={{ detail_js_version }}"></script>{% endblock %}
+<script src="{% static 'admin-detail.js' %}?v={{ detail_js_version }}"></script>
+<script src="{% static 'admin-list.js' %}?v=2"></script>{% endblock %}

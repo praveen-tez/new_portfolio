@@ -4,35 +4,45 @@
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static "admin/css/dashboard.css" %}">{% endblock %}
 {% block bodyclass %}{{ block.super }} dashboard{% endblock %}
 {% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
 
 {% block content %}
 <div id="content-main">
 {% if stats %}
-  <ul class="object-tools"><li><a class="addlink" href="{% url 'admin:portfolio_casestudy_add' %}">Add project</a></li></ul>
-  <div class="studio-stats">
-    {% for label, value, url in stats %}<a href="{% url 'admin:index' %}{{ url }}"{% if forloop.last and value %} class="is-alert"{% endif %}><b>{{ value }}</b><span>{{ label }}</span></a>{% endfor %}
+  <section class="dash-hero">
+    <div><h1>{{ greeting }}{% if user.first_name or user.username %}, {% firstof user.first_name user.username %}{% endif %} 👋</h1>
+      <p>Welcome to your studio. Change anything on your website from here and it goes live straight away.</p>
+      <div class="dash-sub">{% for line in summary %}<span>{{ line }}</span>{% endfor %}</div></div>
+    <div class="dash-quick">{% for label, icon, url in quick %}<a class="cta" href="{{ url }}"><i class="{{ icon }}" aria-hidden="true"></i>{{ label }}</a>{% endfor %}</div>
+  </section>
+
+  <div class="kpis">
+    <a class="kpi" data-tone="violet" href="{% url 'admin:studio_analytics' %}"><i class="icon-eye" aria-hidden="true"></i><span>Page views, 30 days</span><b>{{ t.total }}</b>{% if t.change is not None %}<em class="{% if t.change >= 0 %}up{% else %}down{% endif %}">{% if t.change >= 0 %}+{% endif %}{{ t.change }}% vs before</em>{% else %}<em>Counting starts now</em>{% endif %}</a>
+    {% for label, value, url in stats %}<a class="kpi{% if forloop.last and value %} is-alert{% endif %}" data-tone="{% if forloop.counter == 1 %}teal{% elif forloop.counter == 2 %}green{% elif forloop.counter == 3 %}amber{% else %}pink{% endif %}" href="{% url 'admin:index' %}{{ url }}"><i class="{% if forloop.counter == 1 %}icon-briefcase{% elif forloop.counter == 2 %}icon-circle-check{% elif forloop.counter == 3 %}icon-eye-off{% else %}icon-mail{% endif %}" aria-hidden="true"></i><span>{{ label }}</span><b>{{ value }}</b></a>{% endfor %}
   </div>
-  <div class="studio-panels">
-    <section>
-      <div class="studio-head"><h2>Newest projects</h2><a href="{% url 'admin:portfolio_casestudy_changelist' %}">See all</a></div>
-      <ul class="studio-prints">
-        {% for p in recent_projects %}
-        <li><a href="{% url 'admin:portfolio_casestudy_change' p.pk %}">
-          <figure>{% firstof p.card_image_src p.works_image_src p.cover_src as shot %}{% if shot %}<img src="{{ shot }}" alt="">{% endif %}</figure>
-          <b>{{ p.title }}</b><small{% if not p.is_published %} class="is-off"{% endif %}>{% if p.is_published %}Published{% else %}Hidden{% endif %}</small>
-        </a></li>
-        {% empty %}<li>No projects yet. Add your first one.</li>{% endfor %}
-      </ul>
-    </section>
-    <section>
-      <div class="studio-head"><h2>Messages</h2><a href="{% url 'admin:portfolio_contactmessage_changelist' %}">See all</a></div>
-      <div class="module"><ul class="studio-inbox">
-        {% for m in recent_messages %}
-        <li><a href="{% url 'admin:portfolio_contactmessage_change' m.pk %}"><i aria-hidden="true">{{ m.name|default:"?"|slice:":1" }}</i><span><b>{{ m.name|default:"(no name)" }}</b><small>{{ m.created_at|date:"d M Y" }}</small></span>{% if not m.is_read %}<em>New</em>{% endif %}</a></li>
-        {% empty %}<li><a>No messages yet.</a></li>{% endfor %}
-      </ul></div>
+
+  <div class="grid3">
+    <section class="card wide"><div class="card-head"><h2>Visits, last 30 days</h2><a href="{% url 'admin:studio_analytics' %}">Open analytics</a></div>{% include "admin/_traffic.html" %}</section>
+    <section class="card"><div class="card-head"><h2>Most read pages</h2></div>
+      <ul class="bars">{% for p in t.pages|slice:":5" %}<li><span class="bar-name"><b>{{ p.label.0 }}</b></span><span class="bar"><i style="width:{{ p.pct }}%"></i></span><span class="bar-n">{{ p.n }}</span></li>{% empty %}<li class="hub-empty">Nothing counted yet.</li>{% endfor %}</ul>
     </section>
   </div>
+
+  <section class="card">
+    <div class="card-head"><h2>Recently added projects</h2><a href="{% url 'admin:portfolio_casestudy_changelist' %}">See all projects</a></div>
+    <table class="recent">
+      <tbody>
+      {% for p in recent_projects %}
+      <tr>
+        <td class="r-thumb">{% firstof p.card_image_src p.works_image_src p.cover_src as shot %}{% if shot %}<img src="{{ shot }}" alt="">{% endif %}</td>
+        <td class="r-title"><a href="{% url 'admin:portfolio_casestudy_change' p.pk %}">{{ p.title }}</a><small>{{ p.category|default:"No category" }}</small></td>
+        <td class="r-state"><em class="hub-state{% if not p.is_published %} is-off{% endif %}">{% if p.is_published %}Published{% else %}Hidden{% endif %}</em></td>
+        <td class="r-act"><a class="ib" href="{{ p.card_link }}" target="_blank" rel="noopener" data-tip="View on site" aria-label="View {{ p.title }} on site"><i class="icon-external-link" aria-hidden="true"></i></a><a class="ib is-edit" href="{% url 'admin:portfolio_casestudy_change' p.pk %}" data-tip="Edit" aria-label="Edit {{ p.title }}"><i class="icon-pen" aria-hidden="true"></i></a></td>
+      </tr>
+      {% empty %}<tr><td class="hub-empty">No projects yet. Add your first one.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
 {% else %}
   {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
 {% endif %}

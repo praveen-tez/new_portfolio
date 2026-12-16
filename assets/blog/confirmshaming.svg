@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="A popup with a bright yes button and a tiny grey no button that shames the reader">
+<rect width="1200" height="630" fill="#14161a"/>
+<rect x="60" y="60" width="1080" height="510" rx="4" fill="#0b0c0e" stroke="#2a2d33"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<g transform="translate(-170,0)"><rect x="250" y="110" width="520" height="410" rx="6" fill="#e9e1cf"/>
+<text x="290" y="190" font-size="40" font-weight="700" fill="#0b0c0e">Wait! Don't go.</text>
+<text x="290" y="236" font-size="22" fill="#4a4740">You are missing out on 20% off your first order.</text>
+<rect x="290" y="290" width="440" height="72" rx="4" fill="#b3262e"/>
+<text x="510" y="336" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">Yes, I want to save money</text>
+<text x="510" y="430" font-size="17" fill="#8a867b" text-anchor="middle" text-decoration="underline">No thanks, I like paying full price</text>
+</g><g transform="translate(-170,0)"><path d="M790 430 C 850 430, 860 400, 905 392" stroke="#d9b84a" stroke-width="3" fill="none"/>
+<path d="M895 380 L910 392 L893 402" stroke="#d9b84a" stroke-width="3" fill="none"/>
+</g><text x="745" y="380" font-size="30" font-weight="700" fill="#d9b84a">Guilt, dressed as a button</text>
+<text x="745" y="418" font-size="20" fill="#9d9b93">Small, grey, and calls you a fool.</text>
+<path d="M570 326 C 650 326, 680 300, 735 292" stroke="#9d9b93" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+<text x="745" y="290" font-size="22" fill="#ebe7dc">Loud, large, easy to hit.</text>
+</g></svg>

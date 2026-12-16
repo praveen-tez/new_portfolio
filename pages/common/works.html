@@ -3,14 +3,14 @@
 {% block title %}Case archives | {{ site_settings.seo_title }}{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="/css/bureau/archive.css?v=2" />
-<link rel="stylesheet" href="/css/bureau/hero.css?v=21" />
-<link rel="stylesheet" href="/css/bureau/pages.css?v=1" />
+<link rel="stylesheet" href="/css/bureau/archive.css?v=6" />
+<link rel="stylesheet" href="/css/bureau/board.css?v=6" />
+<link rel="stylesheet" href="/css/bureau/pages.css?v=2" />
 {% endblock %}
 
 {% block content %}
 {% t "works.heading" "Selected work" as hero_title %}{% t "works.intro" "Web, mobile and AI products, designed end to end with the teams below." as hero_lead %}
-{% t "ui.case_archives" "Case archives" as ui_hero_status %}{% t "ui.open_the_files" "Open the files" as ui_hero_button %}{% t "ui.archive_unlocked" "Archive unlocked" as ui_hero_scan %}{% include "pages/partials/_page_hero.html" with hero_status=ui_hero_status hero_href="#archive" hero_button=ui_hero_button hero_scan=ui_hero_scan %}
+{% t "ui.case_archives" "Case archives" as ui_hero_status %}{% include "pages/partials/_page_hero.html" with hero_status=ui_hero_status %}
 
 <section class="arch b-section" id="archive" aria-label="Project archive">
   <div class="b-wrap">
@@ -28,37 +28,35 @@
       {% for p in projects %}
       <li class="arch-entry{% if not p.has_page %} is-sealed{% endif %}" data-category="{{ p.filter_group }}">
         <article class="arch-row">
-          <div class="arch-meta">
-            <p class="arch-no b-mono">Case {{ p.case_no }}</p>
-            {% if p.category %}<p class="b-tag">{{ p.category }}</p>{% endif %}
-          </div>
+          <figure class="arch-evidence" aria-hidden="true">
+            <i class="pp-clip"></i>
+            <img src="{{ p.works_image_src }}" alt="" loading="lazy" />
+          </figure>
 
-          <div class="arch-body">
+          <div class="rc">
+            <p class="rc-meta"><span class="arch-no">Case {{ p.case_no }}</span>{% if p.category %}<span class="b-tag">{{ p.category }}</span>{% endif %}</p>
             <h2 class="arch-name b-serif">
               {% if p.has_page %}<a href="{{ p.card_link }}" class="arch-open">{{ p.works_title|default:p.title }}</a>{% else %}<span>{{ p.works_title|default:p.title }}</span>{% endif %}
             </h2>
             <p class="arch-summary">{{ p.tagline|default:p.works_description|default:p.card_description }}</p>
 
-            {% if p.brief.problem or p.brief.solution %}
-            <ol class="arch-steps">
-              {% if p.brief.problem %}<li><b>{% t "ui.reported" "Reported" %}</b><span>{{ p.brief.problem }}</span></li>{% endif %}
-              {% if p.brief.evidence %}<li><b>{% t "ui.evidence" "Evidence" %}</b><span>{{ p.brief.evidence }}</span></li>{% endif %}
-              {% if p.brief.solution %}<li><b>{% t "ui.solved" "Solved" %}</b><span>{{ p.brief.solution }}</span></li>{% endif %}
-            </ol>
-            {% endif %}
-            <dl class="arch-facts">
-              {% if p.my_role %}<div><dt>{% t "ui.my_role" "My role" %}</dt><dd>{{ p.my_role }}</dd></div>{% endif %}
-              {% if p.outcome %}<div><dt>{% t "ui.outcome" "Outcome" %}</dt><dd><strong>{{ p.outcome.0 }}</strong> {{ p.outcome.1 }}</dd></div>{% endif %}
-              <div><dt>{% t "ui.status" "Status" %}</dt><dd>{% if p.has_page %}Open case file{% elif p.external_url %}Live site only{% else %}Coming soon{% endif %}{% if p.is_protected %}. Private, password needed{% endif %}</dd></div>
+            {% if p.outcome %}<p class="rc-win"><strong>{{ p.outcome.0 }}</strong> {{ p.outcome.1 }}</p>{% endif %}
+
+            {% if p.my_role or p.platform or p.timeline %}
+            <dl class="rc-glance">
+              {% if p.my_role %}<div class="rc-role"><dt>{% t "ui.my_role" "My role" %}</dt><dd>{{ p.my_role }}</dd></div>{% endif %}
+              {% if p.platform %}<div class="rc-made"><dt>{% t "ui.delivered" "What I delivered" %}</dt><dd>{{ p.platform }}</dd></div>{% endif %}
+              {% if p.timeline %}<div class="rc-when"><dt>{% t "ui.timeline" "Timeline" %}</dt><dd>{{ p.timeline }}</dd></div>{% endif %}
             </dl>
+            {% endif %}
 
-            {% if p.external_url %}<p class="arch-ext"><a href="{{ p.external_url }}" target="_blank" rel="noopener" class="b-link">{% t "ui.live_site" "Live site" %}<span class="arch-sr"> for {{ p.works_title|default:p.title }} (opens in a new tab)</span></a></p>{% endif %}
+            {% if p.brief.problem %}<div class="rc-problem"><b>{% t "ui.the_problem" "The problem" %}</b><p>{{ p.brief.problem }}</p></div>{% endif %}
+
+            <p class="rc-go">
+              <span class="rc-cta">{% if p.has_page %}{% t "ui.read_the_case" "Read the case study" %}{% if p.is_protected %} (password needed){% endif %}{% elif not p.external_url %}{% t "ui.coming_soon" "Case study coming soon" %}{% endif %}</span>
+              {% if p.external_url %}<a href="{{ p.external_url }}" target="_blank" rel="noopener" class="arch-ext b-link">{% t "ui.live_site" "Live site" %}<span class="arch-sr"> for {{ p.works_title|default:p.title }} (opens in a new tab)</span></a>{% endif %}
+            </p>
           </div>
-
-          <figure class="arch-evidence" aria-hidden="true">
-            <i class="pp-clip"></i>
-            <img src="{{ p.works_image_src }}" alt="" loading="lazy" />
-          </figure>
         </article>
       </li>
       {% endfor %}

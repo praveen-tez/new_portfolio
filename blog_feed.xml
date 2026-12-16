@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>{{ site_settings.seo_title }} blog</title>
+<link>{{ site_url }}/blog/</link>
+<description>{{ site_settings.seo_title }}</description>
+{% for p in posts %}<item><title>{{ p.title }}</title><link>{{ site_url }}{{ p.get_absolute_url }}</link><guid>{{ site_url }}{{ p.get_absolute_url }}</guid><pubDate>{{ p.published_on|date:"r" }}</pubDate><description>{{ p.summary }}</description></item>
+{% endfor %}</channel></rss>

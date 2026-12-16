@@ -2,7 +2,7 @@
    whether it was uploaded, is about to be uploaded, or is given as a path or URL. */
 (function () {
   var PICTURE = /\.(png|jpe?g|webp|gif|svg|avif|bmp|ico)(\?.*)?$/i;
-  var PATH_FIELD = /(image\d*|photo|icon)_url$/;   // card_image_url, image2_url, photo_url, icon_url ...
+  var PATH_FIELD = /(image\d*|photo|icon|logo)_url$/;   // card_image_url, image2_url, photo_url, icon_url ...
   var LIST_FIELD = /(^|-)(items|images)$/;         // one "path | caption" per line
 
   function address(value) {

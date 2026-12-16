@@ -1,0 +1,36 @@
+{% extends "admin/base_site.html" %}
+{% block bodyclass %}{{ block.super }} studio-hub{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <header class="hub-head">
+    <h1>Analytics</h1>
+    <p>{{ intro }}</p>
+    <nav class="seg" aria-label="Time range">{% for d in ranges %}<a href="?days={{ d }}"{% if d == t.days %} aria-current="true"{% endif %}>{{ d }} days</a>{% endfor %}</nav>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><span>Page views</span><b>{{ t.total }}</b>{% if t.change is not None %}<em class="{% if t.change >= 0 %}up{% else %}down{% endif %}">{% if t.change >= 0 %}+{% endif %}{{ t.change }}% vs previous {{ t.days }} days</em>{% else %}<em>Last {{ t.days }} days</em>{% endif %}</div>
+    <div class="kpi"><span>Busiest day</span><b>{{ t.best_day }}</b><em>views in one day</em></div>
+    <div class="kpi"><span>Average per day</span><b>{% widthratio t.total t.days 1 %}</b><em>views</em></div>
+    <div class="kpi"><span>Messages received</span><b>{{ t.messages }}</b><em><a href="{% url 'admin:portfolio_contactmessage_changelist' %}">Open inbox</a></em></div>
+  </div>
+
+  <section class="card"><div class="card-head"><h2>Visits per day</h2></div>{% include "admin/_traffic.html" %}</section>
+
+  <div class="grid3">
+    <section class="card wide"><div class="card-head"><h2>Most read pages</h2></div>
+      <ul class="bars">{% for p in t.pages %}<li><span class="bar-name"><b>{{ p.label.0 }}</b><code>{{ p.label.1 }}</code></span><span class="bar"><i style="width:{{ p.pct }}%"></i></span><span class="bar-n">{{ p.n }}</span></li>{% empty %}<li class="hub-empty">Nothing yet.</li>{% endfor %}</ul>
+    </section>
+    <section class="card"><div class="card-head"><h2>Where visitors come from</h2></div>
+      <ul class="bars">{% for p in t.sources %}<li><span class="bar-name"><b>{{ p.label.0 }}</b></span><span class="bar"><i style="width:{{ p.pct }}%"></i></span><span class="bar-n">{{ p.n }}</span></li>{% empty %}<li class="hub-empty">Nothing yet.</li>{% endfor %}</ul>
+    </section>
+    <section class="card"><div class="card-head"><h2>Devices</h2></div>
+      <ul class="bars">{% for name, n, pct in t.devices %}<li><span class="bar-name"><b>{{ name }}</b></span><span class="bar"><i style="width:{{ pct }}%"></i></span><span class="bar-n">{{ pct }}%</span></li>{% endfor %}</ul>
+    </section>
+  </div>
+  <p class="hub-note">Visits are counted on your own server, without cookies. Only the day, the page, the site the visitor came from and the device type are kept. You and other signed-in admins are not counted.</p>
+</div>
+{% endblock %}

@@ -16,7 +16,8 @@
   /* ---------- menu: remember scroll position and folded groups ---------- */
   var links = document.querySelector('.studio-links');
   if (links) {
-    var folded = (store('localStorage', 'studio-folded') || '').split('|').filter(Boolean);
+    var saved = store('localStorage', 'studio-folded');
+    var folded = saved === null ? ['More tools'] : saved.split('|').filter(Boolean);
     links.querySelectorAll('section').forEach(function (section) {
       var button = section.querySelector('h2 button'), name = button.textContent.trim();
       function paint(closed) {
@@ -47,6 +48,37 @@
   }
 
   /* ---------- add / edit pages ---------- */
+  /* ---------- lists with an "order" column: drag a row, the order is saved ---------- */
+  var form = document.getElementById('changelist-form');
+  if (form) {
+    var rows = [].slice.call(form.querySelectorAll('#result_list tbody tr')).filter(function (r) { return r.querySelector('input[name$="-order"]'); });
+    if (rows.length > 1) {
+      var drag = null;
+      rows.forEach(function (row) {
+        var grip = make('td', 'row-grip', '\u22EE\u22EE');
+        grip.title = 'Drag to reorder';
+        row.insertBefore(grip, row.firstChild);
+        row.draggable = true;
+        row.addEventListener('dragstart', function (e) { drag = row; row.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); });
+        row.addEventListener('dragover', function (e) {
+          if (!drag || drag === row) return; e.preventDefault();
+          var r = row.getBoundingClientRect();
+          row.parentNode.insertBefore(drag, e.clientY < r.top + r.height / 2 ? row : row.nextSibling);
+        });
+        row.addEventListener('dragend', function () {
+          row.classList.remove('is-dragging'); drag = null;
+          [].slice.call(row.parentNode.querySelectorAll('tr')).forEach(function (r, i) {
+            var box = r.querySelector('input[name$="-order"]'); if (box) box.value = (i + 1) * 10;
+          });
+          var save = form.querySelector('[name="_save"]'); if (save) save.click();
+        });
+      });
+      var th = form.querySelector('#result_list thead tr'); if (th) th.insertBefore(make('th'), th.firstChild);
+      var hint = make('p', 'studio-help', 'Drag a row by its dots to change the order. It saves by itself.');
+      form.insertBefore(hint, form.firstChild);
+    }
+  }
+
   var body = document.body;
   if (!body.classList.contains('change-form') || body.classList.contains('popup')) return;
   var form = document.querySelector('#content-main > form');
@@ -70,7 +102,7 @@
   var more = make('details', 'studio-more'), summary = make('summary'), menu = make('div', 'studio-more-menu');
   summary.setAttribute('aria-label', 'More actions');
   summary.title = 'More actions';
-  summary.appendChild(make('i', 'fa-solid fa-ellipsis'));
+  summary.appendChild(make('i', 'icon-ellipsis'));
   more.appendChild(summary);
   more.appendChild(menu);
   var row = holder.querySelector('.submit-row');
@@ -205,14 +237,15 @@
   });
 })();
 
-/* Adding something new asks first, and says what will happen to the website. */
+/* Adding or saving website content asks first, and says what will happen to the website. */
 (function () {
   var body = document.body, form = document.querySelector('#content-main > form');
   var heading = document.querySelector('#content h1');
   if (!form || !heading || !body.classList.contains('change-form') || body.classList.contains('popup')) return;
   // only website content: users and library files do not show up on the site by themselves
-  if (!/^Add /.test(heading.textContent) || !body.classList.contains('app-portfolio') || body.classList.contains('model-mediaasset')) return;
-  var kind = heading.textContent.replace(/^Add /, ''), agreed = false;
+  var adding = /^Add /.test(heading.textContent), editing = /^Edit /.test(heading.textContent);
+  if (!(adding || editing) || !body.classList.contains('app-portfolio') || body.classList.contains('model-mediaasset') || body.classList.contains('model-contactmessage')) return;
+  var kind = heading.textContent.replace(/^(Add|Edit) /, ''), agreed = false;
 
   function value(id) { var el = document.getElementById(id); return el ? el : null; }
 
@@ -228,12 +261,12 @@
     dialog.innerHTML = '<h2></h2><p class="what"></p><p class="where"></p>' +
       '<div><button type="button" data-no>Go back</button><button type="button" data-yes></button></div>';
     var hidden = shown && !shown.checked;
-    dialog.querySelector('h2').textContent = 'Add this ' + kind + '?';
+    dialog.querySelector('h2').textContent = adding ? 'Add this ' + kind + '?' : 'Save your changes?';
     dialog.querySelector('.what').textContent = named && named.value ? named.value.slice(0, 80) : '';
     dialog.querySelector('.where').textContent = hidden
       ? 'It will be saved but stay hidden on your website until you switch it on.'
-      : 'It will appear on your website as soon as you confirm.';
-    dialog.querySelector('[data-yes]').textContent = hidden ? 'Save as hidden' : 'Yes, add it';
+      : adding ? 'It will appear on your website as soon as you confirm.' : 'The changes go live on your website as soon as you confirm.';
+    dialog.querySelector('[data-yes]').textContent = hidden ? 'Save as hidden' : adding ? 'Yes, add it' : 'Yes, save';
     function close() { dialog.close(); dialog.remove(); }
     dialog.querySelector('[data-no]').addEventListener('click', close);
     dialog.addEventListener('cancel', function () { dialog.remove(); });
@@ -246,4 +279,5 @@
     document.body.appendChild(dialog);
     dialog.showModal();
   }, true);
+
 })();
