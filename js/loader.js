@@ -14,8 +14,66 @@
   var look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   var LINE = '214,224,230', RED = '232,72,80', GREEN = '92,201,140', INK = '#0a0b0d';
   var LOOK = .45, SCAN = 1.35, FOUND = 3.0, OPEN = 3.75, END = 4.15;   /* seconds */
-  var bits = [];
+  var bits = [], lastStage = null, audioCtx = null, scanNodes = [];
   for (var n = 0; n < 192; n++) bits.push(Math.random() < .5);
+
+  /* subtle biometric iris-scan sound via Web Audio API (no external files) */
+  function getAudio() {
+    if (audioCtx) return audioCtx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { audioCtx = new AC(); } catch (e) { return null; }
+    return audioCtx;
+  }
+  function unlockAudio() {
+    var ac = getAudio();
+    if (ac && ac.state === 'suspended') ac.resume().catch(function () {});
+  }
+  function stopScanSound() {
+    scanNodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
+    scanNodes = [];
+  }
+  function playScanSound() {
+    var ac = getAudio();
+    if (!ac) return;
+    if (ac.state === 'suspended') ac.resume().catch(function () {});
+    var now = ac.currentTime, dur = FOUND - SCAN;
+    var osc = ac.createOscillator(), lfo = ac.createOscillator(), lfoGain = ac.createGain(), gain = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.linearRampToValueAtTime(880, now + dur * 0.5);
+    osc.frequency.linearRampToValueAtTime(640, now + dur);
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(14, now);
+    lfoGain.gain.setValueAtTime(0.018, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.045, now + 0.12);
+    gain.gain.setValueAtTime(0.045, now + dur - 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.start(now); lfo.start(now);
+    osc.stop(now + dur); lfo.stop(now + dur);
+    scanNodes.push(osc, lfo);
+  }
+  function playFoundSound() {
+    stopScanSound();
+    var ac = getAudio();
+    if (!ac) return;
+    if (ac.state === 'suspended') ac.resume().catch(function () {});
+    var now = ac.currentTime;
+    [784, 1046.5].forEach(function (freq, idx) {
+      var osc = ac.createOscillator(), gain = ac.createGain();
+      var t0 = now + idx * 0.085;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.linearRampToValueAtTime(0.06, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.24);
+      osc.connect(gain); gain.connect(ac.destination);
+      osc.start(t0); osc.stop(t0 + 0.25);
+    });
+  }
 
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }
@@ -78,7 +136,12 @@
     if (done) return;
     if (start === null) start = now;
     var t = (now - start) / 1000, stage = stageAt(t), scan = clamp((t - SCAN) / (FOUND - .1 - SCAN)), ok = stage === 'found';
-    if (el.dataset.stage !== stage) { el.dataset.stage = stage; if (words[stage]) msg.textContent = words[stage]; }
+    if (el.dataset.stage !== stage) {
+      el.dataset.stage = stage;
+      if (words[stage]) msg.textContent = words[stage];
+      if (stage === 'scanning') playScanSound();
+      else if (stage === 'found') playFoundSound();
+    }
     if (stage === 'scanning') msg.textContent = words.scanning + ' ' + Math.min(99, Math.max(1, Math.round(scan * 100))) + '%';
 
     var shown = ease(t / .6), locked = ease((t - SCAN) / .45), tone = ok ? GREEN : RED;
@@ -152,15 +215,16 @@
   function pointed(x, y) { aim.x = (x / W - .5) * 2; aim.y = (y / H - .5) * 2; }
   function finish() {
     if (done) return;
-    done = true; el.style.opacity = ''; el.classList.add('is-done'); document.documentElement.style.overflow = '';
-    removeEventListener('pointermove', follow); removeEventListener('keydown', finish); removeEventListener('resize', size);
+    done = true; stopScanSound(); el.style.opacity = ''; el.classList.add('is-done'); document.documentElement.style.overflow = '';
+    removeEventListener('pointermove', follow); removeEventListener('pointerdown', unlockAudio); removeEventListener('keydown', finish); removeEventListener('resize', size);
     setTimeout(function () { el.remove(); }, 400);
   }
 
   el.hidden = false; document.documentElement.style.overflow = 'hidden';
   try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+  unlockAudio();
   size();
-  addEventListener('resize', size); addEventListener('pointermove', follow); addEventListener('keydown', finish);
+  addEventListener('resize', size); addEventListener('pointermove', follow); addEventListener('pointerdown', unlockAudio); addEventListener('keydown', finish);
   el.addEventListener('click', finish);
   requestAnimationFrame(frame);
   setTimeout(finish, 6000); /* safety: never trap the page */
