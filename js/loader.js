@@ -14,10 +14,10 @@
   var look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   var LINE = '214,224,230', RED = '232,72,80', GREEN = '92,201,140', INK = '#0a0b0d';
   var LOOK = .45, SCAN = 1.35, FOUND = 3.0, OPEN = 3.75, END = 4.15;   /* seconds */
-  var bits = [], lastStage = null, audioCtx = null, scanNodes = [];
+  var bits = [], lastStage = null, audioCtx = null, scanBuffer = null, scanNodes = [];
   for (var n = 0; n < 192; n++) bits.push(Math.random() < .5);
 
-  /* subtle biometric iris-scan sound via Web Audio API (no external files) */
+  /* scanner sound: "Data scaner" from mixkit.co (free licence); the chime is generated */
   function getAudio() {
     if (audioCtx) return audioCtx;
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -27,7 +27,9 @@
   }
   function unlockAudio() {
     var ac = getAudio();
-    if (ac && ac.state === 'suspended') ac.resume().catch(function () {});
+    if (ac && ac.state === 'suspended') ac.resume().then(function () {
+      if (!done && el.dataset.stage === 'scanning') { stopScanSound(); playScanSound(); }
+    }).catch(function () {});
   }
   function stopScanSound() {
     scanNodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
@@ -35,26 +37,28 @@
   }
   function playScanSound() {
     var ac = getAudio();
-    if (!ac) return;
+    if (!ac || !scanBuffer) return;
     if (ac.state === 'suspended') ac.resume().catch(function () {});
-    var now = ac.currentTime, dur = FOUND - SCAN;
-    var osc = ac.createOscillator(), lfo = ac.createOscillator(), lfoGain = ac.createGain(), gain = ac.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(520, now);
-    osc.frequency.linearRampToValueAtTime(880, now + dur * 0.5);
-    osc.frequency.linearRampToValueAtTime(640, now + dur);
-    lfo.type = 'sine';
-    lfo.frequency.setValueAtTime(14, now);
-    lfoGain.gain.setValueAtTime(0.018, now);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.045, now + 0.12);
-    gain.gain.setValueAtTime(0.045, now + dur - 0.15);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    lfo.connect(lfoGain); lfoGain.connect(gain.gain);
-    osc.connect(gain); gain.connect(ac.destination);
-    osc.start(now); lfo.start(now);
-    osc.stop(now + dur); lfo.stop(now + dur);
-    scanNodes.push(osc, lfo);
+    stopScanSound();
+    var src = ac.createBufferSource(), gain = ac.createGain(), end = ac.currentTime + FOUND - SCAN;
+    gain.gain.value = .35;
+    gain.gain.setValueAtTime(.35, end - .15);
+    gain.gain.linearRampToValueAtTime(0, end);
+    src.buffer = scanBuffer; src.connect(gain); gain.connect(ac.destination);
+    src.start(); src.stop(end);
+    scanNodes.push(src);
+  }
+  /* fetched up front so it is ready by the time the scan starts */
+  function loadScanSound() {
+    var ac = getAudio();
+    if (!ac) return;
+    fetch('/assets/sounds/eye-scan.mp3')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (bytes) { return new Promise(function (ok, no) { ac.decodeAudioData(bytes, ok, no); }); })
+      .then(function (buffer) {
+        scanBuffer = buffer;
+        if (!done && el.dataset.stage === 'scanning') playScanSound();
+      }).catch(function () {});   /* no sound is fine, the eye still loads */
   }
   function playFoundSound() {
     stopScanSound();
@@ -216,16 +220,16 @@
   function finish() {
     if (done) return;
     done = true; stopScanSound(); el.style.opacity = ''; el.classList.add('is-done'); document.documentElement.style.overflow = '';
-    removeEventListener('pointermove', follow); removeEventListener('pointerdown', unlockAudio); removeEventListener('keydown', finish); removeEventListener('resize', size);
+    removeEventListener('pointermove', follow); removeEventListener('pointerdown', unlockAudio); removeEventListener('keydown', unlockAudio); removeEventListener('resize', size);
     setTimeout(function () { el.remove(); }, 400);
   }
 
   el.hidden = false; document.documentElement.style.overflow = 'hidden';
   try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
   unlockAudio();
+  loadScanSound();
   size();
-  addEventListener('resize', size); addEventListener('pointermove', follow); addEventListener('pointerdown', unlockAudio); addEventListener('keydown', finish);
-  el.addEventListener('click', finish);
+  addEventListener('resize', size); addEventListener('pointermove', follow); addEventListener('pointerdown', unlockAudio); addEventListener('keydown', unlockAudio);
   requestAnimationFrame(frame);
   setTimeout(finish, 6000); /* safety: never trap the page */
 })();

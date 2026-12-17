@@ -201,17 +201,4 @@
       requestAnimationFrame(function () { hero.style.setProperty('--sy', Math.min(1.6, window.scrollY / 380).toFixed(3)); sTick = false; });
     }, { passive: true });
   }
-
-  // trailing cursor ring
-  if (fine && !reduce) {
-    var ring = document.createElement('div'); ring.className = 'pm-ring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
-    var rx = 0, ry = 0, rtx = 0, rty = 0, rraf = null;
-    function rloop() { rx += (rtx - rx) * .2; ry += (rty - ry) * .2; ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)'; rraf = (Math.abs(rtx - rx) + Math.abs(rty - ry) > .4) ? requestAnimationFrame(rloop) : null; }
-    window.addEventListener('pointermove', function (e) {
-      rtx = e.clientX; rty = e.clientY; ring.classList.add('on');
-      ring.classList.toggle('big', !!e.target.closest('a, button, .card, [role="button"], .project-card'));
-      if (!rraf) rraf = requestAnimationFrame(rloop);
-    }, { passive: true });
-    document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
-  }
 })();
