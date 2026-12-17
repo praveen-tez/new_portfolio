@@ -52,14 +52,23 @@
     .login-panel button.submit {
       font-family: var(--f-display, 'Space Grotesk', system-ui, sans-serif) !important;
       font-size: 14px !important;
-      font-weight: 600 !important;
+      font-weight: 700 !important;
+      font-weight: 700 !important;
       letter-spacing: 0.01em !important;
       padding: 12px 18px !important;
+      justify-content: center !important;
+      text-align: center !important;
       border: 0 !important;
       background: var(--yellow, #d9b84a);
       color: #17140a;
       border-radius: var(--r, 2px);
       transition: background 0.15s, color 0.15s;
+    }
+    .login-panel button.submit span {
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      background: transparent !important;
+      padding: 0 !important;
     }
     .login-panel .submit:hover {
       background: var(--red, #b3262e);
@@ -94,7 +103,7 @@
       <p class="board-footer">OBSERVE. CONNECT. SOLVE.</p>
     </section>
     <section class="login-panel" aria-labelledby="login-title">
-      <h2 id="login-title">Sign in</h2>
+      <h2 id="login-title">Access Studio</h2>
       {% if form.errors %}<div class="error-box" role="alert">{% if form.non_field_errors %}<p>Incorrect username or password. Please try again.</p>{% else %}<p>Please check the fields below.</p>{% endif %}</div>{% endif %}
       {% if user.is_authenticated %}<p class="error-box" role="status">You’re signed in as {{ user.get_username }}. Use an account with staff access to continue.</p>{% endif %}
       <form action="{{ app_path }}" method="post" id="login-form">
@@ -102,7 +111,7 @@
         <div class="field"><label for="id_username">Username <span>01</span></label><input type="text" name="username" id="id_username" value="{{ form.username.value|default_if_none:'' }}" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your investigator ID" {% if form.username.errors %}aria-invalid="true" aria-describedby="username-errors"{% endif %}>{% if form.username.errors %}<div class="field-errors" id="username-errors">{{ form.username.errors }}</div>{% endif %}</div>
         <div class="field"><label for="id_password">Password <span>02</span></label><div class="password-wrap"><input type="password" name="password" id="id_password" required autocomplete="current-password" placeholder="Your access code" {% if form.password.errors %}aria-invalid="true" aria-describedby="password-errors"{% endif %}><button type="button" class="reveal" id="reveal-password" aria-controls="id_password" aria-pressed="false" hidden>Show</button></div>{% if form.password.errors %}<div class="field-errors" id="password-errors">{{ form.password.errors }}</div>{% endif %}</div>
         <input type="hidden" name="next" value="{{ next }}">
-        <button class="submit" type="submit"><span id="submit-label">Sign in</span></button>
+        <button class="submit" type="submit"><span id="submit-label">Log in</span></button>
         <p class="verify-status" id="verify-status" role="status" aria-live="polite">Authorized personnel only.</p>
       </form>
       <div class="panel-bottom" style="justify-content:flex-end"><span>PRIVATE / ADMIN</span></div>
@@ -124,7 +133,7 @@
       document.getElementById('verify-status').textContent = 'Verifying your access.';
     });
     window.addEventListener('pageshow', function () {
-      document.getElementById('submit-label').textContent = 'Enter the control room';
+      document.getElementById('submit-label').textContent = 'Log in';
       document.getElementById('verify-status').textContent = 'Authorized personnel only.';
     });
   </script>
