@@ -6,11 +6,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Superadmin access | Investigation Bureau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  {% if site_settings.fonts_url %}<link href="{{ site_settings.fonts_url }}" rel="stylesheet">{% endif %}
+  <link rel="stylesheet" href="/css/bureau/core.css?v=20">
   <link rel="stylesheet" href="{% static 'admin-login.css' %}?v=2">
+  <style>
+    body {
+      background: var(--ink, #0b0c0e);
+      color: var(--text, #ebe7dc);
+      font-family: var(--f-body, 'Space Grotesk', system-ui, sans-serif);
+    }
+    .login-panel {
+      background: var(--gun, #14161a);
+      border: 1px solid var(--line, rgba(233,225,207,.12));
+      border-radius: var(--r, 2px);
+    }
+    .login-panel h2 {
+      font-family: var(--f-display, 'Space Grotesk', system-ui, sans-serif);
+      color: var(--text, #ebe7dc);
+    }
+    .login-panel input {
+      font-family: var(--f-body, 'Space Grotesk', system-ui, sans-serif);
+      background: var(--ink, #0b0c0e);
+      color: var(--text, #ebe7dc);
+      border: 1px solid var(--line-2, rgba(233,225,207,.22));
+      border-radius: var(--r, 2px);
+    }
+    .login-panel input:focus,
+    .login-panel input:focus-visible {
+      border-color: var(--thread, #d03a40);
+      outline: none;
+      box-shadow: none;
+    }
+    .password-wrap {
+      border: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .login-panel .reveal {
+      color: var(--thread, #d03a40);
+    }
+    .login-panel .submit {
+      font-family: var(--f-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 12px 18px;
+      border: 0;
+      background: var(--yellow, #d9b84a);
+      color: #17140a;
+      border-radius: var(--r, 2px);
+      transition: background 0.15s, color 0.15s;
+    }
+    .login-panel .submit:hover {
+      background: var(--red, #b3262e);
+      color: var(--text, #ebe7dc);
+    }
+  </style>
   {% if site_settings.look_css %}<style>{{ site_settings.look_css|safe }}</style>{% endif %}
 </head>
 <body>
-  <header class="masthead"><a href="/" class="brand" aria-label="Teja Alamanda, home"><img src="{{ site_settings.logo_url|default:'/assets/logos/TA Logo_White.webp' }}" alt="Teja Alamanda" width="40" height="40" style="display:block;object-fit:contain"></a></header>
+  <header class="masthead" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a href="/" class="brand" aria-label="Teja Alamanda, home"><img src="{{ site_settings.logo_url|default:'/assets/logos/TA Logo_White.webp' }}" alt="Teja Alamanda" width="40" height="40" style="display:block;object-fit:contain"></a><a href="/" style="color:#8b96a3;text-decoration:none;font-size:13px;font-weight:500">← Back to portfolio</a></header>
   <main class="access-layout">
     <section class="case-board" aria-labelledby="case-title">
       <p class="eyebrow"><span class="signal"></span> CASE FILE 001 / IDENTITY CHECK</p>
@@ -35,11 +94,7 @@
       <p class="board-footer">OBSERVE. CONNECT. SOLVE.</p>
     </section>
     <section class="login-panel" aria-labelledby="login-title">
-      <div class="panel-top"><span class="eyebrow">PERSONNEL ACCESS</span><span class="clearance">LEVEL 01</span></div>
-      <div class="access-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m16 3 10 4v9c0 6-10 13-10 13S6 22 6 16V7z"/><circle cx="16" cy="14" r="3"/><path d="M16 17v5"/></svg></div>
-      <p class="eyebrow form-kicker">THE CONTROL ROOM</p>
-      <h2 id="login-title">Superadmin login</h2>
-      <p class="form-intro">Identify yourself to open the case files.</p>
+      <h2 id="login-title">Sign in</h2>
       {% if form.errors %}<div class="error-box" role="alert">{% if form.non_field_errors %}<p>Incorrect username or password. Please try again.</p>{% else %}<p>Please check the fields below.</p>{% endif %}</div>{% endif %}
       {% if user.is_authenticated %}<p class="error-box" role="status">You’re signed in as {{ user.get_username }}. Use an account with staff access to continue.</p>{% endif %}
       <form action="{{ app_path }}" method="post" id="login-form">
@@ -47,10 +102,10 @@
         <div class="field"><label for="id_username">Username <span>01</span></label><input type="text" name="username" id="id_username" value="{{ form.username.value|default_if_none:'' }}" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your investigator ID" {% if form.username.errors %}aria-invalid="true" aria-describedby="username-errors"{% endif %}>{% if form.username.errors %}<div class="field-errors" id="username-errors">{{ form.username.errors }}</div>{% endif %}</div>
         <div class="field"><label for="id_password">Password <span>02</span></label><div class="password-wrap"><input type="password" name="password" id="id_password" required autocomplete="current-password" placeholder="Your access code" {% if form.password.errors %}aria-invalid="true" aria-describedby="password-errors"{% endif %}><button type="button" class="reveal" id="reveal-password" aria-controls="id_password" aria-pressed="false" hidden>Show</button></div>{% if form.password.errors %}<div class="field-errors" id="password-errors">{{ form.password.errors }}</div>{% endif %}</div>
         <input type="hidden" name="next" value="{{ next }}">
-        <button class="submit" type="submit"><span id="submit-label">Enter the control room</span><span aria-hidden="true">↗</span></button>
+        <button class="submit" type="submit"><span id="submit-label">Sign in</span></button>
         <p class="verify-status" id="verify-status" role="status" aria-live="polite">Authorized personnel only.</p>
       </form>
-      <div class="panel-bottom"><a href="/">← Back to portfolio</a><span>PRIVATE / ADMIN</span></div>
+      <div class="panel-bottom" style="justify-content:flex-end"><span>PRIVATE / ADMIN</span></div>
     </section>
   </main>
   <footer class="page-footer"><span>TEJA ALAMANDA / DESIGN BUREAU</span><span>LEAVE NO DETAIL UNEXAMINED.</span></footer>
