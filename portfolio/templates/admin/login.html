@@ -1,0 +1,77 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Superadmin access | Investigation Bureau</title>
+  <link rel="stylesheet" href="{% static 'admin-login.css' %}?v=2">
+  {% if site_settings.look_css %}<style>{{ site_settings.look_css|safe }}</style>{% endif %}
+</head>
+<body>
+  <header class="masthead"><a href="/" class="brand" aria-label="Teja Alamanda, home"><img src="{{ site_settings.logo_url|default:'/assets/logos/TA Logo_White.webp' }}" alt="Teja Alamanda" width="40" height="40" style="display:block;object-fit:contain"></a></header>
+  <main class="access-layout">
+    <section class="case-board" aria-labelledby="case-title">
+      <p class="eyebrow"><span class="signal"></span> CASE FILE 001 / IDENTITY CHECK</p>
+      <h1 id="case-title">Good design.<br>Criminal instincts.</h1>
+      <p class="intro">Every detail leaves a clue.<br>Welcome back to the investigation.</p>
+      <div class="evidence" aria-hidden="true">
+        <div class="evidence-thread"></div>
+        <div class="file-label">EVIDENCE A / PERSON OF INTEREST</div>
+        <div class="suspect-card">
+          <span class="tape"></span>
+          <div class="mugshot">
+            <span class="height-line line-one">180</span><span class="height-line line-two">170</span><span class="height-line line-three">160</span>
+            <svg viewBox="0 0 260 230" fill="none"><path d="M48 230c0-56 30-81 82-81s82 25 82 81" fill="#252930"/><ellipse cx="130" cy="102" rx="44" ry="52" fill="#343940"/><path d="M78 79h104l-20-14-9-30h-46l-9 30z" fill="#14161a"/><path d="m86 163 44 46 44-46" stroke="#6e6d68" stroke-width="2"/></svg>
+            <div class="target"><i></i></div>
+            <span class="subject-id">SUBJECT / UNKNOWN</span>
+          </div>
+          <div class="photo-caption"><span>THE USUAL SUSPECT</span><span>№ 001</span></div>
+        </div>
+        <div class="spotted-stamp">KILLER<br>SPOTTED</div>
+        <div class="note"><span>INVESTIGATOR’S NOTE</span><p>Wanted for an<br>eye for detail.</p><span class="note-sign">— The Bureau</span></div>
+      </div>
+      <p class="board-footer">OBSERVE. CONNECT. SOLVE.</p>
+    </section>
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="panel-top"><span class="eyebrow">PERSONNEL ACCESS</span><span class="clearance">LEVEL 01</span></div>
+      <div class="access-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m16 3 10 4v9c0 6-10 13-10 13S6 22 6 16V7z"/><circle cx="16" cy="14" r="3"/><path d="M16 17v5"/></svg></div>
+      <p class="eyebrow form-kicker">THE CONTROL ROOM</p>
+      <h2 id="login-title">Superadmin login</h2>
+      <p class="form-intro">Identify yourself to open the case files.</p>
+      {% if form.errors %}<div class="error-box" role="alert">{% if form.non_field_errors %}<p>Incorrect username or password. Please try again.</p>{% else %}<p>Please check the fields below.</p>{% endif %}</div>{% endif %}
+      {% if user.is_authenticated %}<p class="error-box" role="status">You’re signed in as {{ user.get_username }}. Use an account with staff access to continue.</p>{% endif %}
+      <form action="{{ app_path }}" method="post" id="login-form">
+        {% csrf_token %}
+        <div class="field"><label for="id_username">Username <span>01</span></label><input type="text" name="username" id="id_username" value="{{ form.username.value|default_if_none:'' }}" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your investigator ID" {% if form.username.errors %}aria-invalid="true" aria-describedby="username-errors"{% endif %}>{% if form.username.errors %}<div class="field-errors" id="username-errors">{{ form.username.errors }}</div>{% endif %}</div>
+        <div class="field"><label for="id_password">Password <span>02</span></label><div class="password-wrap"><input type="password" name="password" id="id_password" required autocomplete="current-password" placeholder="Your access code" {% if form.password.errors %}aria-invalid="true" aria-describedby="password-errors"{% endif %}><button type="button" class="reveal" id="reveal-password" aria-controls="id_password" aria-pressed="false" hidden>Show</button></div>{% if form.password.errors %}<div class="field-errors" id="password-errors">{{ form.password.errors }}</div>{% endif %}</div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="submit" type="submit"><span id="submit-label">Enter the control room</span><span aria-hidden="true">↗</span></button>
+        <p class="verify-status" id="verify-status" role="status" aria-live="polite">Authorized personnel only.</p>
+      </form>
+      <div class="panel-bottom"><a href="/">← Back to portfolio</a><span>PRIVATE / ADMIN</span></div>
+    </section>
+  </main>
+  <footer class="page-footer"><span>TEJA ALAMANDA / DESIGN BUREAU</span><span>LEAVE NO DETAIL UNEXAMINED.</span></footer>
+  <script>
+    const reveal = document.getElementById('reveal-password');
+    const password = document.getElementById('id_password');
+    reveal.hidden = false;
+    reveal.addEventListener('click', function () {
+      const show = password.type === 'password';
+      password.type = show ? 'text' : 'password';
+      reveal.textContent = show ? 'Hide' : 'Show';
+      reveal.setAttribute('aria-pressed', String(show));
+    });
+    document.getElementById('login-form').addEventListener('submit', function () {
+      document.getElementById('submit-label').textContent = 'Checking credentials…';
+      document.getElementById('verify-status').textContent = 'Verifying your access.';
+    });
+    window.addEventListener('pageshow', function () {
+      document.getElementById('submit-label').textContent = 'Enter the control room';
+      document.getElementById('verify-status').textContent = 'Authorized personnel only.';
+    });
+  </script>
+</body>
+</html>
