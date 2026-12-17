@@ -1,0 +1,28 @@
+<footer class="sx-footer">
+  <div class="sx-wrap sx-footer-in">
+    <div>
+      <p class="sx-foot-name">Teja Praveen Alamanda</p>
+      <p class="sx-foot-sub">Senior product designer. {{ site_settings.footer_text }}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/works/">Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="{% if site_settings.resume_url %}{{ site_settings.resume_url }}{% else %}/assets/Teja_Alamanda_Product_Designer_Resume.pdf{% endif %}" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Social">
+      <ul>
+        {% if site_settings.linkedin_url %}<li><a href="{{ site_settings.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+        {% if site_settings.behance_url %}<li><a href="{{ site_settings.behance_url }}" target="_blank" rel="noopener">Behance</a></li>{% endif %}
+        {% if site_settings.instagram_url %}<li><a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+      </ul>
+    </nav>
+  </div>
+  <div class="sx-wrap sx-legal">
+    <span>© {% now "Y" %} Teja Praveen Alamanda</span>
+    <a href="/privacy-policy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </div>
+</footer>

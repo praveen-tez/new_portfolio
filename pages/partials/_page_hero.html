@@ -1,0 +1,9 @@
+{# Short page header for Works and Products: title and lead on the left, three figures on the right. #}
+<header class="b-wrap ph">
+  <div>
+    <p class="ph-status"><i aria-hidden="true"></i>{{ hero_status }}</p>
+    <h1>{{ hero_title }}</h1>
+    <p class="ph-lead">{{ hero_lead }}</p>
+  </div>
+  <dl>{% for value, label in hero_stats %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+</header>

@@ -42,19 +42,20 @@ const openBtn = document.getElementById("openContact");
 const modal = document.getElementById("contactModal");
 const closeBtn = document.getElementById("closeModal");
 
-openBtn.addEventListener("click", () => {
-  modal.style.display = "block";
-});
-
-closeBtn.addEventListener("click", () => {
-  modal.style.display = "none";
-});
-
-window.addEventListener("click", (e) => {
-  if (e.target == modal) {
+if (openBtn && modal && closeBtn) {
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    modal.style.display = "block";
+  });
+  closeBtn.addEventListener("click", () => {
     modal.style.display = "none";
-  }
-});
+  });
+  window.addEventListener("click", (e) => {
+    if (e.target == modal) {
+      modal.style.display = "none";
+    }
+  });
+}
 
 
 
@@ -66,24 +67,19 @@ window.addEventListener("click", (e) => {
 // Form Country Code Script
 
 const input = document.querySelector("#phone");
-const iti = window.intlTelInput(input, {
+const iti = input ? window.intlTelInput(input, {
   separateDialCode: true,
   initialCountry: "in",
-  // preferredCountries: ["in", "jp", "us", "gb"],
   preferredCountries: ["in"],
-  geoIpLookup: function (callback) {
-    fetch('https://ipinfo.io/json?token=YOUR_TOKEN_HERE')
-      .then(resp => resp.json())
-      .then(resp => callback(resp.country))
-      .catch(() => callback('us'));
-  },
   utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/utils.js",
-});
+}) : null;
 
-document.getElementById('contactForm').addEventListener('submit', function (event) {
-  if (!iti.isValidNumber()) {
+const contactFormEl = document.getElementById('contactForm');
+if (contactFormEl && iti) contactFormEl.addEventListener('submit', function (event) {
+  // Phone is optional; only validate it when the visitor typed one.
+  if (input.value.trim() && !iti.isValidNumber()) {
     event.preventDefault();
-    alert('Please enter all required fields correctly.');
+    document.getElementById('phoneError').textContent = 'Enter a valid number, or leave it blank.';
     return false;
   }
 
@@ -104,6 +100,7 @@ document.getElementById('contactForm').addEventListener('submit', function (even
 
  // Phone number input handling
 const phoneInput = document.getElementById('phone');
+if (phoneInput) {
 
 // 1. Enforce numeric-only input
 phoneInput.addEventListener('input', function(e) {
@@ -119,9 +116,10 @@ phoneInput.addEventListener('paste', function(e) {
 
 // 3. Mobile numeric keyboard
 phoneInput.setAttribute('inputmode', 'numeric');
+}
 
 // 4. Keep your existing validation (unchanged)
-document.getElementById('contactForm').addEventListener('submit', function(event) {
+if (contactFormEl) contactFormEl.addEventListener('submit', function(event) {
   let valid = true;
   
   // Clear previous errors
@@ -129,34 +127,31 @@ document.getElementById('contactForm').addEventListener('submit', function(event
   
   // Name validation (unchanged)
   if (!this.name.value.trim()) {
-    document.getElementById('nameError').textContent = 'Full Name is required.';
+    document.getElementById('nameError').textContent = 'Enter your name.';
     valid = false;
   }
   
   // Email validation (unchanged)
   const email = this.email.value.trim();
-  const emailPattern = /^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com|outlook\.com|hotmail\.com|icloud\.com)$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!email) {
-    document.getElementById('emailError').textContent = 'Email is required.';
+    document.getElementById('emailError').textContent = 'Enter your email.';
     valid = false;
   } else if (!emailPattern.test(email)) {
-    document.getElementById('emailError').textContent = 'Enter Correct Email Address.';
+    document.getElementById('emailError').textContent = 'Enter a valid email, like you@example.com.';
     valid = false;
   }
   
   // Phone validation (updated to match enforcement)
   const phone = this.phone.value.trim();
-  if (!phone) {
-    document.getElementById('phoneError').textContent = 'Phone number is required.';
-    valid = false;
-  } else if (phone.length < 7 || phone.length > 15) {
-    document.getElementById('phoneError').textContent = 'Enter Correct Phone Number.';
+  if (phone && (phone.length < 7 || phone.length > 15)) {
+    document.getElementById('phoneError').textContent = 'Enter a valid phone number.';
     valid = false;
   }
   
   // Message validation (unchanged)
   if (!this.message.value.trim()) {
-    document.getElementById('messageError').textContent = 'Message is required.';
+    document.getElementById('messageError').textContent = 'Write a short message.';
     valid = false;
   }
   

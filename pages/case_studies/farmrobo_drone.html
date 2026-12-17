@@ -1,102 +1,12 @@
-<!doctype html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block extra_head %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/case2.css">
+{% endblock %}
 
-  <!-- SEO Title -->
-  <title>Teja Praveen Alamanda | Senior UX/UI & Product Designer Portfolio</title>
-
-  <!-- SEO Meta Description -->
-  <meta name="description"
-    content="I am a Senior UX/UI & Product Designer focused on crafting human-centered digital experiences. I specialize in building intuitive and functional products that align with business goals while delivering measurable value to users.">
-  <title>Farmrobo - Drone App</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta property="og:title" content="Farmrobo - Drone App" />
-  <meta property="og:image" content="/assets/mine/agrihitha_cover.webp" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/case2.css">
-  <meta name="description" content="Farmrobo - Drone App Website Case Study" />
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WPHQTTNLNE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-WPHQTTNLNE');
-  </script>
-
-
-
-  
-</head>
-
-
-
-<body>
-
-
-  <a href="#top" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </a>
-
-
-
-
-  <header id="navbar" class="navbar w-nav transparent" style="position:sticky;top:0;z-index:10">
-        <div class="container-full-width middle-align w-container">
-            <a href="/index.html" class="brand w-nav-brand"><img src="/assets/logos/TA Logo_Black.webp" alt="Teja logo"
-                    loading="lazy" height="56"></a>
-            <nav id="nav-menu" class="nav-menu w-nav-menu" style="align-items: flex-end;">
-                <a href="/works" class="nav-link w-nav-link">Works</a>
-                <a href="/about" class="nav-link w-nav-link">About</a>
-                <a href="/assets/Teja_Alamanda_Product_Designer_Resume.pdf" target="_blank"
-                    class="nav-link w-nav-link">Resume</a>
-                <a href="/resources" class="nav-link w-nav-link">My Resources</a>
-                  <a href="/contact" class="nav-link w-nav-link">Say hi !</a>
-            </nav>
-            <button id="menu-button" aria-label="Toggle navigation"><span></span></button>
-        </div>
-    </header>
-
-
-
-  <script>
-    const menuButton = document.getElementById("menu-button");
-    const navMenu = document.getElementById("nav-menu");
-
-    menuButton.addEventListener("click", () => {
-      menuButton.classList.toggle("open"); // for hamburger animation
-      navMenu.classList.toggle("open");    // for showing nav links
-    });
-
-  </script>
-
-
-
-  <section class="breadcrumb-wrapper">
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <ol class="breadcrumb-list">
-        <li><a href="/index.html">Home</a></li>
-        <li>&#8250;</li>
-        <li class="current-page">Farmrobo_Drone App Case Study</li>
-      </ol>
-    </nav>
-  </section>
-
-
-  <br>
-
-
-  <!-- HERO -->
-  <main>
-    <section class="hero section pt-80 pb-0">
+{% block content %}
+<section class="hero section pt-80 pb-0">
       <div class="container">
         <img class="cs-cover-image" src="/assets/projects/case_studies/farmrobo/farmrobo_drone.webp"
           alt="Farmrobo - Drone App" loading="lazy" />
@@ -184,40 +94,12 @@
 
 
   <!-- ---------- 12. Footer ---------- -->
+{% endblock %}
 
-  <footer class="section">
-    <div class="container section">
-      <div class="footer-holder footer">
-        <div class="footer-div">
-          <div class="social-wrapper">
-            <a class="social-link w-inline-block" target="_blank" href="https://www.linkedin.com/in/tejaalamanda/"><img
-                class="social-icon" height="32"
-                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e914b4228701383f4_linkedin.webp"
-                alt="LinkedIn"></a>
-
-            <a class="social-link w-inline-block" target="_blank" href="https://www.instagram.com/praveen_tezz/"><img
-                class="social-icon" height="32"
-                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46f43fa675bc7b06c8c_instagram.webp"
-                alt="Instagram"></a>
-
-            <a class="social-link w-inline-block" target="_blank" href="https://www.behance.net/mister_tej"><img
-                class="social-icon" height="32"
-                src="https://cdn.prod.website-files.com/63d0087c94d022cdc5bca12c/6452a46e3f2b017fc58d5f82_behance.webp"
-                alt="Behance"></a>
-
-          </div>
-          <div class="reserved-rights">© Teja Praveen Alamanda. With passion & purpose.</div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/js/casestudy.js"></script>
-
-
+{% block extra_scripts %}
+<script src="/js/casestudy.js"></script>
   <script>
     const scrollToTopBtn = document.getElementById('scrollToTop');
-
     // Show button after scrolling down 300px
     window.addEventListener('scroll', () => {
       if (window.pageYOffset > 300) {
@@ -226,7 +108,6 @@
         scrollToTopBtn.classList.remove('show');
       }
     });
-
     // Smooth scroll to top on click
     scrollToTopBtn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -236,8 +117,4 @@
       });
     });
   </script>
-
-
-</body>
-
-</html>
+{% endblock %}

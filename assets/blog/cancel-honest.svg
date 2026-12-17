@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="cancel honest"><rect width="1200" height="560" fill="#14161a"/>
+<rect x="340" y="50" width="520" height="460" rx="8" fill="#e9e1cf"/>
+<g font-family="Helvetica Neue,Arial,sans-serif"><text x="380" y="120" font-size="32" font-weight="700" fill="#0b0c0e">Cancel your plan</text>
+<text x="380" y="175" font-size="20" fill="#2c2a26">Your plan ends on 14 January.</text><text x="380" y="205" font-size="20" fill="#2c2a26">You keep full access until then, and</text><text x="380" y="235" font-size="20" fill="#2c2a26">we will not charge you again.</text>
+<rect x="380" y="275" width="440" height="72" rx="4" fill="#b3262e"/><text x="600" y="321" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Cancel plan</text>
+<text x="600" y="388" font-size="18" fill="#0b0c0e" text-anchor="middle" text-decoration="underline">Keep my plan</text>
+<text x="600" y="450" font-size="15" fill="#6a665c" text-anchor="middle">We will email you a confirmation with a link to undo.</text></g>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#e9e1cf"><text x="40" y="180" font-weight="700" fill="#d9b84a">It says the date</text><text x="40" y="210" fill="#9d9b93">No guessing what happens next</text>
+<text x="40" y="318" font-weight="700" fill="#d9b84a">The button says what it does</text><text x="40" y="348" fill="#9d9b93">Not “Manage membership”</text>
+<text x="890" y="388" font-weight="700" fill="#d9b84a">A quiet way back</text><text x="890" y="418" fill="#9d9b93">No guilt, no bright green</text></g>
+<path d="M300 195 L340 195" stroke="#d9b84a" stroke-width="2"/><path d="M360 312 L350 312" stroke="#d9b84a" stroke-width="2"/><path d="M880 383 L840 383" stroke="#d9b84a" stroke-width="2"/></svg>

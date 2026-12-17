@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="A product card with a fake low stock badge and a countdown that is not real">
+<rect width="1200" height="630" fill="#14161a"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="90" y="70" width="460" height="490" rx="6" fill="#e9e1cf"/>
+<rect x="120" y="100" width="400" height="230" rx="4" fill="#cfc6b0"/>
+<circle cx="320" cy="215" r="62" fill="#b8ae96"/>
+<rect x="120" y="100" width="140" height="40" rx="3" fill="#b3262e"/>
+<text x="190" y="127" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Only 2 left!</text>
+<text x="120" y="380" font-size="28" font-weight="700" fill="#0b0c0e">Trail runner 2</text>
+<text x="120" y="420" font-size="24" fill="#4a4740">Sale ends in 08:59</text>
+<rect x="120" y="450" width="400" height="64" rx="4" fill="#0b0c0e"/>
+<text x="320" y="492" font-size="22" font-weight="700" fill="#e9e1cf" text-anchor="middle">Buy now</text>
+<text x="620" y="120" font-size="30" font-weight="700" fill="#d9b84a">What the page says</text>
+<text x="620" y="160" font-size="21" fill="#ebe7dc">Two pairs left. Nine minutes to decide.</text>
+<text x="620" y="190" font-size="21" fill="#ebe7dc">14 people are looking at this right now.</text>
+<text x="620" y="290" font-size="30" font-weight="700" fill="#d9b84a">What is really behind it</text>
+<rect x="620" y="310" width="500" height="150" rx="4" fill="#0b0c0e" stroke="#2a2d33"/>
+<text x="642" y="352" font-size="19" fill="#9d9b93">Stock left: a number typed in</text>
+<text x="642" y="388" font-size="19" fill="#9d9b93">Timer: restarts on every reload</text>
+<text x="642" y="424" font-size="19" fill="#9d9b93">Viewers: made up</text>
+<text x="620" y="520" font-size="22" fill="#ebe7dc">A number someone typed is not information.</text>
+</g></svg>

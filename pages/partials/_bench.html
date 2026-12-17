@@ -1,0 +1,21 @@
+<section class="bench" aria-labelledby="bench-h">
+  <div class="b-wrap">
+    <header class="bench-head">
+      <p class="b-eyebrow">Decoder bench</p>
+      <h2 id="bench-h">Type anything. See what a forensic tool sees.</h2>
+      <p>Every investigation starts by reading the raw bytes. This bench encodes and hashes whatever you type, live, in your browser. Nothing is sent anywhere.</p>
+    </header>
+    <div class="bench-grid">
+      <div class="b-field"><label for="bench-in">Input</label><textarea id="bench-in" rows="3" spellcheck="false">{{ site_settings.hero_title|cut:"Hi, I’m "|cut:"Hi, I'm "|default:"Teja Praveen Alamanda" }}, {{ site_settings.hero_subtitle|default:"Product Designer" }}</textarea>
+        <div class="bench-actions"><button type="button" class="b-btn" data-bench-sample="Open to freelance and full-time work">Try a sentence</button><button type="button" class="b-btn" data-bench-sample="design-is-evidence">Try a slug</button></div></div>
+      <dl class="bench-out" aria-live="polite">
+        <div><dt>Length</dt><dd id="bo-len">-</dd></div>
+        <div><dt>Hex</dt><dd id="bo-hex">-</dd></div>
+        <div><dt>Binary</dt><dd id="bo-bin">-</dd></div>
+        <div><dt>Base64</dt><dd id="bo-b64">-</dd></div>
+        <div><dt>ROT13</dt><dd id="bo-rot">-</dd></div>
+        <div><dt>SHA-256</dt><dd id="bo-sha">-</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

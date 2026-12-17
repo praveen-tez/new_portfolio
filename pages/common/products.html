@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Experimental Lab · Teja Alamanda{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/css/bureau/archive.css?v=6">
+<link rel="stylesheet" href="/css/bureau/board.css?v=6">{% endblock %}
+
+{% block content %}
+{% load portfolio_tags %}{% t "products.heading" "Products I built, tested and shipped" as hero_title %}{% t "products.intro" "Each specimen below started as a question. Here is the objective, the build, and where you can try it." as hero_lead %}
+{% t "ui.experimental_lab" "Experimental lab" as ui_hero_status %}{% include "pages/partials/_page_hero.html" with hero_status=ui_hero_status %}
+
+<section class="arch b-wrap" id="lab" aria-label="Products">
+  {% if products|length > 1 %}
+  <div class="arch-bar">
+    <div class="arch-filters lab-filters-row" role="group" aria-label="Filter specimens">
+      <button type="button" class="arch-chip" data-f="all" aria-pressed="true">{% t "ui.all" "All" %}</button>
+      <button type="button" class="arch-chip" data-f="live" aria-pressed="false">{% t "ui.live" "Live" %}</button>
+      <button type="button" class="arch-chip" data-f="beta" aria-pressed="false">{% t "ui.beta" "Beta" %}</button>
+      <button type="button" class="arch-chip" data-f="building" aria-pressed="false">{% t "ui.in_build" "In build" %}</button>
+    </div>
+  </div>
+  {% endif %}
+
+  <ul class="ex-grid">
+    {% for p in products %}
+    <li class="ex" data-status="{{ p.status }}">
+      <figure class="ex-shot">
+        <i class="ex-pin" aria-hidden="true"></i>
+        {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }} screenshot" loading="lazy">{% else %}<div class="bd-blank" aria-hidden="true">{{ p.name|slice:":1" }}</div>{% endif %}
+      </figure>
+      <p class="ex-meta"><span>{{ p.get_kind_display }}</span><span class="ex-status ex-status--{{ p.status }}">{{ p.get_status_display }}</span></p>
+      <h2>{{ p.name }}</h2>
+      {% if p.tagline %}<p class="ex-tag">{{ p.tagline }}</p>{% endif %}
+      {% if p.objective %}<p class="ex-more"><b>{% t "ui.objective" "Objective" %}:</b> {{ p.objective }}</p>{% endif %}
+      {% if p.description %}<p class="ex-more">{{ p.description }}</p>{% endif %}
+      {% if p.tech_list %}<p class="ex-tech">{% for x in p.tech_list %}<span>{{ x }}</span>{% endfor %}</p>{% endif %}
+      <div class="ex-act">
+        {% if p.live_url %}<a class="ex-btn ex-btn--solid" href="{{ p.live_url }}" target="_blank" rel="noopener">Open {{ p.name }}</a>{% endif %}
+        {% if p.store_url %}<a class="ex-btn" href="{{ p.store_url }}" target="_blank" rel="noopener">{% t "ui.get_the_app" "Get the app" %}</a>{% endif %}
+        {% if p.case_study %}<a class="ex-btn" href="/case-studies/{{ p.case_study.slug }}/">{% t "ui.read_the_case_file" "Read the case file" %}</a>{% endif %}
+        {% if p.source_url %}<a class="ex-btn" href="{{ p.source_url }}" target="_blank" rel="noopener">{% t "ui.view_source" "View source" %}</a>{% endif %}
+      </div>
+    </li>
+    {% empty %}
+    <li class="arch-empty">{% t "ui.the_lab_is_between_experiments_new_specimens_soon" "The lab is between experiments. New specimens soon." %}</li>
+    {% endfor %}
+  </ul>
+  <p class="arch-empty" id="labNone" hidden>{% t "ui.no_specimens_with_that_status_yet" "No specimens with that status yet." %}</p>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function(){
+  var btns=document.querySelectorAll('.lab-filters-row button'),specs=document.querySelectorAll('.ex'),none=document.getElementById('labNone');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f,n=0;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    specs.forEach(function(s){var show=f==='all'||s.dataset.status===f;s.hidden=!show;if(show)n++});
+    if(none)none.hidden=n>0;
+  })});
+})();
+</script>
+{% endblock %}

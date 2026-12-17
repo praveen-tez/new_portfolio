@@ -1,0 +1,133 @@
+/* ===================================================================
+   modern.css — the modern UI layer. Loaded after investigation.css.
+   Keeps the evidence-yellow accent, mono labels, flip cards and the
+   police-tape banner. Changes shape, depth, spacing and motion.
+   =================================================================== */
+:root{
+  --m-bg:#0a0a0b; --m-s1:#111214; --m-s2:#17181b; --m-s3:#1d1f23;
+  --m-line:rgba(255,255,255,.08); --m-line2:rgba(255,255,255,.14);
+  --m-text:#f2efe8; --m-mute:#a2a29d; --m-faint:#6f6f6a;
+  --m-acc:#ffe88b; --m-acc-ink:#17140a; --m-r:22px; --m-r2:14px;
+  --m-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -24px rgba(0,0,0,.7);
+  --m-ease:cubic-bezier(.16,1,.3,1);
+  --iv-ink:var(--m-bg); --iv-panel:var(--m-s1); --iv-panel2:var(--m-s2);
+  --iv-line:var(--m-line); --iv-line2:var(--m-line2); --iv-mute:var(--m-mute);
+}
+html{scroll-behavior:smooth;background:var(--m-bg)}
+body{background:var(--m-bg);color:var(--m-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* one soft light, no grid */
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:70vh;z-index:-2;pointer-events:none;
+  background:radial-gradient(55% 60% at 70% -10%,rgba(255,232,139,.10),transparent 70%),radial-gradient(40% 50% at 10% 0%,rgba(255,255,255,.04),transparent 70%)}
+body::after{display:none}
+html::before{display:none}
+
+/* ---------- nav: floating glass pill, no hazard strip ---------- */
+#navbar::after{display:none}
+body .navbar,body .navbar.transparent{position:sticky;top:14px;width:min(1120px,calc(100% - 28px));margin:14px auto 0;padding:.55rem .6rem .55rem 1.1rem;
+  border:1px solid var(--m-line2);border-radius:999px;background:rgba(17,18,20,.62);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:var(--m-shadow)}
+body .navbar .container-full-width{max-width:none;padding:0}
+body .nav-link{padding:.5rem 1rem;border-radius:999px;border:0;color:var(--m-mute);font-size:.72rem;transition:background .25s,color .25s}
+body .nav-link:hover{background:rgba(255,255,255,.07);color:var(--m-text);border:0}
+body .nav-link[aria-current="page"]{background:var(--m-acc);color:var(--m-acc-ink);border:0}
+body .navbar .brand img{height:34px}
+
+/* ---------- buttons: pills ---------- */
+body .sr-btn,body .global-button,body .global-button2,body .pm-btn-grad,body .pm-btn-ghost,body .filter-tabs .tab{border-radius:999px}
+body .sr-btn{padding:.85rem 1.5rem;transition:transform .35s var(--m-ease),background .2s,border-color .2s}
+body .sr-btn:hover{transform:translateY(-2px);box-shadow:none}
+body .sr-btn-main,body .global-button,body .global-button2{background:var(--m-acc);border-color:var(--m-acc);box-shadow:0 10px 30px -10px rgba(255,232,139,.45)}
+body .sr-btn-main:hover,body .global-button:hover,body .global-button2:hover{background:#fff1b0;box-shadow:0 14px 38px -10px rgba(255,232,139,.6)}
+body .filter-tabs .tab{background:var(--m-s1);border:1px solid var(--m-line2);color:var(--m-mute);padding:.55rem 1.1rem}
+body .filter-tabs .tab:hover{color:var(--m-text);background:var(--m-s2)}
+
+/* ---------- hero ---------- */
+body .sr-title{background:linear-gradient(180deg,#fff 30%,#bdbab0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.04em}
+.sr-proof{border-top:1px solid var(--m-line)}
+.iv-eyebrow b{border-radius:999px;padding:.25rem .65rem}
+.iv-subject{border-radius:26px;background:linear-gradient(160deg,#f4f0e4,#e6e0cf);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);transform:rotate(1.2deg);transition:transform .6s var(--m-ease)}
+.iv-subject:hover{transform:rotate(0) translateY(-4px)}
+.iv-subject::before{border-radius:3px}
+.iv-subject-photo{border-radius:18px;border:0;background:linear-gradient(180deg,#e0d9c5,#cfc8b4)}
+
+/* ---------- selected work: bento grid ---------- */
+.sr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sr-row{display:flex!important;flex-direction:column;gap:0!important;padding:12px!important;border:1px solid var(--m-line)!important;border-radius:var(--m-r);
+  background:linear-gradient(180deg,var(--m-s2),var(--m-s1));box-shadow:var(--m-shadow);overflow:hidden;position:relative;
+  transition:transform .5s var(--m-ease),border-color .3s,box-shadow .5s var(--m-ease)}
+.sr-row:last-child{border-bottom:1px solid var(--m-line)!important}
+.sr-row:nth-child(even) .sr-row-img{order:0}
+.sr-row:first-child{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem)!important}
+a.sr-row:hover{transform:translateY(-4px);border-color:rgba(255,232,139,.45);box-shadow:0 30px 60px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,232,139,.12)}
+.sr-row-img{border-radius:var(--m-r2)!important;border:0!important;aspect-ratio:16/10;background:#0e0f11}
+.sr-row-text{padding:1.25rem 1.1rem 1.1rem;gap:.6rem;max-width:none}
+.sr-row:first-child .sr-row-text{padding:1rem 1.5rem 1rem 0}
+.sr-row-text h3{font-size:clamp(1.3rem,2.2vw,1.9rem)}
+.sr-row:first-child .sr-row-text h3{font-size:clamp(1.7rem,3vw,2.6rem)}
+.sr-row-text p{font-size:.98rem;opacity:.72}
+.sr-row .sr-row-tag::before{content:none}
+.sr-row .sr-row-tag{font-size:.68rem;display:inline-flex;gap:.5rem;align-items:center;padding:.3rem .7rem;border:1px solid var(--m-line2);border-radius:999px;color:var(--m-mute)}
+.sr-row-go{border:0!important;padding:0!important;color:var(--m-acc)}
+.sr-row-go::after{content:" →";display:inline-block;transition:transform .3s var(--m-ease)}
+a.sr-row:hover .sr-row-go::after{transform:translateX(5px)}
+.sr-head{border:0;padding-bottom:0}
+@media(max-width:800px){.sr-list{grid-template-columns:minmax(0,1fr)}.sr-row:first-child{display:flex!important}.sr-row:first-child .sr-row-text{padding:1.25rem 1.1rem 1.1rem}}
+
+/* clients */
+.sr-logos{border-radius:var(--m-r);border:1px solid var(--m-line);background:var(--m-line)}
+.sr-logos li{background:#eeeae0}
+
+/* ---------- cards everywhere ---------- */
+body .project-card,body .case-study-card-outer,body .testimonial-card,body .cta-banner,body .quote,body .modal-content,.px-item{border-radius:var(--m-r)!important;border:1px solid var(--m-line)!important;
+  background:linear-gradient(180deg,var(--m-s2),var(--m-s1))!important;box-shadow:var(--m-shadow)!important}
+body .project-card{transition:transform .5s var(--m-ease),border-color .3s,box-shadow .5s var(--m-ease)}
+body .project-card:hover{transform:translateY(-6px);border-color:rgba(255,232,139,.4)!important;box-shadow:0 34px 64px -30px rgba(0,0,0,.95)!important}
+body .project-card .card-image{border-radius:0}
+body .project-card .card-details .duration,body .pm-status{border-radius:999px!important}
+body .cta-banner{background:radial-gradient(60% 120% at 100% 0%,rgba(255,232,139,.14),transparent 60%),linear-gradient(180deg,var(--m-s2),var(--m-s1))!important}
+.iv-note .quote{border-radius:3px!important;background:#ece7da!important}
+.image-card img,.image-grid img,.iv-ev img,.cs-image,.csb-figure img{border-radius:var(--m-r2)!important}
+.iv-ev{border-radius:var(--m-r2);overflow:hidden}
+.cs-image{border:1px solid var(--m-line)}
+
+/* ---------- case study ---------- */
+.cf-facts,.cf-metrics,.cf-decisions{border-radius:var(--m-r);overflow:hidden;border:1px solid var(--m-line)}
+.cf-facts{background:var(--m-s1);gap:0}
+.cf-metrics li{background:var(--m-s1);border-color:var(--m-line)}
+.cf-metrics strong{color:var(--m-acc)}
+.cf-decisions li{background:var(--m-s1)}
+.cf-decisions{background:var(--m-line);border:1px solid var(--m-line)}
+.cs-side-nav{border-radius:999px;padding:.45rem .85rem;transition:background .2s,color .2s}
+.cs-side-nav:hover{background:rgba(255,255,255,.06);color:var(--m-text)}
+.csb-quote{border-radius:0 var(--m-r2) var(--m-r2) 0}
+.cs-cover-image{border-radius:var(--m-r)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+
+/* ---------- footer ---------- */
+footer.section .footer-holder::after{display:none}
+.iv-eof{display:none}
+body footer.section{border-top:1px solid var(--m-line)}
+footer .footer-holder{border-radius:var(--m-r)!important;border:1px solid var(--m-line)!important;background:var(--m-s1)!important}
+
+/* ---------- forms ---------- */
+body .contact-form{border-radius:28px!important;border:1px solid var(--m-line2)!important;background:linear-gradient(180deg,var(--m-s2),var(--m-s1))!important}
+body input,body textarea,body select,.input-field{border-radius:14px!important;background:var(--m-s1)!important;border:1px solid var(--m-line2)!important;color:var(--m-text)}
+body input:focus,body textarea:focus{border-color:var(--m-acc)!important;box-shadow:0 0 0 4px rgba(255,232,139,.14)!important}
+
+/* ---------- motion: scroll reveal (progressive enhancement) ---------- */
+@supports (animation-timeline:view()){
+  .sr-row,.project-card,.cf-metrics li,.iv-note,.testimonial-card{animation:m-rise both var(--m-ease);animation-timeline:view();animation-range:entry 0% entry 35%}
+  @keyframes m-rise{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* odd one out spans the row so the grid never has a hole */
+@media(min-width:801px){
+  .sr-row:last-child:nth-child(even){grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(1rem,3vw,2.5rem)!important}
+  .sr-row:last-child:nth-child(even) .sr-row-img{order:2}
+  .sr-row:last-child:nth-child(even) .sr-row-text{padding:1rem 0 1rem 1.5rem}
+}
+.sr-row-go::after,.sr-link::after{margin-left:.45rem}
+
+/* metric tiles: last row stretches, never an empty slot */
+.cf-metrics{display:flex!important;flex-wrap:wrap;border:1px solid var(--m-line)!important;background:var(--m-s1)}
+.cf-metrics li{flex:1 1 220px;border:0!important;border-right:1px solid var(--m-line)!important;border-bottom:1px solid var(--m-line)!important;margin:0 -1px -1px 0}

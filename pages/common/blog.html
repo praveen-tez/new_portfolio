@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Blog | {{ site_settings.seo_title }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="/css/bureau/board.css?v=6" />
+<link rel="stylesheet" href="/css/bureau/blog.css?v=8" />
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed/" />
+{% endblock %}
+{% block content %}
+{% load portfolio_tags %}{% t "blog.heading" "Notes on designing for people, not against them" as hero_title %}{% t "blog.intro" "Short, plain posts about dark patterns, honest wording and the small interface choices that decide whether a product respects you." as hero_lead %}
+{% t "ui.field_notes" "Field notes" as ui_hero_status %}{% include "pages/partials/_page_hero.html" with hero_status=ui_hero_status %}
+
+<section class="bl b-wrap">
+  {% if tags %}
+  <nav class="bl-filter" aria-label="Filter by topic">
+    <a href="/blog/"{% if not chosen %} aria-current="true"{% endif %}>All</a>
+    {% for t in tags %}<a href="/blog/?tag={{ t|urlencode }}"{% if t == chosen %} aria-current="true"{% endif %}>{{ t }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+
+  {% for p in featured %}
+  <a class="bl-feature" href="{{ p.get_absolute_url }}">
+    <span class="bl-art">{% if p.cover_image_url %}<img src="{{ p.cover_image_url }}" alt="" />{% endif %}<em class="bl-flag">Latest</em></span>
+    <span class="bl-text">
+      <span class="bl-chips">{% for t in p.tag_list|slice:":3" %}<em>{{ t }}</em>{% endfor %}</span>
+      <strong>{{ p.title }}</strong>
+      <span class="bl-sum">{{ p.summary }}</span>
+      <span class="bl-foot"><span>{{ p.published_on|date:"j M Y" }} · {{ p.minutes }} min read{% if not p.is_published %} · Draft{% endif %}</span><b>Read the post <i aria-hidden="true">→</i></b></span>
+    </span>
+  </a>
+  {% endfor %}
+
+  {% if posts %}
+  {% if featured %}<h2 class="bl-sub">{% if chosen %}{{ chosen }}{% else %}More posts{% endif %}</h2>{% elif chosen %}<h2 class="bl-sub">{{ chosen }}</h2>{% endif %}
+  <ol class="bl-grid">
+    {% for p in posts %}
+    <li><a class="bl-card" href="{{ p.get_absolute_url }}">
+      <span class="bl-thumb">{% if p.cover_image_url %}<img src="{{ p.cover_image_url }}" alt="" loading="lazy" />{% endif %}</span>
+      <span class="bl-body-card">
+        <strong>{{ p.title }}</strong>
+        <span class="bl-sum">{{ p.summary }}</span>
+        <span class="bl-foot"><span>{{ p.published_on|date:"j M Y" }} · {{ p.minutes }} min read{% if not p.is_published %} · Draft{% endif %}</span><b>Read <i aria-hidden="true">→</i></b></span>
+      </span>
+    </a></li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% if page.has_other_pages %}
+  <nav class="bl-pages" aria-label="Pages of posts">
+    {% if page.has_previous %}<a href="?{% if chosen %}tag={{ chosen|urlencode }}&{% endif %}page={{ page.previous_page_number }}">← Newer</a>{% else %}<span></span>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{% if chosen %}tag={{ chosen|urlencode }}&{% endif %}page={{ page.next_page_number }}">Older →</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+  {% if not featured and not posts %}<p class="bl-empty">Nothing here yet.</p>{% endif %}
+</section>
+{% endblock %}

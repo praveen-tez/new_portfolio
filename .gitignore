@@ -1,0 +1,12 @@
+venv/
+node_modules/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+staticfiles/
+media/
+
+# Local database (holds contact messages and password hashes)
+db.sqlite3
+backups/

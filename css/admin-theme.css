@@ -1,0 +1,48 @@
+/* The website's colours in the admin: near-black, yellow and red.
+   Each gradient stays inside one colour; red and yellow are never blended together. */
+:root,html[data-studio="light"]{
+  --g-red:linear-gradient(180deg,#cf3b42 0%,#a61f27 100%);
+  --g-red-hover:linear-gradient(180deg,#b92e36 0%,#86161d 100%);
+  --g-yellow:linear-gradient(180deg,#f1d985 0%,#d9b84a 100%);
+  --on-yellow:#1d1708;
+  --grad:var(--g-red); --grad-brand:var(--g-yellow);
+  --focus-ring:rgba(217,184,74,.45);
+}
+html[data-studio="light"]{--bg:#f4f5f7; --raised:#f0f1f4; --stroke:#e5e7ec; --stroke-2:#cfd3db; --row-hi:#fcf4d6}
+html:not([data-studio="light"]){--row-hi:#29230f}
+html body,html[data-studio="light"] body{background:var(--bg)}
+
+/* sidebar: the site's ink, with the current screen in yellow (both light and dark) */
+html body .studio-nav,html[data-studio="light"] body .studio-nav{
+  --surface:#0b0c0e; --raised:#1a1c21; --text:#ebe7dc; --mute:#9d9b93; --strong:#fff; --nav-text:#d6d3c9; --stroke:#23262d;
+  background:linear-gradient(180deg,#15171b 0%,#0b0c0e 100%);color:var(--text);border-right:0}
+html body .studio-nav .studio-brand,html body .studio-nav .studio-links a{color:var(--nav-text)}
+html body .studio-nav .studio-brand{color:#fff}
+html[data-studio="light"] body .studio-nav .studio-brand img{filter:none}
+html body .studio-nav .studio-links a:hover{background:var(--raised);color:#fff}
+html body .studio-nav .studio-links a i{background:rgba(255,255,255,.07);color:#d9b84a}
+html body .studio-nav .studio-links a[aria-current="page"]{background:var(--g-yellow);color:var(--on-yellow)}
+html body .studio-nav .studio-links a[aria-current="page"] i{background:rgba(0,0,0,.12);color:var(--on-yellow)}
+html body .studio-nav .studio-badge{background:var(--g-red);color:#fff}
+
+/* main actions: red, deepening on hover */
+html body .cta,html body .hub-head .hub-add,html body .dash-quick a,html body .object-tools a,html body .studio-tools input[type=submit],
+html body .submit-row input.default,html body .button.default,html body input[type=submit].default,html body #content #changelist .actions .button,html body .studio-confirm button[data-yes]{
+  background:var(--g-red)!important;border-color:#a61f27!important;color:#fff!important}
+html body .cta:hover,html body .hub-head .hub-add:hover,html body .dash-quick a:hover,html body .object-tools a:hover,html body .studio-tools input[type=submit]:hover,
+html body .submit-row input.default:hover,html body .button.default:hover,html body input[type=submit].default:hover,html body #content #changelist .actions .button:hover,html body .studio-confirm button[data-yes]:hover{
+  background:var(--g-red-hover)!important}
+
+/* highlights: yellow */
+html body .change-list td input[type=checkbox]:not(.action-select):checked,html body .change-form .checkbox-row input[type=checkbox]:checked,
+html body .change-form .form-multiline input[type=checkbox]:checked{background:var(--g-yellow)}
+html body #content #result_list thead th,html body #content #result_list thead th.sorted{background:color-mix(in srgb,#d9b84a 18%,var(--surface));border-bottom:2px solid #d9b84a}
+html body #content #result_list tbody tr.selected,html body #content #result_list tbody tr.selected :is(th,td){background:var(--row-hi)}
+html body #content #changelist-form:has(.action-select:checked) .actions{background:color-mix(in srgb,#d9b84a 14%,var(--surface))}
+html body input[type=checkbox].action-select,html body #action-toggle{accent-color:#d9b84a}
+html body #content .pg-tabs button[aria-selected=true]{border-bottom:3px solid #d9b84a}
+html body .pg-tabs button[aria-selected=true] span,html body .dash-sub span:first-child{background:var(--g-yellow);color:var(--on-yellow)}
+html body .bar i{background:var(--g-yellow)}
+html body .kpi::before{background:color-mix(in srgb,#d9b84a 20%,var(--surface))}
+html body .kpi > i{color:#a8861f}
+html:not([data-studio="light"]) body .kpi > i{color:#e8c458}
