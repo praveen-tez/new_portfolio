@@ -25,10 +25,10 @@
 .rp-nav{position:sticky;top:92px;align-self:start}
 .rp-nav-title{margin:0 0 .8rem;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
 .rp-nav ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-2)}
-.rp-nav a{display:flex;gap:.7rem;align-items:baseline;min-height:44px;padding:.55rem .6rem .55rem 1rem;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--mute);font-size:.92rem;line-height:1.25;transition:color .2s,border-color .2s}
+.rp-nav a{display:flex;gap:.7rem;align-items:baseline;min-height:44px;padding:.55rem .6rem .55rem 1rem;margin-left:-1px;text-decoration:none;color:var(--mute);font-size:.92rem;line-height:1.25;transition:color .2s,border-color .2s}
 .rp-nav a i{font-style:normal;font-size:.7rem;color:var(--faint)}
 .rp-nav a:hover{color:var(--text)}
-.rp-nav a.is-active{color:var(--text);border-left-color:var(--thread)}
+.rp-nav a.is-active{color:var(--text);font-weight:600}
 .rp-nav a.is-active i{color:var(--thread)}
 
 .rp-main{min-width:0}
@@ -86,7 +86,7 @@
 .rp-table th{text-align:left;font:500 .72rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);background:var(--steel);padding:.8rem 1rem;white-space:nowrap}
 .rp-table td{padding:.8rem 1rem;border-top:1px solid var(--line);vertical-align:top;color:#d6d2c6;line-height:1.5}
 .rp-table td p+p{margin-top:.5rem}
-.rp-quote{margin:2rem 0!important;padding:.4rem 0 .4rem 1.4rem;border-left:3px solid var(--thread);font:400 clamp(1.5rem,2.8vw,2.2rem)/1.2 var(--f-serif);color:var(--paper-2)}
+.rp-quote{margin:2rem 0!important;padding:.4rem 0;font:400 clamp(1.5rem,2.8vw,2.2rem)/1.2 var(--f-serif);color:var(--paper-2)}
 .rp-quote p+p{margin-top:.6rem}
 .rp-quote cite{display:block;margin-top:.8rem;font:500 .75rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--mute)}
 .rp-embed{position:relative;aspect-ratio:16/10;border:1px solid var(--line-2);background:var(--steel);overflow:hidden}
@@ -256,3 +256,8 @@ p+.study-step{margin-top:1.5rem}
  .rp-nav:has(.stage-jump) ol{display:none}
  .rp-nav .stage-jump{display:block;appearance:auto;width:100%;height:46px;padding:0;margin:0;color:var(--paper);background:var(--ink);font:400 1rem var(--f-body);border:0}
 }
+
+/* breadcrumb above the case title */
+.case-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.4rem;font-size:.88rem;color:var(--mute)}
+.case-crumbs .case-back{margin:0}
+.case-crumbs [aria-current]{color:var(--text);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60ch}

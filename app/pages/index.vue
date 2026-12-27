@@ -13,7 +13,7 @@ useHead({
     { src: '/js/skills.js?v=2', defer: true },
   ],
   link: [
-    { rel: 'stylesheet', href: '/css/bureau/hero.css?v=30' },
+    { rel: 'stylesheet', href: '/css/bureau/hero.css?v=31' },
     { rel: 'stylesheet', href: '/css/bureau/skills.css?v=2' },
   ],
 })

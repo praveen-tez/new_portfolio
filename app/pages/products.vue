@@ -54,7 +54,7 @@ useHead({
         <div class="ex-act">
           <a v-if="p.live_url" class="ex-btn ex-btn--solid" :href="p.live_url" target="_blank" rel="noopener">Open {{ p.name }}</a>
           <a v-if="p.store_url" class="ex-btn" :href="p.store_url" target="_blank" rel="noopener" v-html="t('ui.get_the_app', 'Get the app')"></a>
-          <a v-if="p.case_study_slug" class="ex-btn" :href="'/case-studies/' + p.case_study_slug + '/'" v-html="t('ui.read_the_case_file', 'Read the case file')"></a>
+          <a v-if="p.case_study_slug" class="ex-btn" :href="'/case-studies/' + p.case_study_slug + '/?from=products'" v-html="t('ui.read_the_case_file', 'Read the case file')"></a>
           <a v-if="p.source_url" class="ex-btn" :href="p.source_url" target="_blank" rel="noopener" v-html="t('ui.view_source', 'View source')"></a>
         </div>
       </li>

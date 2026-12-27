@@ -256,7 +256,7 @@
 .file-open span,.outcome-list h3 span{margin-left:.35rem;color:var(--yellow)}
 .home-files a:is(:hover,:focus-visible){border-color:var(--yellow)}
 .outcome-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;margin-top:2.25rem}
-.outcome-list a{padding-inline-start:1.4rem;border-left:2px solid var(--thread);text-decoration:none}
+.outcome-list a{text-decoration:none}
 .outcome-list h3{font-size:1.3rem}
 .outcome-list p{margin:1rem 0 .7rem;font:500 clamp(1.15rem,1.65vw,1.5rem)/1.5 var(--f-body);color:var(--paper);text-wrap:pretty}
 .outcome-list strong{font-weight:650;color:var(--yellow)}

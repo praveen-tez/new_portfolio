@@ -48,7 +48,7 @@ useHead({
     { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' },
     { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.min.css' },
     { rel: 'stylesheet', href: '/css/styles.css?v=11' },
-    { rel: 'stylesheet', href: '/css/bureau/core.css?v=25' },
+    { rel: 'stylesheet', href: '/css/bureau/core.css?v=26' },
     ...(s.fonts_url ? [{ rel: 'stylesheet', href: s.fonts_url }] : []),
     { rel: 'stylesheet', href: '/css/bureau/loader.css?v=5', tagPriority: 'low' as const },
     { rel: 'stylesheet', href: '/css/bureau/reading.css?v=3', tagPriority: 'low' as const },
