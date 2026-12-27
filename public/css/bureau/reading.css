@@ -1,0 +1,83 @@
+@font-face{font-family:Inter;src:url('/fonts/inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Syne;src:url('/fonts/syne.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+
+/* Keep the dossier labels distinct with weight, tracking and tabular numbers. */
+:root{
+ --gutter:clamp(1.25rem,5vw,4rem);
+ --measure:64ch;
+ --page-title:clamp(2rem,1.3rem + 3.1vw,4.1rem);
+ --section-title:clamp(1.65rem,1.15rem + 1.85vw,2.75rem);
+ --section-space:clamp(3rem,6vw,5.25rem);
+}
+.b-mono,.ph-status,.rp-facts dt,.arch-no,.d-period{font-variant-numeric:tabular-nums;letter-spacing:.045em;font-weight:500}
+body :is(input,textarea,select,button),.b-nav a,.mobile-bottom-nav a,.b-foot a{font-family:var(--f-body)}
+#main :is(h1,h2,h3){font-family:var(--f-display);font-weight:650;line-height:1.18;letter-spacing:-.022em;text-wrap:balance;overflow-wrap:break-word}
+#main :is(h1,.inv-head h1,.rp-head h1,.ag h1 strong){font-size:var(--page-title);line-height:1.1;letter-spacing:-.03em;font-weight:700;max-width:25ch}
+#main :is(.home-section h2,.rp-stage h2,.profile-extra h2,.cv h3,.case-links h2){font-size:var(--section-title)}
+#main :is(.arch-name,.home-files h3){font-size:clamp(1.5rem,1.2rem + 1.25vw,2.15rem);line-height:1.2}
+#main :is(.arch-name a,.arch-name span){font-weight:inherit!important}
+#main :is(.ph,.portfolio .hf){padding-block:var(--section-space) clamp(2.25rem,4.5vw,4rem)}
+#main .ph-status{margin-bottom:1rem}
+#main .ph-lead{margin-top:1.15rem;line-height:1.7}
+#main .portfolio .hf-name{font-size:clamp(2.1rem,5vw,4.6rem);font-weight:700!important;letter-spacing:-.035em!important;line-height:1.08;max-width:17ch}
+#main .home-section{padding-block:var(--section-space)}
+
+#main :is(.hf-role,.hf-btn,.home-files p,.home-quotes strong,.home-quotes blockquote,.rp-nav a,.persona-file p,.persona-file dd,.d-what,.persona-options label,.persona-options h3){font-family:var(--f-body)}
+#main :is(.home-files p,.rp-flow p,.d-detail,.arch-summary,.hf-lead,.bl-body p){line-height:1.72;text-wrap:pretty}
+#main .rp-head{padding-block:clamp(2rem,4vw,3.5rem)}
+#main .rp-stage{padding-block:clamp(2.5rem,5vw,4rem)}
+#main .rp-stage:first-child{padding-top:1rem}
+#main .rp-flow p+p{margin-top:1.15em}
+#main .study-step :is(h4,p){padding-inline-start:1.35rem}
+#main .study-step p{padding-bottom:1.75rem}
+#main .profile-extra{padding-block:clamp(2.5rem,5vw,4rem)}
+#main .d-detail{max-width:78ch;padding-bottom:1.8rem}
+#main .d-entry+.d-entry{padding-top:.6rem}
+#main .d-entry+.d-entry:before{top:2.05rem}
+@media(max-width:980px){
+ #main .rp-stage:first-child{padding-top:2.2rem}
+ #main .rp-facts div{padding-block:1.15rem}
+}
+@media(max-width:768px){
+ #main .portfolio .hf-name{font-size:clamp(2rem,9vw,3.6rem)}
+ #main .portfolio .hf-role{margin-block:1.35rem .85rem;line-height:1.45}
+ #main .d-detail{padding-inline:0}
+ #main :is(.home-files p,.rp-flow p,.arch-summary,.d-detail){font-size:1rem}
+ #main .home-head{row-gap:1.2rem}
+ .mobile-bottom-nav .bottom-nav-item{font-size:.78rem;letter-spacing:0}
+}
+#main .hf-role{text-wrap:balance}
+#main .ag h1 span{letter-spacing:.035em}
+#main .ag-id dl div{padding-block:.85rem}
+#main .ag-id dd{line-height:1.5}
+#main :is(.b-btn,.ex-actions a,.desk-social a,.rp-facts dd,.desk-form button){font-family:var(--f-body)}
+#main .rp-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));column-gap:1.5rem}
+#main .rp-facts div{padding-inline:0}
+#main .rp-facts dd{line-height:1.55}
+@media(max-width:980px){
+ #main .rp-body{row-gap:0}
+}
+@media(max-width:768px){
+ .mobile-bottom-nav{width:100%;bottom:0;padding:4px 0 calc(4px + env(safe-area-inset-bottom));border-width:1px 0 0!important;background:var(--ink)!important}
+ .mobile-bottom-nav .bottom-nav-item{flex:1;min-width:0;padding:0}
+ #main .rp-head{padding-bottom:1.5rem}
+ #main .rp-facts div{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.75rem;align-items:baseline;padding-block:1rem}
+ #main .rp-facts dd{margin:0}
+ #main .ph:has(+ #lab){padding-bottom:1.5rem}
+}
+@media(max-width:480px){
+ #main .ag-actions{display:grid;grid-template-columns:1fr;gap:.8rem}
+ #main .ag-actions .b-btn{justify-content:center}
+}
+@media(max-width:360px){
+ #main .rp-facts div{grid-template-columns:minmax(0,1fr);gap:.4rem}
+}
+
+/* Keep narrow reading columns centered within the viewport. */
+#main .d-doc:not(:has(.has-photo)){max-width:48rem}
+#main .bl-post:not(:has(.bl-toc)){max-width:46rem}
+#main .bl-post:not(:has(.bl-toc)) .bl-layout{grid-template-columns:minmax(0,1fr)}
+#main .bl-post:has(.bl-toc){max-width:60rem}
+#main .rp .b-wrap{max-width:66rem}
+#main .rp-flow>.rp-text{max-width:72ch}
+#main .rp-body:not(:has(.rp-nav)){max-width:48rem}

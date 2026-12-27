@@ -1,0 +1,30 @@
+.skill-tapes{position:relative;overflow:clip;width:100vw;margin-inline:calc(50% - 50vw);padding:clamp(2.5rem,4vw,5rem) 0 clamp(2.5rem,4vw,5rem)}
+.skill-strip{width:104%;margin-left:-2%;overflow:hidden;background:#dbf587;color:#193e38;transform:rotate(-1deg);box-shadow:0 3px 8px #0004}
+.skill-strip.secondary{margin-top:1.25vw;background:#ffe88b;color:#181714;transform:rotate(1deg)}
+.skill-track{display:flex;width:max-content;animation:skill-roll 32s linear infinite}
+.skill-track span{flex:none;white-space:nowrap;padding-block:.9em;font:700 clamp(.85rem,1.2vw,1.1rem)/1.3 var(--f-body);letter-spacing:.055em;word-spacing:.15em}
+.skill-track span::after{content:" | ";white-space:pre}
+.secondary .skill-track{animation-duration:46s;animation-direction:reverse}
+@media(hover:hover){.skill-tapes:hover .skill-track{animation-play-state:paused}}
+@keyframes skill-roll{to{transform:translateX(-25%)}}
+.values-deck .home-head p{margin:0;color:var(--mute);font-size:.95rem}
+.value-cards{display:flex;gap:clamp(1rem,2vw,2rem);margin-top:2rem;padding:.75rem .4rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.value-card{flex:1 0 0;min-width:0;align-self:start;scroll-snap-align:start;scroll-margin-inline:.4rem;background:none;border:0;padding:0;cursor:pointer;color:var(--paper);perspective:900px}
+.value-faces{display:grid;aspect-ratio:509/768;transform-style:preserve-3d;transition:transform .52s ease}
+.value-faces img{display:block;grid-area:1/1;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;border-radius:5px}
+.value-faces img+img,.value-card[aria-pressed=true] .value-faces{transform:rotateY(180deg)}
+.value-label{display:block;padding-top:1rem;font:500 .95rem/1.45 var(--f-body)}
+.value-card:is(:hover,:focus-visible) .value-label{color:var(--yellow)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .value-card:hover .value-faces{translate:0 -5px}
+ .value-faces{transition:transform .52s ease,translate .2s ease}
+}
+@media(max-width:950px){.value-card{flex:0 0 clamp(11rem,49vw,14rem)}}
+@media(prefers-reduced-motion:reduce),print{
+ .skill-tapes{padding-block:2rem}
+ .skill-strip{transform:none}
+ .skill-track{display:block;animation:none;width:auto}
+ .skill-track span{display:block;white-space:normal;text-align:center;line-height:1.7;padding:1rem calc(var(--gutter) + 2vw)}
+ .skill-track span::after,.skill-track span[aria-hidden]{display:none}
+ .value-faces{transition:none}
+}

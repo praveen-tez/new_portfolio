@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#9bdccb" opacity=".15" fill="none"/></pattern></defs>
+<rect width="800" height="400" fill="#12171c"/><rect width="800" height="400" fill="url(#grid)"/>
+<g fill="#9bdccb"><path d="M48 84h66v5H48z"/><text x="46" y="217" font-family="Georgia,serif" font-size="69">Ascenra</text><text x="49" y="267" font-family="monospace" font-size="17" letter-spacing="1">PRIVACY  /  CONSENT</text></g>
+<g transform="translate(618 200)" stroke="#9bdccb" fill="none"><circle r="133" stroke-dasharray="2 6" stroke-width="4"/><circle r="116" opacity=".45"/><path d="M0 -81 L70 -54 V0 Q65 57 0 88 Q-65 57 -70 0 V-54 Z M-34 0 L-9 25 L35 -22" stroke-linejoin="round" stroke-width="6"/></g></svg>

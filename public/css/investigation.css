@@ -1,0 +1,70 @@
+.inv{padding-block:clamp(2rem,4vw,3.5rem) 1rem}
+.inv-head{display:flex;justify-content:space-between;align-items:end;gap:1.35rem;flex-wrap:wrap;margin-bottom:2rem}
+.inv .inv-kicker{display:flex;align-items:center;gap:.8rem;margin:0 0 .8rem;color:var(--mute);text-transform:uppercase;font:550 .8rem/1.4 var(--f-body);letter-spacing:.09em}
+.inv-kicker:before{content:"";width:2.6rem;height:2px;background:var(--thread)}
+#main .inv .inv-head h1{font-size:clamp(2rem,4vw,3.6rem)}
+.inv-views{display:flex;border:1px solid var(--line-2);border-radius:5px;background:var(--gun);padding:3px}
+.inv-views a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;font:550 .95rem var(--f-body);color:var(--mute);text-decoration:none;border-radius:3px}
+.inv-views a:hover{color:var(--paper)}
+.inv-views a[aria-current]{background:var(--paper);color:var(--ink)}
+.inv-stage,.inv .xb{width:min(1440px,100% - 2 * var(--gutter));margin-inline:auto;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+.inv .xb{left:auto;transform:none}
+.inv .xb-bar{font-size:.85rem;letter-spacing:0;padding:1.1rem;line-height:1.55}
+.inv-stage{position:relative;background:var(--gun)}
+.inv-scene{position:relative;height:clamp(25rem,calc(100svh - 22rem),49rem);overflow:hidden}
+.inv-canvas{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.inv-canvas.is-drag{cursor:grabbing}
+.inv-canvas canvas{display:block;width:100%;height:100%}
+.inv-canvas:focus-visible{outline-offset:-4px}
+.inv-scene:after{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse,transparent 55%,#0007)}
+.inv-loading{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1rem;padding:1.5rem;z-index:3;background:linear-gradient(145deg,#191b20,#0c0d0e);text-align:center}
+.inv-loading p{width:100%;margin:0;color:var(--paper)}
+.inv-loading a{display:inline-flex;align-items:center;min-height:44px;color:var(--yellow)}
+.inv-stage.ready .inv-loading,.inv-panel[hidden]{display:none}
+.inv-stage:not(.ready) .inv-controls{visibility:hidden}
+.inv-controls{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.8rem 1rem;border-top:1px solid var(--line-2)}
+.inv-controls p{margin:0;width:min(28rem,70%);font-size:.96rem;text-align:center;line-height:1.45;text-wrap:balance}
+.inv-controls button{flex:none;width:46px;height:46px;cursor:pointer;border-radius:50%;border:1px solid var(--line-2);font-size:1.35rem;color:var(--yellow);background:transparent}
+.inv-controls button:hover{border-color:currentColor}
+.inv-panel{position:absolute;z-index:2;right:1.5rem;top:50%;transform:translateY(-50%);width:min(40%,24rem);max-height:calc(100% - 3rem);overflow:auto;background:var(--paper) var(--paper-grain);color:var(--paper-ink);padding:1.6rem;border-radius:3px;box-shadow:0 12px 40px #0008;overscroll-behavior:contain}
+.inv-panel p{margin:0;font-size:1rem;line-height:1.55}
+.inv-panel .p-no{font:650 .78rem/1.4 var(--f-body);letter-spacing:.06em;color:#912b2b;text-transform:uppercase;margin:0 3.8rem 1.1rem 0}
+.inv-panel h2{font-size:clamp(1.4rem,2.3vw,2rem);color:inherit;margin-bottom:.85rem}
+.inv-panel .p-role{font-size:.9rem;color:#574f42;border-top:1px solid #211d1638;margin-top:1rem;padding-top:.9rem}
+.p-close{position:absolute;right:.65rem;top:.75rem;min-height:44px;color:inherit;cursor:pointer;background:none;border:none;font:550 .9rem var(--f-body);text-decoration:underline;padding:0 .65rem}
+.p-actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.p-actions a{display:inline-flex;align-items:center;min-height:44px;color:inherit;padding:.5rem .85rem;font-size:.92rem}
+.p-actions .is-main{background:var(--ink);color:var(--paper);text-decoration:none;border-radius:3px}
+@media(max-width:768px){
+ .inv-head{margin-bottom:1.25rem}
+ .inv-views{width:100%}
+ .inv-views a{flex:1;padding:0 .3rem}
+ .inv-stage,.inv .xb{width:calc(100% - 1.5rem)}
+ .inv-scene{height:clamp(20rem,calc(100svh - 26rem),38rem)}
+ .inv-panel{top:auto;bottom:.5rem;right:.5rem;width:calc(100% - 1rem);transform:none;max-height:75%;padding:1.15rem}
+ .inv-panel .p-no{margin-bottom:.8rem}
+ .inv-panel .p-lead{font-size:.93rem}
+ .inv-panel .p-role{display:none}
+ .p-close{top:.35rem}
+ .inv-controls{gap:.5rem;padding:.7rem}
+ .inv-controls p{font-size:.85rem}
+}
+
+@media(max-width:360px){.inv-scene{height:clamp(20rem,calc(100svh - 29rem),38rem)}}
+
+/* One column for the whole page: header, view switch, room or board all share the same left and right edges */
+.inv-stage,.inv .xb{width:min(1280px,100% - 2 * var(--gutter))}
+.inv-switch{margin-bottom:1.25rem}
+.inv-views{display:inline-flex;width:fit-content}
+@media (max-width:640px){.inv-stage,.inv .xb{width:min(1280px,100% - 2 * var(--gutter))}.inv-views{width:100%}}
+
+/* The room and the board take exactly the header's column: same left edge, same right edge */
+.inv .inv-stage,.inv .xb{position:relative!important;left:auto!important;transform:none!important;width:min(1280px,100% - 2 * var(--gutter))!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box}
+/* the view switch sits on the right of the header; no extra space above the header */
+.inv{padding-top:0!important}
+.inv .ph{padding-top:1.25rem;padding-bottom:1.1rem}
+.inv .ph .inv-views{margin-left:auto}
+
+/* match the real header column (.b-wrap is capped at 1160px in core.css) and win over "#main .ph" spacing */
+.inv .inv-stage,.inv .xb{width:min(1160px,100% - 2 * var(--gutter))!important;max-width:1160px!important}
+#main .inv .ph{padding-top:1.25rem;padding-bottom:1.25rem}

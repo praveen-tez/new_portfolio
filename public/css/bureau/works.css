@@ -1,0 +1,79 @@
+/* Case archive */
+.work-list{--edge:1px solid var(--line-2);--folder:#15171b}
+.work-list [hidden]{display:none}
+.work-list p{margin:0}
+.archive-intro,.arch-close{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:var(--section-space)}
+.archive-intro{padding-bottom:clamp(2rem,4vw,3.5rem)}
+.archive-intro>div:last-child{max-width:43ch;line-height:1.65;color:var(--mute)}
+.archive-intro a,.file-actions a{color:var(--yellow);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.archive-intro a:hover,.file-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.archive-intro .archive-id,.file-label{font:550 .8rem/1.4 var(--f-body);font-variant-numeric:tabular-nums;color:var(--mute);letter-spacing:.075em;text-transform:uppercase}
+.archive-intro .archive-id{margin-bottom:.9rem;display:flex;gap:.8rem;align-items:center}
+.archive-id:before{content:"";width:2.6rem;height:2px;background:var(--thread)}
+.arch-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,23%) auto;gap:1rem;align-items:center}
+.archive-search{position:relative;display:flex;align-items:center;color:var(--mute)}
+.archive-search svg{position:absolute;left:1rem;pointer-events:none}
+.arch-bar :is(input,select){min-width:0;width:100%;margin:0;height:48px;padding:0 1rem;background:var(--gun);color:var(--paper);border:var(--edge);font:400 1rem var(--f-body);border-radius:5px;appearance:auto}
+.archive-search input{padding-left:3rem}
+.archive-search input::placeholder{color:var(--mute)}
+.arch-bar button{background:none;border:none;color:var(--mute);cursor:pointer;min-height:44px;font:500 .9rem var(--f-body)}
+.archive-views{display:flex;border:var(--edge);border-radius:5px}
+.archive-views button{display:grid;place-items:center;width:46px;height:46px;border-radius:4px}
+.archive-views button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.archive-status{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:.9rem;color:var(--mute)}
+.archive-status button{color:var(--yellow)}
+.arch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.75rem;list-style:none;margin:1.2rem 0 0;padding:0}
+.arch-row{height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.file-label{display:flex;align-items:center;gap:1rem}
+.file-label span:first-child{background:var(--paper);color:var(--paper-ink);padding:.52rem 2rem .52rem 1.2rem;clip-path:polygon(0 0,86% 0,100% 100%,0 100%);border-radius:4px 0 0 0;font-weight:650}
+.file-body{flex:1;display:flex;flex-direction:column;gap:1.15rem;padding:clamp(1.25rem,2.5vw,2rem);padding-bottom:1rem;border:var(--edge);border-radius:0 5px 5px 5px;background:linear-gradient(130deg,var(--folder),#101114)}
+.project-id{display:flex;gap:1.25rem;align-items:center}
+.project-id img{width:clamp(5.5rem,9vw,8rem);aspect-ratio:1.4;object-fit:cover;border-radius:3px;flex:none}
+.project-id .project-symbol{width:clamp(4.25rem,7vw,6rem);aspect-ratio:1;object-position:100% center;clip-path:circle(36% at 54.5% 50%);transform:scale(1.24);margin-left:-.5rem}
+#main .work-list .arch-name{font-size:clamp(1.45rem,2.2vw,1.95rem);overflow-wrap:anywhere}
+.arch-open{color:var(--paper);text-decoration:none}
+.arch-open:after{content:"";position:absolute;inset:0;z-index:1}
+.arch-row:has(.arch-open:focus-visible){outline:2px solid var(--yellow);outline-offset:5px}
+.arch-row:has(.arch-open:hover) .file-body{border-color:var(--yellow)}
+.arch-row:has(.arch-open:hover) .file-label span:first-child{background:var(--yellow)}
+.work-list .work-role{margin-top:.45rem;font-size:.9rem;color:var(--mute);line-height:1.5}
+.arch-summary{color:#d1cec5}
+.file-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:.75rem;flex-wrap:wrap;border-top:1px solid var(--line);font-size:.95rem;font-weight:550;color:var(--yellow);padding-top:.5rem}
+.file-actions a{position:relative;z-index:2;color:var(--paper)}
+.arch-empty{padding-block:3rem}
+.arch-close{margin-top:var(--section-space);border-top:var(--edge)}
+.arch-close h2{font-size:var(--section-title);max-width:24ch}
+.work-list[data-layout=list] .arch-list{grid-template-columns:1fr;gap:0}
+[data-layout=list] .arch-row{display:grid;grid-template-columns:9rem 1fr;align-items:center;gap:1.5rem;padding-block:1.4rem;border-top:var(--edge)}
+[data-layout=list] .file-label{display:grid;gap:.4rem}
+#archive[data-layout=list] .file-label span:first-child{background:none;color:var(--yellow);clip-path:none;padding:0}
+[data-layout=list] .file-body{background:none;border:0;padding:0;flex-direction:row;align-items:center;justify-content:space-between}
+[data-layout=list] :is(.arch-summary,.project-id img){display:none}
+[data-layout=list] .file-actions{border:0;padding:0;margin:0;justify-content:flex-end;flex-shrink:0;gap:1.25rem}
+#main [data-layout=list] .arch-name{font-size:1.35rem}
+[data-layout=list] .arch-open:hover{color:var(--yellow)}
+@media(max-width:940px){
+ .archive-intro,.arch-close{flex-direction:column;align-items:start;gap:1.2rem}
+ .archive-intro>div:last-child{max-width:62ch}
+ .arch-list{grid-template-columns:minmax(0,1fr)}
+ [data-layout=list] .arch-row{grid-template-columns:1fr;gap:.65rem}
+ [data-layout=list] .file-label{display:flex;gap:1rem}
+}
+@media(max-width:660px){
+ .arch-bar{grid-template-columns:minmax(0,1fr) auto;gap:.75rem}
+ .archive-search{grid-column:1/-1}
+ .archive-intro{padding-block:2.25rem 1.25rem}
+ .project-id{gap:1rem}
+ .project-id img{width:4rem;aspect-ratio:1}
+ .project-id .project-symbol{width:3.5rem}
+ .file-label{font-size:.75rem;gap:.6rem}
+ [data-layout=list] .file-body{display:block}
+ [data-layout=list] .file-actions{justify-content:flex-start}
+ [data-layout=list] .arch-row{padding-bottom:.65rem}
+ .arch-list{margin-top:.75rem}
+}
+@media(max-width:380px){.project-id{align-items:start;flex-direction:column}.file-body{padding:1rem}}
+
+/* the page header is the same shared header as Products (styles in board.css); only the link inside the intro needs a colour */
+.ph-lead a{color:var(--yellow);font-weight:500;text-decoration:none;white-space:nowrap}
+.ph-lead a:hover{text-decoration:underline;text-underline-offset:4px}

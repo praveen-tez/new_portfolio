@@ -1,9 +1,0 @@
-{% load portfolio_tags %}<section class="b-wrap b-method" aria-labelledby="m-h">
-  <div class="m-head">
-    <h2 id="m-h" class="m-h2">{% t "method.heading" "How every case runs" %}</h2>
-    <p class="m-sub">{% t "method.intro" "Ten steps from the first call to the final result. Case reports are filed under these headings." %}</p>
-  </div>
-  <ol class="m-steps">
-    {% for s in method_steps %}<li class="m-step"><span class="m-n">{{ s.n|stringformat:"02d" }}</span><b>{{ s.label }}</b><span>{{ s.text }}</span></li>{% endfor %}
-  </ol>
-</section>

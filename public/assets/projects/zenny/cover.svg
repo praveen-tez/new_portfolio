@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Zenny AI, a personal finance app with AI receipt scanning">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14171f"/><stop offset="1" stop-color="#0a0b10"/></linearGradient>
+<radialGradient id="a" cx="0.2" cy="0.1" r="0.7"><stop offset="0" stop-color="#4fd1b0" stop-opacity="0.35"/><stop offset="1" stop-color="#4fd1b0" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx="0.9" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b9cff" stop-opacity="0.35"/><stop offset="1" stop-color="#8b9cff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/><rect width="1200" height="800" fill="url(#a)"/><rect width="1200" height="800" fill="url(#b)"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" fill="#f3f4f7">
+<rect x="80" y="80" width="236" height="48" rx="24" fill="#ffffff" fill-opacity="0.08" stroke="#4fd1b0" stroke-opacity="0.6"/><circle cx="110" cy="104" r="7" fill="#4fd1b0"/><text x="130" y="112" font-size="22" font-weight="600" fill="#bff3e4">Live AI demo</text>
+<text x="80" y="400" font-size="150" font-weight="700" letter-spacing="-5">Zenny</text>
+<text x="86" y="470" font-size="36" fill="#b9bdc9">Personal finance with AI receipt scanning</text>
+<rect x="80" y="560" width="300" height="12" rx="6" fill="#ffffff" fill-opacity="0.12"/><rect x="80" y="560" width="190" height="12" rx="6" fill="#4fd1b0"/>
+<text x="80" y="620" font-size="26" fill="#8c92a3">Monthly limit, set by you</text></g></svg>
