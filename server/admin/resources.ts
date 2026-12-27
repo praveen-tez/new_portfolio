@@ -513,7 +513,10 @@ export const ADMIN_MENU: AdminMenuEntry[] = [
 ]
 
 /** Breadcrumb parent of a resource's list (the previous site studio_parent): Pages or Settings, otherwise none. */
-export function parentOf(def: Pick<ResourceDef, 'place'>): { label: string; to: string } | null {
+/** Products and blog posts are main items of their own in the side menu, so they have no parent screen. */
+const TOP_LEVEL = ['product', 'blogpost']
+export function parentOf(def: Pick<ResourceDef, 'place'> & { key?: string }): { label: string; to: string } | null {
+  if (def.key && TOP_LEVEL.includes(def.key)) return null
   if (def.place === 'pages') return { label: 'Pages', to: '/admin/pages/' }
   if (def.place === 'global') return { label: 'Settings', to: '/admin/settings/' }
   return null

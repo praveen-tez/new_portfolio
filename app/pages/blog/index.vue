@@ -9,7 +9,7 @@ useHead({
   title: `Blog | ${site.site.site_name}`,
   link: [
     { rel: 'stylesheet', href: '/css/bureau/board.css?v=6' },
-    { rel: 'stylesheet', href: '/css/bureau/blog.css?v=8' },
+    { rel: 'stylesheet', href: '/css/bureau/blog.css?v=9' },
     { rel: 'alternate', type: 'application/rss+xml', title: 'Blog', href: '/blog/feed/' },
   ],
 })

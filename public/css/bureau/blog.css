@@ -84,7 +84,7 @@
 @media (max-width:900px){.bl-feature{grid-template-columns:1fr}.bl-layout{grid-template-columns:1fr}.bl-toc{display:none}.bl-keep-grid{grid-template-columns:1fr}}
 
 .bl-body h2,.bl-body h3{scroll-margin-top:6.5rem}
-.bl-toc a.is-on{color:var(--text);border-color:var(--yellow);font-weight:600}
+.bl-toc a.is-on{color:var(--text);font-weight:600}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .bl-top-btn{position:fixed;right:1.25rem;bottom:1.25rem;z-index:55;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-2,#15171c);color:var(--text);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,background .15s,color .15s}
 .bl-top-btn.is-on{opacity:1;transform:none;pointer-events:auto}
@@ -96,8 +96,8 @@
 .bl-toc{max-height:calc(100vh - 8rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:.4rem}
 .bl-toc a{border-left:2px solid var(--line-2);color:var(--mute);font-weight:400}
 .bl-toc a:hover{color:var(--text);border-color:var(--line-2);background:rgba(255,255,255,.05)}
-.bl-toc a.is-on{color:var(--text);border-color:var(--yellow);background:rgba(255,255,255,.07);font-weight:600}
-.bl-toc a.is-on:hover{border-color:var(--yellow)}
+.bl-toc a.is-on{color:var(--text);border-color:var(--line-2);background:rgba(255,255,255,.07);font-weight:600}
+.bl-toc a.is-on:hover{border-color:var(--line-2)}
 
 /* "In this post": no scroll box, no scroll bar. Titles stay on one line so even a long list fits on the screen. */
 .bl-toc{max-height:none;overflow:visible;padding-right:0;gap:0}

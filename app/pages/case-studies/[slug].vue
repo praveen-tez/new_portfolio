@@ -3,6 +3,9 @@
 // (port of case_study_detail.html + case_study_locked.html).
 const route = useRoute()
 const slug = String(route.params.slug)
+// Opened from the Products page? Then "back" goes to Products, not to the works archive.
+const fromProducts = route.query.from === 'products'
+const parent = fromProducts ? { href: '/products/', name: 'Products', back: 'Back to products' } : { href: '/works/', name: 'All projects', back: '' }
 const event = useRequestEvent()
 const { data, error } = await useAsyncData(`case-${slug}`, () => useRequestFetch()(`/api/site/case-study/${slug}`))
 if (error.value || !data.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
@@ -26,7 +29,7 @@ if (d.locked) {
   useHead({
     title: (c.title.length + site.site.site_name.length + 3 > 60) ? c.title : `${c.title} | ${site.site.site_name}`,
     meta: [{ property: 'og:title', content: c.title }, ...((c.tagline || c.card_description) ? [{ name: 'description', content: c.tagline || c.card_description }, { property: 'og:description', content: c.tagline || c.card_description }] : []), ...(d.preview || c.is_protected ? [{ name: 'robots', content: 'noindex, nofollow' }] : [])],
-    link: [{ rel: 'stylesheet', href: '/css/bureau/report.css?v=24' }],
+    link: [{ rel: 'stylesheet', href: '/css/bureau/report.css?v=26' }],
     script: [{ src: '/js/report.js?v=4', tagPosition: 'bodyClose' }],
   })
 }
@@ -54,7 +57,11 @@ const lockError = (event?.context.lockResult as { error: string } | undefined)?.
     <div v-if="d.preview" class="rp-preview b-mono" v-html="t('ui.preview_visitors_cant_see_this_yet', 'Preview. Visitors can’t see this yet.')"></div>
 
     <header class="rp-head b-wrap">
-      <a class="case-back" href="/works/">← All projects</a>
+      <nav class="case-crumbs" aria-label="Breadcrumb">
+        <a class="case-back" :href="parent.href">← {{ parent.name }}</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ d.case_study.page_title || d.case_study.title }}</span>
+      </nav>
       <p class="b-eyebrow"><span>{{ d.case_study.category || d.case_study.file_type }}<template v-if="d.case_no"> &middot; Case {{ caseNumber(d.case_no) }}</template></span></p>
       <h1>{{ d.case_study.page_title || d.case_study.title }}</h1>
       <p v-if="d.case_study.tagline" class="rp-tagline b-serif">{{ d.case_study.tagline }}</p>
@@ -126,7 +133,7 @@ const lockError = (event?.context.lockResult as { error: string } | undefined)?.
         <strong class="b-serif">{{ d.next_case.title }}</strong>
         <em v-html="t('ui.open_the_file', 'Open the file') + ' &rarr;'"></em>
       </a>
-      <a class="b-link" href="/works/" v-html="'&larr; ' + t('ui.back_to_the_case_archives', 'Back to the case archives')"></a>
+      <a class="b-link" :href="parent.href" v-html="'&larr; ' + (fromProducts ? parent.back : t('ui.back_to_the_case_archives', 'Back to the case archives'))"></a>
     </footer>
   </article>
 </template>

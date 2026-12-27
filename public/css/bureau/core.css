@@ -189,7 +189,7 @@ body :is(a,button,input,textarea,summary,[tabindex]):focus-visible{outline:3px s
 .case-links a,.case-context a{font:500 .9rem/1.5 var(--f-display);color:var(--yellow);display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3rem}
 .case-links a:hover,.case-context a:hover{color:var(--paper)}
 .case-source,.case-note p{max-width:74ch;font:400 1rem/1.65 var(--f-display);color:#c5c0b5}
-.case-note{border-left:2px solid var(--thread);padding-left:1.25rem;margin:1rem 0 2rem}
+.case-note{margin:1rem auto 2rem}
 .case-note h2{font:400 2rem var(--f-serif);margin-bottom:.5rem}
 @media(max-width:1000px){
   html{scroll-padding-bottom:6.5rem}

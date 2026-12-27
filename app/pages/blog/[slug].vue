@@ -10,7 +10,7 @@ const site = await useSite()
 useHead({
   title: (post.title.length + site.site.site_name.length + 3 > 60) ? post.title : `${post.title} | ${site.site.site_name}`,
   link: [
-    { rel: 'stylesheet', href: '/css/bureau/blog.css?v=13' },
+    { rel: 'stylesheet', href: '/css/bureau/blog.css?v=14' },
     ...(post.medium_url ? [{ rel: 'canonical', href: post.medium_url, key: 'post-canonical' }] : []),
   ],
   // the old page had a second description tag from the post summary; keep it as it was
