@@ -1,9 +1,0 @@
-{# The admin menu: five places, nothing else. Everything below those is reached from inside them. #}
-<nav class="studio-nav" aria-label="Admin menu">
-  <a class="studio-brand" href="{% url 'admin:index' %}"><img src="/assets/logos/TA Logo_White.webp" alt="" height="26">{{ site_header }}</a>
-  <div class="studio-links">
-    {% for key, name, hint, icon, url, badge in studio_menu.0 %}
-    <a href="{{ url }}"{% if studio_menu.1 == key %} aria-current="page"{% endif %} title="{{ hint }}"><i class="{{ icon }}" aria-hidden="true"></i><span>{{ name }}</span>{% if badge %}<em class="studio-badge">{{ badge }}</em>{% endif %}</a>
-    {% endfor %}
-  </div>
-</nav>

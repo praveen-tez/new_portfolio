@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+<rect width="800" height="400" fill="#14161a"/>
+<g fill="none" stroke="#d9b84a" stroke-width="2"><circle cx="302" cy="200" r="153"/><circle cx="498" cy="200" r="153" stroke="#e9e1cf"/></g>
+<g fill="#e9e1cf" font-family="Georgia,serif" font-size="85" text-anchor="middle"><text x="260" y="228">UX</text><text x="540" y="228">UI</text></g>
+<circle cx="400" cy="200" r="8" fill="#d03a40"/></svg>

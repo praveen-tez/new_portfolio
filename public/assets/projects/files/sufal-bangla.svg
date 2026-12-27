@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#c2d68d" opacity=".15" fill="none"/></pattern></defs>
+<rect width="800" height="400" fill="#12171c"/><rect width="800" height="400" fill="url(#grid)"/>
+<g fill="#c2d68d"><path d="M48 84h66v5H48z"/><text x="46" y="217" font-family="Georgia,serif" font-size="69">Sufal Bangla</text><text x="49" y="267" font-family="monospace" font-size="17" letter-spacing="1">SAMRIDDHA BANGLA  /  WEST BENGAL</text></g>
+<g transform="translate(618 200)" stroke="#c2d68d" fill="none"><circle r="133" stroke-dasharray="2 6" stroke-width="4"/><circle r="116" opacity=".45"/><path d="M-78 0 L-62 -55 H62 L78 0 Z M-64 0 V64 H64 V0 M-15 64 V23 H15 V64 M-28 -55 L-34 0 M28 -55 L34 0" stroke-linejoin="round" stroke-width="6"/></g></svg>

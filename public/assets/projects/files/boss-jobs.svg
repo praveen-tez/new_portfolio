@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#c1baff" opacity=".15" fill="none"/></pattern></defs>
+<rect width="800" height="400" fill="#12171c"/><rect width="800" height="400" fill="url(#grid)"/>
+<g fill="#c1baff"><path d="M48 84h66v5H48z"/><text x="46" y="217" font-family="Georgia,serif" font-size="69">Boss Jobs</text><text x="49" y="267" font-family="monospace" font-size="17" letter-spacing="1">CAREERS  /  LEARNING</text></g>
+<g transform="translate(618 200)" stroke="#c1baff" fill="none"><circle r="133" stroke-dasharray="2 6" stroke-width="4"/><circle r="116" opacity=".45"/><path d="M-75 -37 H75 V64 H-75 Z M-30 -37 V-65 H30 V-37 M-75 0 Q0 40 75 0 M0 8 V30" stroke-linejoin="round" stroke-width="6"/></g></svg>
